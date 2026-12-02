@@ -21,6 +21,63 @@
 <h1>NetConfig SLM — Data Generation Log</h1>
 <p class="sub">Building a purpose-built small model for network configuration, in public. This page is the public snapshot of the project's live run log, refreshed after every run.</p>
 
+<h2>yang-learn corpus — YANG schema-learning dataset</h2>
+<p>The second dataset line: records that teach a small model the IOS XE
+26.2.1 YANG schema itself — path meaning, instance validity, state
+reconstruction, typed edits, revised-schema verdicts and paired views.
+Facts come only from pyang; validity verdicts only from yangson against
+a scoped, unmodified library. Every tranche is prompt-deduped against
+all earlier splits and its reserved holdout, and independently
+verified before it counts.</p>
+
+<table>
+  <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
+  <tr>
+    <td><strong>77,437</strong></td>
+    <td>3,230</td>
+    <td>2,335</td>
+    <td><strong>74,934 raw paths — 97.3% of the 77,026-path goal</strong> (39,598 normalized)</td>
+  </tr>
+</table>
+<p class="note">Coverage detail, per schema path:
+<a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
+Latest tranche v22 finalized 2026-12-01. No training run has been
+launched on this corpus line since run 2 (77.4% on bench v1); dataset
+generation only.</p>
+
+<h3>Batch history — yang-learn tranches</h3>
+<table>
+  <tr><th>Version</th><th>Scope</th><th>Train added</th><th>Dev added</th><th>Cumulative train</th><th>Build log</th></tr>
+  <tr><td>v1</td><td>Base corpus — PM / IV / SR / TE / RS</td><td>1,047</td><td>78</td><td>1,047</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/manifest.json">manifest</a></td></tr>
+  <tr><td>v2</td><td>PM / IV / RS / TE additions</td><td>371</td><td>63</td><td>1,418</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/manifest_v2_addendum.json">manifest</a></td></tr>
+  <tr><td>v3</td><td>Breadth tranche 1 — all families incl. paired views</td><td>2,782</td><td>147</td><td>4,200</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V3_LOG.md">BUILD_V3_LOG</a></td></tr>
+  <tr><td>v4</td><td>Breadth tranche 2 — PM-heavy</td><td>5,213</td><td>311</td><td>9,413</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V4_LOG.md">BUILD_V4_LOG</a></td></tr>
+  <tr><td>v5</td><td>Breadth — PM + IV/SR/TE/RS (OSPFv3)</td><td>22,419</td><td>207</td><td>31,832</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V5_LOG.md">BUILD_V5_LOG</a></td></tr>
+  <tr><td>v6</td><td>Breadth — PM only (BGP, interface, LISP, policy, NHRP, EIGRP, IS-IS)</td><td>19,732</td><td>160</td><td>51,564</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V6_LOG.md">BUILD_V6_LOG</a></td></tr>
+  <tr><td>v7</td><td>PM interface breadth</td><td>3,562</td><td>160</td><td>55,126</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V7_LOG.md">BUILD_V7_LOG</a></td></tr>
+  <tr><td>v8</td><td>PM interface breadth</td><td>3,508</td><td>160</td><td>58,634</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V8_LOG.md">BUILD_V8_LOG</a></td></tr>
+  <tr><td>v9</td><td>PM interface breadth</td><td>3,283</td><td>160</td><td>61,917</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V9_LOG.md">BUILD_V9_LOG</a></td></tr>
+  <tr><td>v10</td><td>PM interface breadth</td><td>2,833</td><td>160</td><td>64,750</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V10_LOG.md">BUILD_V10_LOG</a></td></tr>
+  <tr><td>v11</td><td>PM interface breadth</td><td>2,317</td><td>160</td><td>67,067</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V11_LOG.md">BUILD_V11_LOG</a></td></tr>
+  <tr><td>v12</td><td>PM interface breadth</td><td>1,626</td><td>160</td><td>68,693</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V12_LOG.md">BUILD_V12_LOG</a></td></tr>
+  <tr><td>v13</td><td>PM interface breadth</td><td>1,280</td><td>160</td><td>69,973</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V13_LOG.md">BUILD_V13_LOG</a></td></tr>
+  <tr><td>v14</td><td>PM interface breadth</td><td>1,244</td><td>160</td><td>71,217</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V14_LOG.md">BUILD_V14_LOG</a></td></tr>
+  <tr><td>v15</td><td>PM interface breadth</td><td>1,244</td><td>160</td><td>72,461</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V15_LOG.md">BUILD_V15_LOG</a></td></tr>
+  <tr><td>v16</td><td>PM interface breadth</td><td>1,231</td><td>160</td><td>73,692</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V16_LOG.md">BUILD_V16_LOG</a></td></tr>
+  <tr><td>v17</td><td>PM interface breadth</td><td>1,217</td><td>160</td><td>74,909</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V17_LOG.md">BUILD_V17_LOG</a></td></tr>
+  <tr><td>v18</td><td>PM interface breadth</td><td>1,203</td><td>160</td><td>76,112</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V18_LOG.md">BUILD_V18_LOG</a></td></tr>
+  <tr><td>v19</td><td>PM interface breadth</td><td>968</td><td>160</td><td>77,080</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V19_LOG.md">BUILD_V19_LOG</a></td></tr>
+  <tr><td>v20</td><td>PM interface breadth</td><td>217</td><td>160</td><td>77,297</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V20_LOG.md">BUILD_V20_LOG</a></td></tr>
+  <tr><td>v21</td><td>Final PM sweep — PM train breadth exhausted</td><td>20</td><td>5</td><td>77,317</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V21_LOG.md">BUILD_V21_LOG</a></td></tr>
+  <tr><td>v22</td><td>Depth — IV + SR/TE, router IS-IS only</td><td>120</td><td>19</td><td><strong>77,437</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V22_LOG.md">BUILD_V22_LOG</a></td></tr>
+</table>
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v22 ran
+2026-11-30 – 2026-12-01 under a dataset-generation-only direction
+($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
+path-meaning-only (their modules are absent from the scoped yangson
+library); VRF route variants and paired views for new families remain
+out of scope.</p>
+
 <h2>Runs</h2>
 <table>
   <tr><th>Date</th><th>Run</th><th>Examples</th><th>Parse (ciscoconfparse2)</th><th>Batfish</th></tr>
