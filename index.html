@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>80,666</strong></td>
-    <td>3,477</td>
-    <td>3,426</td>
+    <td><strong>81,001</strong></td>
+    <td>3,502</td>
+    <td>3,546</td>
     <td><strong>74,955 raw paths — 97.3% of the 77,026-path goal</strong> (39,619 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v32 finalized 2026-12-03. No training run has been
+Latest tranche v33 finalized 2026-12-03. No training run has been
 launched on this corpus line since run 2 (77.4% on bench v1); dataset
 generation only.</p>
 
@@ -79,9 +79,10 @@ generation only.</p>
   <tr><td>v29</td><td>Depth — RS, crypto</td><td>335</td><td>25</td><td>79,691</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V29_LOG.md">BUILD_V29_LOG</a></td></tr>
   <tr><td>v30</td><td>Depth — IV/SR/TE, SNMP</td><td>310</td><td>26</td><td>80,001</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V30_LOG.md">BUILD_V30_LOG</a></td></tr>
   <tr><td>v31</td><td>Depth — RS, SNMP</td><td>335</td><td>25</td><td>80,336</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V31_LOG.md">BUILD_V31_LOG</a></td></tr>
-  <tr><td>v32</td><td>Depth — IV/SR/TE, AAA</td><td>330</td><td>26</td><td><strong>80,666</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V32_LOG.md">BUILD_V32_LOG</a></td></tr>
+  <tr><td>v32</td><td>Depth — IV/SR/TE, AAA</td><td>330</td><td>26</td><td>80,666</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V32_LOG.md">BUILD_V32_LOG</a></td></tr>
+  <tr><td>v33</td><td>Depth — RS, AAA</td><td>335</td><td>25</td><td><strong>81,001</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V33_LOG.md">BUILD_V33_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v32 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v33 ran
 2026-11-30 – 2026-12-03 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
