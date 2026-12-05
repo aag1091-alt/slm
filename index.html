@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>109,218</strong></td>
-    <td>5,053</td>
-    <td>12,209</td>
-    <td><strong>75,092 raw paths — 97.5% of the 77,026-path goal</strong> (39,756 normalized)</td>
+    <td><strong>109,648</strong></td>
+    <td>5,106</td>
+    <td>12,339</td>
+    <td><strong>75,096 raw paths — 97.5% of the 77,026-path goal</strong> (39,760 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v79 finalized 2026-12-05. Training: a full-corpus run
+Latest tranche v80 finalized 2026-12-05. Training: a full-corpus run
 on the Tinker free tier (Inkling 2 Mini, LoRA) launched Dec 4, 2026
 and is in progress; runs 1–2 were the earlier Qwen3-4B experiments
 (run 2: 77.4% on bench v1).</p>
@@ -127,9 +127,10 @@ and is in progress; runs 1–2 were the earlier Qwen3-4B experiments
   <tr><td>v76</td><td>Depth — IV/SR/TE, cef + device-tracking + vlan</td><td>611</td><td>58</td><td>108,063</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V76_LOG.md">BUILD_V76_LOG</a></td></tr>
   <tr><td>v77</td><td>Depth — RS, cef + device-tracking + vlan profiles</td><td>335</td><td>25</td><td>108,398</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V77_LOG.md">BUILD_V77_LOG</a></td></tr>
   <tr><td>v78</td><td>Depth — IV/SR/TE, domain + hw-module + redundancy</td><td>485</td><td>58</td><td>108,883</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V78_LOG.md">BUILD_V78_LOG</a></td></tr>
-  <tr><td>v79</td><td>Depth — RS, domain + hw-module + redundancy profiles</td><td>335</td><td>25</td><td><strong>109,218</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V79_LOG.md">BUILD_V79_LOG</a></td></tr>
+  <tr><td>v79</td><td>Depth — RS, domain + hw-module + redundancy profiles</td><td>335</td><td>25</td><td>109,218</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V79_LOG.md">BUILD_V79_LOG</a></td></tr>
+  <tr><td>v80</td><td>Depth — IV/SR/TE, radius-server + ldap + access-session</td><td>430</td><td>53</td><td><strong>109,648</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V80_LOG.md">BUILD_V80_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v79 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v80 ran
 2026-11-30 – 2026-12-05 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
