@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>125,079</strong></td>
-    <td>6,296</td>
-    <td>16,969</td>
+    <td><strong>125,414</strong></td>
+    <td>6,321</td>
+    <td>17,089</td>
     <td><strong>75,125 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v112 finalized 2026-12-06. Training: the full-corpus
+Latest tranche v113 finalized 2026-12-06. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -164,9 +164,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v109</td><td>Depth — RS, isis under the TenGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for that ground)</td><td>335</td><td>25</td><td>124,159</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V109_LOG.md">BUILD_V109_LOG</a></td></tr>
   <tr><td>v110</td><td>Depth — IV/SR/TE, ip under the TenGigabitEthernet tree (35 GO classes)</td><td>469</td><td>60</td><td>124,628</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V110_LOG.md">BUILD_V110_LOG</a></td></tr>
   <tr><td>v111</td><td>Depth — RS, ip under the TenGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for that ground)</td><td>335</td><td>25</td><td>124,963</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V111_LOG.md">BUILD_V111_LOG</a></td></tr>
-  <tr><td>v112</td><td>Depth — IV/SR/TE, ipv6 under the TenGigabitEthernet tree (11 GO classes; with this, every protocol subtree deferred at v104 has IV/SR/TE depth on TenGig)</td><td>116</td><td>53</td><td><strong>125,079</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V112_LOG.md">BUILD_V112_LOG</a></td></tr>
+  <tr><td>v112</td><td>Depth — IV/SR/TE, ipv6 under the TenGigabitEthernet tree (11 GO classes; with this, every protocol subtree deferred at v104 has IV/SR/TE depth on TenGig)</td><td>116</td><td>53</td><td>125,079</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V112_LOG.md">BUILD_V112_LOG</a></td></tr>
+  <tr><td>v113</td><td>Depth — RS, ipv6 under the TenGigabitEthernet tree profiles (9 range classes; completes full IV/SR/TE/RS depth across the TenGigabitEthernet probe map)</td><td>335</td><td>25</td><td><strong>125,414</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V113_LOG.md">BUILD_V113_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v112 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v113 ran
 2026-11-30 – 2026-12-06 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
