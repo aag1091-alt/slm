@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>114,011</strong></td>
-    <td>5,494</td>
-    <td>13,753</td>
+    <td><strong>115,472</strong></td>
+    <td>5,546</td>
+    <td>14,133</td>
     <td><strong>75,111 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v91 finalized 2026-12-05. Training: the full-corpus
+Latest tranche v93 finalized 2026-12-05. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -143,9 +143,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v88</td><td>Depth — IV/SR/TE, errdisable + pnp + system + mac + service-template + mac-address-table + username</td><td>562</td><td>56</td><td>112,638</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V88_LOG.md">BUILD_V88_LOG</a></td></tr>
   <tr><td>v89</td><td>Depth — RS, errdisable + pnp + system + mac + service-template + mac-address-table + username profiles</td><td>335</td><td>25</td><td>112,973</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V89_LOG.md">BUILD_V89_LOG</a></td></tr>
   <tr><td>v90</td><td>Depth — IV/SR/TE, remaining 36 tail subtrees (completes IV/SR/TE depth across the current probe map)</td><td>703</td><td>52</td><td>113,676</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V90_LOG.md">BUILD_V90_LOG</a></td></tr>
-  <tr><td>v91</td><td>Depth — RS, profiles over the v90 tail-tree range classes (the 36 tail trees now have full IV/SR/TE/RS depth)</td><td>335</td><td>25</td><td><strong>114,011</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V91_LOG.md">BUILD_V91_LOG</a></td></tr>
+  <tr><td>v91</td><td>Depth — RS, profiles over the v90 tail-tree range classes (the 36 tail trees now have full IV/SR/TE/RS depth)</td><td>335</td><td>25</td><td>114,011</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V91_LOG.md">BUILD_V91_LOG</a></td></tr>
+  <tr><td>v93</td><td>Depth — IV/SR/TE, GigabitEthernet interface tree</td><td>1,461</td><td>52</td><td><strong>115,472</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V93_LOG.md">BUILD_V93_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v91 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v93 ran
 2026-11-30 – 2026-12-05 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
