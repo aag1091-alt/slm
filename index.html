@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>140,276</strong></td>
-    <td>7,320</td>
-    <td>21,379</td>
+    <td><strong>140,611</strong></td>
+    <td>7,345</td>
+    <td>21,499</td>
     <td><strong>75,134 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v138 finalized 2026-12-07. Training: the full-corpus
+Latest tranche v139 finalized 2026-12-07. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -190,9 +190,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v135</td><td>Depth — RS, TwoHundredGigabitEthernet interface tree profiles (completes full IV/SR/TE/RS depth for that ground; zero drops; one disclosed substitution — cts/manual/policy/static/sgt is absent under TwoHundredGigE, so the P456 rule profile was re-targeted to mpls/traffic-eng/administrative-weight, same predicate/values)</td><td>335</td><td>25</td><td>138,171</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V135_LOG.md">BUILD_V135_LOG</a></td></tr>
   <tr><td>v136</td><td>Depth — IV/SR/TE, ospfv3 under the TwoHundredGigabitEthernet tree (40 yangson drops from the known multi-area-id cost class, same class as v95/v106/v116/v126; dropped, never relabeled)</td><td>1,354</td><td>53</td><td>139,525</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V136_LOG.md">BUILD_V136_LOG</a></td></tr>
   <tr><td>v137</td><td>Depth — RS, ospfv3 under the TwoHundredGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for that ground; zero drops)</td><td>335</td><td>25</td><td>139,860</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V137_LOG.md">BUILD_V137_LOG</a></td></tr>
-  <tr><td>v138</td><td>Depth — IV/SR/TE, isis under the TwoHundredGigabitEthernet tree (10 yangson drops from the isis-lan authentication enum class, same class as v97/v108/v118/v128; dropped, never relabeled)</td><td>416</td><td>57</td><td><strong>140,276</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V138_LOG.md">BUILD_V138_LOG</a></td></tr>
+  <tr><td>v138</td><td>Depth — IV/SR/TE, isis under the TwoHundredGigabitEthernet tree (10 yangson drops from the isis-lan authentication enum class, same class as v97/v108/v118/v128; dropped, never relabeled)</td><td>416</td><td>57</td><td>140,276</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V138_LOG.md">BUILD_V138_LOG</a></td></tr>
+  <tr><td>v139</td><td>Depth — RS, isis under the TwoHundredGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for that ground; zero drops)</td><td>335</td><td>25</td><td><strong>140,611</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V139_LOG.md">BUILD_V139_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v138 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v139 ran
 2026-11-30 – 2026-12-07 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
