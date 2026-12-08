@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>149,158</strong></td>
-    <td>7,980</td>
-    <td>24,013</td>
+    <td><strong>150,512</strong></td>
+    <td>8,033</td>
+    <td>24,345</td>
     <td><strong>75,136 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v155 finalized 2026-12-08. Training: the full-corpus
+Latest tranche v156 finalized 2026-12-08. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -207,9 +207,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v152</td><td>Depth — IV/SR/TE, ipv6 under the FourHundredGigabitEthernet tree (first depth pass over ipv6 under FourHundredGigE; zero drops)</td><td>133</td><td>53</td><td>147,031</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V152_LOG.md">BUILD_V152_LOG</a></td></tr>
   <tr><td>v153</td><td>Depth — RS, ipv6 under the FourHundredGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for ipv6 under FourHundredGigE — and with it the whole FourHundredGigabitEthernet interface-type map, native + ospfv3/isis/ip/ipv6 all at full depth; zero drops)</td><td>335</td><td>25</td><td>147,366</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V153_LOG.md">BUILD_V153_LOG</a></td></tr>
   <tr><td>v154</td><td>Depth — IV/SR/TE, FastEthernet interface tree (new interface type — the seventh; two new raw paths from FastEthernet switchport leaves; zero drops)</td><td>1,457</td><td>56</td><td>148,823</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V154_LOG.md">BUILD_V154_LOG</a></td></tr>
-  <tr><td>v155</td><td>Depth — RS, FastEthernet interface tree profiles (completes full IV/SR/TE/RS depth for the FastEthernet native ground; zero drops)</td><td>335</td><td>25</td><td><strong>149,158</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V155_LOG.md">BUILD_V155_LOG</a></td></tr>
+  <tr><td>v155</td><td>Depth — RS, FastEthernet interface tree profiles (completes full IV/SR/TE/RS depth for the FastEthernet native ground; zero drops)</td><td>335</td><td>25</td><td>149,158</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V155_LOG.md">BUILD_V155_LOG</a></td></tr>
+  <tr><td>v156</td><td>Depth — IV/SR/TE, ospfv3 under the FastEthernet tree (first depth pass over ospfv3 under FastEthernet; zero drops)</td><td>1,354</td><td>53</td><td><strong>150,512</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V156_LOG.md">BUILD_V156_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v155 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v156 ran
 2026-11-30 – 2026-12-08 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
