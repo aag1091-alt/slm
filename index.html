@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>161,980</strong></td>
-    <td>9,020</td>
-    <td>27,805</td>
+    <td><strong>162,315</strong></td>
+    <td>9,045</td>
+    <td>27,925</td>
     <td><strong>75,154 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v182 finalized 2026-12-09. Training: the full-corpus
+Latest tranche v183 finalized 2026-12-09. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -234,9 +234,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v179</td><td>Depth — RS, Dialer interface tree, interface-native subtree profiles (completes full IV/RS depth for the Dialer interface-native scope, following v178's IV; independent verification zero errors)</td><td>335</td><td>25</td><td>160,071</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V179_LOG.md">BUILD_V179_LOG</a></td></tr>
   <tr><td>v180</td><td>Depth — IV/SR/TE, ospfv3 under the Dialer tree (first of the deferred Dialer protocol subtrees from v178; 103 GO classes; 40 yangson drops on the known multi-area-id-cost class; independent verification zero errors)</td><td>1,354</td><td>53</td><td>161,425</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V180_LOG.md">BUILD_V180_LOG</a></td></tr>
   <tr><td>v181</td><td>Depth — RS, ospfv3 under the Dialer tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under Dialer, following v180's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td>161,760</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V181_LOG.md">BUILD_V181_LOG</a></td></tr>
-  <tr><td>v182</td><td>Depth — IV/SR/TE, ip under the Dialer tree (first depth pass over ip under Dialer; 17 GO classes; zero drops; independent verification zero errors)</td><td>220</td><td>53</td><td><strong>161,980</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V182_LOG.md">BUILD_V182_LOG</a></td></tr>
+  <tr><td>v182</td><td>Depth — IV/SR/TE, ip under the Dialer tree (first depth pass over ip under Dialer; 17 GO classes; zero drops; independent verification zero errors)</td><td>220</td><td>53</td><td>161,980</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V182_LOG.md">BUILD_V182_LOG</a></td></tr>
+  <tr><td>v183</td><td>Depth — RS, ip under the Dialer tree profiles (completes full IV/SR/TE/RS depth for ip under Dialer, following v182's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>162,315</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V183_LOG.md">BUILD_V183_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v182 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v183 ran
 2026-11-30 – 2026-12-09 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
