@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>156,349</strong></td>
-    <td>8,447</td>
-    <td>26,073</td>
+    <td><strong>156,769</strong></td>
+    <td>8,500</td>
+    <td>26,203</td>
     <td><strong>75,147 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v167 finalized 2026-12-08. Training: the full-corpus
+Latest tranche v168 finalized 2026-12-08. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -219,9 +219,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v164</td><td>Depth — IV/SR/TE, AppGigabitEthernet interface tree (new interface type — the eighth; native subtree only, protocol subtrees deferred to later tranches; 10 SR/TE dedupes; zero yangson drops)</td><td>1,460</td><td>53</td><td>154,325</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V164_LOG.md">BUILD_V164_LOG</a></td></tr>
   <tr><td>v165</td><td>Depth — RS, AppGigabitEthernet interface tree profiles (completes full IV/SR/TE/RS depth for the AppGigabitEthernet native ground; zero errors)</td><td>335</td><td>25</td><td>154,660</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V165_LOG.md">BUILD_V165_LOG</a></td></tr>
   <tr><td>v166</td><td>Depth — IV/SR/TE, ospfv3 under the AppGigabitEthernet tree (first depth pass over ospfv3 under AppGigabitEthernet; 32 yangson drops on the known multi-area-id-cost class; all batches verified, zero errors)</td><td>1,354</td><td>53</td><td>156,014</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V166_LOG.md">BUILD_V166_LOG</a></td></tr>
-  <tr><td>v167</td><td>Depth — RS, ospfv3 under the AppGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under AppGigabitEthernet; zero errors)</td><td>335</td><td>25</td><td><strong>156,349</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V167_LOG.md">BUILD_V167_LOG</a></td></tr>
+  <tr><td>v167</td><td>Depth — RS, ospfv3 under the AppGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under AppGigabitEthernet; zero errors)</td><td>335</td><td>25</td><td>156,349</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V167_LOG.md">BUILD_V167_LOG</a></td></tr>
+  <tr><td>v168</td><td>Depth — IV/SR/TE, isis under the AppGigabitEthernet tree (first depth pass over isis under AppGigabitEthernet; 10 yangson drops, all on the isis-lan auth mode/options class; independent verification zero errors)</td><td>420</td><td>53</td><td><strong>156,769</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V168_LOG.md">BUILD_V168_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v167 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v168 ran
 2026-11-30 – 2026-12-08 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
