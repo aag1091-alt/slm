@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>158,697</strong></td>
-    <td>8,734</td>
-    <td>26,821</td>
+    <td><strong>159,032</strong></td>
+    <td>8,759</td>
+    <td>26,941</td>
     <td><strong>75,154 raw paths — 97.5% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v174 finalized 2026-12-09. Training: the full-corpus
+Latest tranche v175 finalized 2026-12-09. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -226,9 +226,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v171</td><td>Depth — RS, ip under the AppGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for ip under AppGigabitEthernet; zero errors)</td><td>335</td><td>25</td><td>157,915</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V171_LOG.md">BUILD_V171_LOG</a></td></tr>
   <tr><td>v172</td><td>Depth — IV/SR/TE, ipv6 under the AppGigabitEthernet tree (first depth pass over ipv6 under AppGigabitEthernet; zero drops; independent verification zero errors; 7 previously-uncovered raw paths probed)</td><td>116</td><td>53</td><td>158,031</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V172_LOG.md">BUILD_V172_LOG</a></td></tr>
   <tr><td>v173</td><td>Depth — RS, ipv6 under the AppGigabitEthernet tree profiles (completes full IV/SR/TE/RS depth for ipv6 under AppGigabitEthernet — and with it the whole AppGigabitEthernet interface-type map, native + ospfv3/isis/ip/ipv6 all at full depth, the eighth interface type completed; zero errors)</td><td>335</td><td>25</td><td>158,366</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V173_LOG.md">BUILD_V173_LOG</a></td></tr>
-  <tr><td>v174</td><td>Depth — IV/SR/TE, Cellular interface tree (new interface type — the ninth; 29 GO classes; zero yangson drops; 2 internal SR/TE prompt dedupes on the xconnect/encapsulation class)</td><td>331</td><td>53</td><td><strong>158,697</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V174_LOG.md">BUILD_V174_LOG</a></td></tr>
+  <tr><td>v174</td><td>Depth — IV/SR/TE, Cellular interface tree (new interface type — the ninth; 29 GO classes; zero yangson drops; 2 internal SR/TE prompt dedupes on the xconnect/encapsulation class)</td><td>331</td><td>53</td><td>158,697</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V174_LOG.md">BUILD_V174_LOG</a></td></tr>
+  <tr><td>v175</td><td>Depth — RS, Cellular interface tree profiles (completes full IV/SR/TE/RS depth for the Cellular interface type; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>159,032</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V175_LOG.md">BUILD_V175_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v174 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v175 ran
 2026-11-30 – 2026-12-09 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
