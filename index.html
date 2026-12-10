@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>165,783</strong></td>
-    <td>9,259</td>
-    <td>28,889</td>
+    <td><strong>166,118</strong></td>
+    <td>9,284</td>
+    <td>29,009</td>
     <td><strong>75,161 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v188 finalized 2026-12-09. Training: the full-corpus
+Latest tranche v189 finalized 2026-12-09. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -240,9 +240,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v185</td><td>Depth — RS, ipv6 under the Dialer tree profiles (completes full IV/SR/TE/RS depth for ipv6 under Dialer, following v184's IV/SR/TE — and with it the whole Dialer interface-type map, interface-native + ospfv3/ip/ipv6 all at full depth, the eleventh interface type completed; independent verification zero errors)</td><td>335</td><td>25</td><td>162,761</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V185_LOG.md">BUILD_V185_LOG</a></td></tr>
   <tr><td>v186</td><td>Depth — IV/SR/TE, Port-channel interface tree, interface-native subtrees (new interface type — the twelfth; 106 GO classes; drops confined to one lisp class — 4 holdout + 9 IV + 8 SR/TE yangson drops and 10 SR/TE dedupes; independent verification zero errors)</td><td>1,333</td><td>53</td><td>164,094</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V186_LOG.md">BUILD_V186_LOG</a></td></tr>
   <tr><td>v187</td><td>Depth — RS, Port-channel interface tree, interface-native subtree profiles (completes full IV/SR/TE/RS depth for the Port-channel interface-native scope, following v186's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td>164,429</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V187_LOG.md">BUILD_V187_LOG</a></td></tr>
-  <tr><td>v188</td><td>Depth — IV/SR/TE, ospfv3 under the Port-channel tree (first of the deferred Port-channel protocol subtrees from v186; 103 GO classes; 40 yangson drops on the known multi-area-id-cost class; independent verification zero errors)</td><td>1,354</td><td>53</td><td><strong>165,783</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V188_LOG.md">BUILD_V188_LOG</a></td></tr>
+  <tr><td>v188</td><td>Depth — IV/SR/TE, ospfv3 under the Port-channel tree (first of the deferred Port-channel protocol subtrees from v186; 103 GO classes; 40 yangson drops on the known multi-area-id-cost class; independent verification zero errors)</td><td>1,354</td><td>53</td><td>165,783</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V188_LOG.md">BUILD_V188_LOG</a></td></tr>
+  <tr><td>v189</td><td>Depth — RS, ospfv3 under the Port-channel tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under Port-channel, following v188's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>166,118</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V189_LOG.md">BUILD_V189_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v188 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v189 ran
 2026-11-30 – 2026-12-09 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
