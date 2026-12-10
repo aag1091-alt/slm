@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>172,113</strong></td>
-    <td>9,853</td>
-    <td>30,843</td>
-    <td><strong>75,168 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
+    <td><strong>172,224</strong></td>
+    <td>9,911</td>
+    <td>30,885</td>
+    <td><strong>75,175 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v203 finalized 2026-12-10. Training: the full-corpus
+Latest tranche v204 finalized 2026-12-10. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -255,9 +255,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v200</td><td>Depth — IV/SR/TE, isis under the Tunnel tree (zero yangson drops; independent verification zero errors)</td><td>434</td><td>53</td><td>170,967</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V200_LOG.md">BUILD_V200_LOG</a></td></tr>
   <tr><td>v201</td><td>Depth — RS, isis under the Tunnel tree profiles (completes full IV/SR/TE/RS depth for isis under Tunnel, following v200's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td>171,302</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V201_LOG.md">BUILD_V201_LOG</a></td></tr>
   <tr><td>v202</td><td>Depth — IV/SR/TE, ip under the Tunnel tree (zero yangson drops; independent verification zero errors)</td><td>476</td><td>53</td><td>171,778</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V202_LOG.md">BUILD_V202_LOG</a></td></tr>
-  <tr><td>v203</td><td>Depth — RS, ip under the Tunnel tree profiles (completes full IV/SR/TE/RS depth for ip under Tunnel, following v202's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>172,113</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V203_LOG.md">BUILD_V203_LOG</a></td></tr>
+  <tr><td>v203</td><td>Depth — RS, ip under the Tunnel tree profiles (completes full IV/SR/TE/RS depth for ip under Tunnel, following v202's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td>172,113</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V203_LOG.md">BUILD_V203_LOG</a></td></tr>
+  <tr><td>v204</td><td>Depth — IV/SR/TE, ipv6 under the Tunnel tree (last of the four Tunnel protocol subtrees; zero yangson drops; independent verification zero errors; probed +7 previously-uncovered raw leaf paths)</td><td>111</td><td>58</td><td><strong>172,224</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V204_LOG.md">BUILD_V204_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v203 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v204 ran
 2026-11-30 – 2026-12-10 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
