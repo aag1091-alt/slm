@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>173,546</strong></td>
-    <td>10,017</td>
-    <td>31,309</td>
+    <td><strong>174,900</strong></td>
+    <td>10,070</td>
+    <td>31,641</td>
     <td><strong>75,175 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v207 finalized 2026-12-10. Training: the full-corpus
+Latest tranche v208 finalized 2026-12-10. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -259,9 +259,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v204</td><td>Depth — IV/SR/TE, ipv6 under the Tunnel tree (last of the four Tunnel protocol subtrees; zero yangson drops; independent verification zero errors; probed +7 previously-uncovered raw leaf paths)</td><td>111</td><td>58</td><td>172,224</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V204_LOG.md">BUILD_V204_LOG</a></td></tr>
   <tr><td>v205</td><td>Depth — RS, ipv6 under the Tunnel tree profiles (completes full IV/SR/TE/RS depth for ipv6 under Tunnel, following v204's IV/SR/TE — and with it the entire Tunnel map: interface-native plus all four protocol subtrees at full depth; independent verification zero errors)</td><td>335</td><td>25</td><td>172,559</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V205_LOG.md">BUILD_V205_LOG</a></td></tr>
   <tr><td>v206</td><td>Depth — IV/SR/TE, Virtual-Template interface tree, interface-native subtrees (new interface type — the fourteenth; 60 GO classes probed; 166 protocol classes deferred to later tranches; zero yangson drops; independent verification zero errors)</td><td>652</td><td>56</td><td>173,211</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V206_LOG.md">BUILD_V206_LOG</a></td></tr>
-  <tr><td>v207</td><td>Depth — RS, Virtual-Template interface tree, interface-native subtrees profiles (completes full IV/SR/TE/RS depth for Virtual-Template-native, following v206's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>173,546</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V207_LOG.md">BUILD_V207_LOG</a></td></tr>
+  <tr><td>v207</td><td>Depth — RS, Virtual-Template interface tree, interface-native subtrees profiles (completes full IV/SR/TE/RS depth for Virtual-Template-native, following v206's IV/SR/TE; independent verification zero errors)</td><td>335</td><td>25</td><td>173,546</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V207_LOG.md">BUILD_V207_LOG</a></td></tr>
+  <tr><td>v208</td><td>Depth — IV/SR/TE, ospfv3 under the Virtual-Template tree (first of the deferred Virtual-Template protocol subtrees from v206; 40 yangson drops on the known multi-area-id-cost class, dropped never relabeled; independent verification zero errors)</td><td>1,354</td><td>53</td><td><strong>174,900</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V208_LOG.md">BUILD_V208_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v207 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v208 ran
 2026-11-30 – 2026-12-10 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
