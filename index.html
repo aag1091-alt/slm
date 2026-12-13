@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>191,444</strong></td>
-    <td>11,684</td>
-    <td>36,757</td>
+    <td><strong>191,511</strong></td>
+    <td>11,737</td>
+    <td>36,787</td>
     <td><strong>75,189 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v251 finalized 2026-12-12. Training: the full-corpus
+Latest tranche v252 finalized 2026-12-12. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -302,9 +302,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v248</td><td>Depth — IV, vmi interface-native subtree (new interface type — the twentieth; small subtree — 6 GO classes, IV-only; 0 drops/dedupes; coverage unchanged — the 6 native leaves were already evidenced by path-meaning breadth; independent verification zero errors)</td><td>27</td><td>27</td><td>189,420</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V248_LOG.md">BUILD_V248_LOG</a></td></tr>
   <tr><td>v249</td><td>Depth — RS, vmi interface-native tree profiles (completes full IV/SR/TE/RS depth for the 6 vmi interface-native classes, following v248's IV — with this tranche the vmi interface map is complete; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>189,755</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V249_LOG.md">BUILD_V249_LOG</a></td></tr>
   <tr><td>v250</td><td>Depth — IV/SR/TE, ospfv3 under the vmi tree (the 103 classes deferred from the v248 probe; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1,354</td><td>53</td><td>191,109</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V250_LOG.md">BUILD_V250_LOG</a></td></tr>
-  <tr><td>v251</td><td>Depth — RS, ospfv3 under the vmi tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under vmi, following v250's IV/SR/TE — with this tranche the vmi interface map is complete; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>191,444</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V251_LOG.md">BUILD_V251_LOG</a></td></tr>
+  <tr><td>v251</td><td>Depth — RS, ospfv3 under the vmi tree profiles (completes full IV/SR/TE/RS depth for ospfv3 under vmi, following v250's IV/SR/TE — with this tranche the vmi interface map is complete; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>191,444</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V251_LOG.md">BUILD_V251_LOG</a></td></tr>
+  <tr><td>v252</td><td>Depth — IV/SR/TE, LISP interface-native subtree (new interface type — the twenty-first; 11 GO classes — 9 range / 2 enumeration, 4 SR/TE-eligible; the 42 isis and 3 ipv6 GO classes deferred to later tranches; 0 yangson drops, 2 prompt dedupes in SR/TE; coverage unchanged by design — depth over already-evidenced leaves; independent verification zero errors)</td><td>67</td><td>53</td><td><strong>191,511</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V252_LOG.md">BUILD_V252_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v251 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v252 ran
 2026-11-30 – 2026-12-12 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
