@@ -34,14 +34,14 @@ verified before it counts.</p>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
     <td><strong>192,603</strong></td>
-    <td>11,844</td>
-    <td>37,159</td>
+    <td>11,891</td>
+    <td>37,171</td>
     <td><strong>75,189 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v255 finalized 2026-12-13. Training: the full-corpus
+Latest tranche v256 finalized 2026-12-13. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -306,9 +306,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v252</td><td>Depth — IV/SR/TE, LISP interface-native subtree (new interface type — the twenty-first; 11 GO classes — 9 range / 2 enumeration, 4 SR/TE-eligible; the 42 isis and 3 ipv6 GO classes deferred to later tranches; 0 yangson drops, 2 prompt dedupes in SR/TE; coverage unchanged by design — depth over already-evidenced leaves; independent verification zero errors)</td><td>67</td><td>53</td><td>191,511</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V252_LOG.md">BUILD_V252_LOG</a></td></tr>
   <tr><td>v253</td><td>Depth — RS, LISP interface-native tree profiles (completes full IV/SR/TE/RS depth for the LISP interface-native subtree, following v252's IV/SR/TE; 0 dedupes, 0 yangson drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>191,846</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V253_LOG.md">BUILD_V253_LOG</a></td></tr>
   <tr><td>v254</td><td>Depth — IV/SR/TE, isis under the LISP tree (the 42 GO classes deferred from the v252 probe — 24 range / 18 enumeration, 24 SR/TE-eligible; 0 yangson drops, 2 prompt dedupes in SR/TE; coverage unchanged by design — depth over already-evidenced leaves; independent verification zero errors)</td><td>422</td><td>57</td><td>192,268</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V254_LOG.md">BUILD_V254_LOG</a></td></tr>
-  <tr><td>v255</td><td>Depth — RS, isis under the LISP tree profiles (completes full IV/SR/TE/RS depth for isis under LISP, following v254's IV/SR/TE; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>192,603</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V255_LOG.md">BUILD_V255_LOG</a></td></tr>
+  <tr><td>v255</td><td>Depth — RS, isis under the LISP tree profiles (completes full IV/SR/TE/RS depth for isis under LISP, following v254's IV/SR/TE; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>192,603</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V255_LOG.md">BUILD_V255_LOG</a></td></tr>
+  <tr><td>v256</td><td>Depth — IV/SR/TE, ipv6 under the LISP tree (the 3 GO classes deferred from the v252 probe; completes the LISP interface map; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>0</td><td>47</td><td><strong>192,603</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V256_LOG.md">BUILD_V256_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v255 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v256 ran
 2026-11-30 – 2026-12-13 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
