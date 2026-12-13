@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>193,838</strong></td>
-    <td>12,093</td>
-    <td>37,615</td>
+    <td><strong>194,173</strong></td>
+    <td>12,118</td>
+    <td>37,735</td>
     <td><strong>75,189 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v262 finalized 2026-12-13. Training: the full-corpus
+Latest tranche v263 finalized 2026-12-13. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -313,9 +313,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v259</td><td>Depth — RS, Multilink interface-native tree profiles (completes full depth for the Multilink interface-native subtree, following v258's IV; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>193,300</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V259_LOG.md">BUILD_V259_LOG</a></td></tr>
   <tr><td>v260</td><td>Depth — IV/SR/TE, ip under the Multilink tree (18 GO classes, 12 SR/TE-eligible; 0 yangson drops/dedupes; coverage unchanged by design — depth over already-evidenced leaves; independent verification zero errors)</td><td>203</td><td>53</td><td>193,503</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V260_LOG.md">BUILD_V260_LOG</a></td></tr>
   <tr><td>v261</td><td>Depth — RS, ip under the Multilink tree profiles (completes full depth for the ip-under-Multilink subtree, following v260's IV/SR/TE; 0 yangson drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>193,838</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V261_LOG.md">BUILD_V261_LOG</a></td></tr>
-  <tr><td>v262</td><td>Depth — IV/SR/TE, ipv6 under the Multilink tree (the 3 GO classes deferred from the v258 probe, all SR/TE-eligible; train +0 / dev +47 — small 3-class subtree, whole-group quota filled dev; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>0</td><td>47</td><td><strong>193,838</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V262_LOG.md">BUILD_V262_LOG</a></td></tr>
+  <tr><td>v262</td><td>Depth — IV/SR/TE, ipv6 under the Multilink tree (the 3 GO classes deferred from the v258 probe, all SR/TE-eligible; train +0 / dev +47 — small 3-class subtree, whole-group quota filled dev; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>0</td><td>47</td><td>193,838</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V262_LOG.md">BUILD_V262_LOG</a></td></tr>
+  <tr><td>v263</td><td>Depth — RS, ipv6 under the Multilink tree profiles (completes full IV/SR/TE/RS depth for ipv6 under Multilink, following v262's IV/SR/TE — with this tranche the entire Multilink interface map is complete; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>194,173</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V263_LOG.md">BUILD_V263_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v262 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v263 ran
 2026-11-30 – 2026-12-13 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
