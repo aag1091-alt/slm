@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>197,419</strong></td>
-    <td>12,640</td>
-    <td>38,875</td>
+    <td><strong>197,660</strong></td>
+    <td>12,693</td>
+    <td>38,947</td>
     <td><strong>75,189 raw paths — 97.6% of the 77,026-path goal</strong> (39,775 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v277 finalized 2026-12-14. Training: the full-corpus
+Latest tranche v278 finalized 2026-12-14. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -328,9 +328,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v274</td><td>Depth — IV/SR/TE, Serial-subinterface (small 9-GO-class subtree from the v273 probe map; train +45 / dev +56 — whole-group quotas filled dev on this small subtree, the same pattern as earlier small subtrees; fresh reserved holdout 24 generated first with zero overlap; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>45</td><td>56</td><td>196,699</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V274_LOG.md">BUILD_V274_LOG</a></td></tr>
   <tr><td>v275</td><td>Depth — RS, Serial-subinterface tree profiles (completes full IV/SR/TE/RS depth for the Serial-subinterface tree — the 26th interface type at full depth; profiles over all 8 range classes, the 1 enumeration class keeps its v274 IV/SR/TE depth; fresh reserved holdout 120 generated first with zero overlap; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>197,034</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V275_LOG.md">BUILD_V275_LOG</a></td></tr>
   <tr><td>v276</td><td>Depth — IV/SR/TE, LISP-subinterface (small 9-GO-class subtree from the v272 probe map; train +50 / dev +51 — whole-group quotas filled dev on this small subtree, the same pattern as earlier small subtrees; fresh reserved holdout 24 generated first with zero overlap; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>50</td><td>51</td><td>197,084</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V276_LOG.md">BUILD_V276_LOG</a></td></tr>
-  <tr><td>v277</td><td>Depth — RS, LISP-subinterface tree profiles (completes full IV/SR/TE/RS depth for the LISP-subinterface tree — the 27th interface type at full depth; profiles over all 8 range classes, the 1 enumeration class keeps its v276 IV/SR/TE depth; fresh reserved holdout 120 generated first with zero overlap; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>197,419</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V277_LOG.md">BUILD_V277_LOG</a></td></tr>
+  <tr><td>v277</td><td>Depth — RS, LISP-subinterface tree profiles (completes full IV/SR/TE/RS depth for the LISP-subinterface tree — the 27th interface type at full depth; profiles over all 8 range classes, the 1 enumeration class keeps its v276 IV/SR/TE depth; fresh reserved holdout 120 generated first with zero overlap; 0 drops/dedupes; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>197,419</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V277_LOG.md">BUILD_V277_LOG</a></td></tr>
+  <tr><td>v278</td><td>Depth — IV/SR/TE, ATM-ACRsubinterface (the 24 GO classes from the v272 probe map, nested under the CEM-ACR tree completed at v270/v271; fresh reserved holdout 72 generated first with zero overlap; 2 SR/TE prompt dedupes, 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>241</td><td>53</td><td><strong>197,660</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V278_LOG.md">BUILD_V278_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v277 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v278 ran
 2026-11-30 – 2026-12-13 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
