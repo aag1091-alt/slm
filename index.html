@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>209,074</strong></td>
-    <td>13,325</td>
-    <td>42,917</td>
+    <td><strong>209,409</strong></td>
+    <td>13,350</td>
+    <td>43,037</td>
     <td><strong>75,194 raw paths — 97.6% of the 77,026-path goal</strong> (39,780 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v306 finalized 2026-12-15. Training: the full-corpus
+Latest tranche v307 finalized 2026-12-15. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -357,9 +357,10 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v303</td><td>Depth — RS, ospfv3 under TenGigabitEthernet, fifth pass (final) (RS depth over ospfv3 range classes under TenGigabitEthernet states, fifth and final pass; fresh reserved holdout 45 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>40</td><td>5</td><td>208,319</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V303_LOG.md">BUILD_V303_LOG</a></td></tr>
   <tr><td>v304</td><td>Depth — RS, ip under TenGigabitEthernet, second pass (final) (RS depth over ip range classes under TenGigabitEthernet states, second and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>140</td><td>10</td><td>208,459</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V304_LOG.md">BUILD_V304_LOG</a></td></tr>
   <tr><td>v305</td><td>Depth — RS FortyGigabitEthernet interface-native second pass (RS depth over FortyGigabitEthernet interface-native range classes, second pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td>208,794</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V305_LOG.md">BUILD_V305_LOG</a></td></tr>
-  <tr><td>v306</td><td>Depth — RS FortyGigabitEthernet interface-native third pass (final) (RS depth over FortyGigabitEthernet interface-native range classes, third and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>280</td><td>20</td><td><strong>209,074</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V306_LOG.md">BUILD_V306_LOG</a></td></tr>
+  <tr><td>v306</td><td>Depth — RS FortyGigabitEthernet interface-native third pass (final) (RS depth over FortyGigabitEthernet interface-native range classes, third and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>280</td><td>20</td><td>209,074</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V306_LOG.md">BUILD_V306_LOG</a></td></tr>
+  <tr><td>v307</td><td>Depth — RS, ospfv3 under FortyGigabitEthernet, second pass (RS depth over ospfv3 range classes under FortyGigabitEthernet states, second pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>335</td><td>25</td><td><strong>209,409</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V307_LOG.md">BUILD_V307_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v306 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v307 ran
 2026-11-30 – 2026-12-13 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
