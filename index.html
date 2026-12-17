@@ -33,15 +33,15 @@ verified before it counts.</p>
 <table>
   <tr><th>Train records</th><th>Dev records</th><th>Reserved holdouts (counts only)</th><th>YANG path coverage</th></tr>
   <tr>
-    <td><strong>224,444</strong></td>
-    <td>14,470</td>
-    <td>47,537</td>
+    <td><strong>232,144</strong></td>
+    <td>15,035</td>
+    <td>48,497</td>
     <td><strong>75,194 raw paths — 97.6% of the 77,026-path goal</strong> (39,780 normalized)</td>
   </tr>
 </table>
 <p class="note">Coverage detail, per schema path:
 <a href="https://aag1091-alt.github.io/netconfig-slm/">aag1091-alt.github.io/netconfig-slm</a>.
-Latest tranche v347 finalized 2026-12-16. Training: the full-corpus
+Latest tranche v355 finalized 2026-12-16. Training: the full-corpus
 Tinker free-tier run (Inkling 2 Mini, LoRA) completed Dec 5, 2026 and
 the model is published at
 <a href="https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini">huggingface.co/aag1091/netconfig-yang-inkling-2-mini</a>
@@ -398,9 +398,17 @@ earlier Qwen3-4B experiments (run 2: 77.4% on bench v1).</p>
   <tr><td>v344</td><td>Depth — RS, ospfv3 under Loopback, second pass (final) (RS depth over ospfv3 range classes under Loopback states, second and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1050</td><td>75</td><td>221,509</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V344_LOG.md">BUILD_V344_LOG</a></td></tr>
   <tr><td>v345</td><td>Depth — RS, router LISP residue pass (RS depth over the remaining router LISP range classes not covered by earlier passes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1750</td><td>125</td><td>223,259</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V345_LOG.md">BUILD_V345_LOG</a></td></tr>
   <tr><td>v346</td><td>Depth — RS, Cellular + ATM residue passes (RS depth over the remaining Cellular and ATM range classes not covered by earlier passes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>135</td><td>15</td><td>223,394</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V346_LOG.md">BUILD_V346_LOG</a></td></tr>
-  <tr><td>v347</td><td>Depth — RS, ospfv3 under Tunnel, second pass (final) (RS depth over ospfv3 range classes under Tunnel states, second and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1050</td><td>75</td><td><strong>224,444</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V347_LOG.md">BUILD_V347_LOG</a></td></tr>
+  <tr><td>v347</td><td>Depth — RS, ospfv3 under Tunnel, second pass (final) (RS depth over ospfv3 range classes under Tunnel states, second and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1050</td><td>75</td><td>224,444</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V347_LOG.md">BUILD_V347_LOG</a></td></tr>
+  <tr><td>v348</td><td>Depth — RS, isis + ip under Loopback (RS depth over isis and ip range classes under Loopback states; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>165</td><td>15</td><td>224,609</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V348_LOG.md">BUILD_V348_LOG</a></td></tr>
+  <tr><td>v349</td><td>Depth — RS, OSPFv3 rest-of-tree residue pass (RS depth over the remaining OSPFv3 range classes not covered by earlier passes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1845</td><td>135</td><td>226,454</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V349_LOG.md">BUILD_V349_LOG</a></td></tr>
+  <tr><td>v350</td><td>Depth — RS Port-channel interface-native residue pass (RS depth over the remaining Port-channel interface-native range classes not covered by earlier passes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>500</td><td>40</td><td>226,954</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V350_LOG.md">BUILD_V350_LOG</a></td></tr>
+  <tr><td>v351</td><td>Depth — RS Virtual-Template + ospfv3 under Virtual-Template (RS depth over Virtual-Template interface-native and ospfv3 range classes under Virtual-Template states; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1175</td><td>85</td><td>228,129</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V351_LOG.md">BUILD_V351_LOG</a></td></tr>
+  <tr><td>v352</td><td>Depth — RS VirtualPortGroup + ucse (RS depth over VirtualPortGroup and ucse interface-native range classes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>250</td><td>20</td><td>228,379</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V352_LOG.md">BUILD_V352_LOG</a></td></tr>
+  <tr><td>v353</td><td>Depth — RS, router OSPF rest-of-tree residue pass (RS depth over the remaining router OSPF range classes not covered by earlier passes; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1105</td><td>80</td><td>229,484</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V353_LOG.md">BUILD_V353_LOG</a></td></tr>
+  <tr><td>v354</td><td>Depth — RS, ospfv3 under Port-channel, second pass (final) (RS depth over ospfv3 range classes under Port-channel states, second and final pass; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1050</td><td>75</td><td>230,534</td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V354_LOG.md">BUILD_V354_LOG</a></td></tr>
+  <tr><td>v355</td><td>Depth — RS Vlan + ospfv3 under Vlan (RS depth over Vlan interface-native and ospfv3 range classes under Vlan states; fresh reserved holdout 120 generated first with zero overlap; 0 drops; coverage unchanged by design — depth only; independent verification zero errors)</td><td>1610</td><td>115</td><td><strong>232,144</strong></td><td><a href="https://github.com/aag1091-alt/netconfig-slm/blob/main/yang-learn/corpus/BUILD_V355_LOG.md">BUILD_V355_LOG</a></td></tr>
 </table>
-<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v347 ran
+<p class="note">Tranches v1–v4 completed by 2026-11-28; v5–v355 ran
 2026-11-30 – 2026-12-13 under a dataset-generation-only direction
 ($0 spend, no training). Standing blockers, unchanged: BGP/RIP are
 path-meaning-only (their modules are absent from the scoped yangson
