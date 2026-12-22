@@ -13,6 +13,9 @@
   const automated = navigator.webdriver ||
     /bot\b|spider|crawler|headless|lighthouse|pagespeed|facebookexternalhit|preview|slurp|puppeteer|playwright|curl\//i.test(navigator.userAgent);
   function send(key, action) {
+    // The optional GA listener mirrors only events that occur after consent.
+    if (typeof CustomEvent === 'function' && !automated && action !== 'open')
+      document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{key,action}}));
     // Simple POST. Never pass a URL, a referrer, a query, form content or a browser ID.
     fetch(endpoint, {method:'POST', mode:'no-cors', credentials:'omit', keepalive:true,
       referrerPolicy:'no-referrer', redirect:'manual', body:key+'|'+action}).catch(() => {});
@@ -43,12 +46,12 @@
   if (automated) return;
   for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
     document.addEventListener(type, e => {
-      if (e.isTrusted && visible() && !touched) {touched = true; update();}
+      if (e.isTrusted && visible() && !touched && !e.target?.closest?.('[data-measure-choice]')) {touched = true; update();}
     }, {passive:true, capture:true});
   }
   if (id === 'hub-dashboard') {
     for (const type of ['click','change']) document.addEventListener(type, e => {
-      if (e.isTrusted && e.target.closest(type === 'click' ? 'button' : 'select')) engage();
+      if (e.isTrusted && !e.target.closest('[data-measure-choice]') && e.target.closest(type === 'click' ? 'button' : 'select')) engage();
     }, true);
   }
   const files = new Map([
