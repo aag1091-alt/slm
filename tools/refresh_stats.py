@@ -1,4 +1,5 @@
 """Collect public NetConfig releases, rolling downloads and published score tables."""
+import time, urllib.error
 import csv, datetime as dt, io, json, os, re, urllib.request
 from pathlib import Path
 from urllib.parse import quote
@@ -16,8 +17,16 @@ def get(url, raw=False):
     headers = {'User-Agent':'netconfig-site'}
     if url.startswith(API) and os.getenv('GH_TOKEN'):
         headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
-    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as r:
-        data = r.read().decode('utf-8-sig')
+    for delay in (15,60,180,None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as r:
+                data = r.read().decode('utf-8-sig')
+            break
+        except (urllib.error.URLError,TimeoutError) as exc:
+            if delay is None or getattr(exc,'code',None) not in (None,408,429,500,502,503,504):
+                raise
+            print(f'Temporary error {exc}. Retrying in {delay}s',flush=True)
+            time.sleep(delay)
     return data if raw else json.loads(data)
 
 def count(item):

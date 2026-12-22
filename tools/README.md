@@ -6,6 +6,25 @@ The root and four section pages are built from tools/build.py. Run from the root
     python tools/build.py
     python tools/check.py
 
-The first command only refreshes the dated public Hugging Face download snapshot. The build and checks work offline. Review changes before publishing. Keep the reference library to three released models, with the recommended Inkling adapter first. Do not promote candidates based on a single score. The Stateful Bench chart reads the published comparison.csv from aag1091-alt/netconfig-stateful-bench commit 2da9abdd43212b5b679375997f3a90856742b6bc and shows v71 and track leaders. If new leaders appear, update the interpretation and assertions together. Retain separate denominators and links for each test. OpenEnv uses the original 432 decisions.
+## Automatic publication
+
+[Refresh NetConfig](https://github.com/aag1091-alt/slm/actions/workflows/refresh.yml) polls public sources at 00:17, 06:17, 12:17 and 18:17 UTC. GitHub may delay scheduled runs. Use Run workflow on main for immediate refresh, or send a netconfig-published repository_dispatch to this site repo from an authorized publishing pipeline. A release on this site repo also triggers it. No Hub credentials or inference are needed.
+
+### Publish a model
+
+For a public aag1091/netconfig-* Hugging Face model, add these tags to the model card YAML alongside the existing tags. Replace the example version and ISO date at each stable release.
+
+    tags:
+      - netconfig-stable
+      - netconfig-version-v72
+      - netconfig-release-2026-12-23
+
+One current version per model repo. The newest three by release date appear, with Inkling first if selected. Card edits do not change the order. The initial three use repository creation dates until tagged. netconfig-retired, netconfig-prerelease and netconfig-experimental override stable. Keep experimental checkpoints separate from the published default. Download counts are rolling repository totals, including any variants in that repository.
+
+### Publish a comparison
+
+Commit results/<run-name>/comparison.csv on main in [netconfig-stateful-bench](https://github.com/aag1091-alt/netconfig-stateful-bench/tree/main). Use letters, digits, dots, underscores and hyphens for run names, starting with a letter or digit. Include checkpoint, track, correct and total columns, one row per checkpoint and track. Use identical cases and totals for each track within a file. The latest three tables by file commit date are linked to their exact revisions. Other formats and prose are not imported. Keep the dated reference explorer separate from new scores. Review its interpretation and assertions together before changing the frozen comparisons.
+
+Temporary network failures retry. A failed collection or check leaves the prior published snapshot intact. Inspect the Actions log and rerun after correcting a source. The build and checks work offline. Run python -B tools/test_refresh.py for rotation and score tests.
 
 Preserve the Search Console file, CNAME, optional GA4, private daily counters and incoming log anchors. The old log remains in Git history at bdd2ae9. The research-log counter groups visits to all five research pages. The interactive incident dashboard keeps its own counter. The offline study has no tracking.
