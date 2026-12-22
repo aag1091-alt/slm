@@ -12,7 +12,7 @@ The root and four section pages are built from tools/build.py. Run from the root
 
 ### Publish a model
 
-For a public aag1091/netconfig-* Hugging Face model, add these tags to the model card YAML alongside the existing tags. Replace the example version and ISO date at each stable release.
+The [NetConfig uploader](https://github.com/aag1091-alt/netconfig-tinker-demo#automatic-netconfig-releases) adds release tags automatically on stable root uploads and converts adapter-folder scores.json to comparison.csv. Use a checkpoint subfolder for experiments. For manual publication outside that uploader, add these tags to the model card YAML alongside the existing tags. Replace the example version and ISO date at each stable release.
 
     tags:
       - netconfig-stable
@@ -23,7 +23,7 @@ One current version per model repo. The newest three by release date appear, wit
 
 ### Publish a comparison
 
-Commit results/<run-name>/comparison.csv on main in [netconfig-stateful-bench](https://github.com/aag1091-alt/netconfig-stateful-bench/tree/main). Use letters, digits, dots, underscores and hyphens for run names, starting with a letter or digit. Include checkpoint, track, correct and total columns, one row per checkpoint and track. Use identical cases and totals for each track within a file. The latest three tables by file commit date are linked to their exact revisions. Other formats and prose are not imported. Keep the dated reference explorer separate from new scores. Review its interpretation and assertions together before changing the frozen comparisons.
+The [benchmark publisher](https://github.com/aag1091-alt/netconfig-stateful-bench/actions/workflows/comparisons.yml) mirrors uploader CSVs every six hours, 30 minutes before the site poll. A push of results/<run-name>/scores.json or evaluation.zip containing scores.json also generates the table automatically. For custom evaluations, commit results/<run-name>/comparison.csv on main in [netconfig-stateful-bench](https://github.com/aag1091-alt/netconfig-stateful-bench/tree/main). Use letters, digits, dots, underscores and hyphens for run names, starting with a letter or digit. Include checkpoint, track, correct and total columns, one row per checkpoint and track. Use identical cases and totals for each track within a file. The latest three tables by file commit date are linked to their exact revisions. Other formats and prose are not imported. Keep the dated reference explorer separate from new scores. Review its interpretation and assertions together before changing the frozen comparisons.
 
 Temporary network failures retry. A failed collection or check leaves the prior published snapshot intact. Inspect the Actions log and rerun after correcting a source. The build and checks work offline. Run python -B tools/test_refresh.py for rotation and score tests.
 
