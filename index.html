@@ -16,6 +16,7 @@
   .note { font-size: .92rem; opacity: .85; }
   code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
 </style>
+<script defer src="/readership.js" data-page="research-log"></script>
 </head>
 <body>
 <h1>NetConfig SLM — Training and data log</h1>
@@ -623,5 +624,6 @@ out of scope.</p>
 <p class="note"><strong>Update 2026-11-25 — Phase 1 expansion started; dataset v1.1 published.</strong> The corpus grows past the completed v0 scope for the first time: batch 8 adds the L2 cluster — EtherChannel, spanning tree, and port security, 287 validated pairs each — for <strong>5,861 examples across 9 families</strong> at <a href="https://huggingface.co/datasets/aag1091/netconfig-slm-dataset">huggingface.co/datasets/aag1091/netconfig-slm-dataset</a> (train 5,273 / val 294 / test 294). Zero rows dropped at any gate (dedupe, intent-match, parse, Batfish). Next per the Phase 1 plan: ACLs, NAT/PAT and HSRP (batch 9), then advanced routing and services (batch 10), then full-device composition. The published model remains the v1.0 full fine-tune; the next retrain bundles several Phase-1 families.</p>
 
 <p class="note">Every dataset example must pass two rungs before it counts: a syntax parse, then Batfish semantic validation. Background: <a href="https://avinashgosavi.com/post/building-a-purpose-built-small-model-the-prework/">Building a purpose-built small model: the prework</a>.</p>
+<p class="note"><a href="https://www.avinashgosavi.com/analytics-privacy/">How anonymous counts work</a></p>
 </body>
 </html>
