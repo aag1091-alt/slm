@@ -21,6 +21,26 @@
 <h1>NetConfig SLM — Training and data log</h1>
 <p class="sub">Building a purpose-built small model for network configuration, in public. Selected training and validation milestones appear here.</p>
 
+<section id="incident-comparison" aria-labelledby="incident-title">
+  <h2 id="incident-title">How did four models handle network incidents?</h2>
+  <p><a href="https://huggingface.co/aag1091/netconfig-slm-qwen3-4b">NetConfig Qwen3-4B</a> scored 86/108 (79.6%) on the <a href="https://github.com/aag1091-alt/netconfig-openenv/tree/ceed82254d73fc1597e31cb736f7b70b970ab6fe#incident-shifts">OpenEnv incident drills</a>. This comparison did not include Mini 1M.</p>
+  <p>The test covered 12 simulated incidents. Each had three decisions and three answer orders, giving 108 attempts per model and 36 per capability. Each attempt required the exact set of choices. The 108 attempts repeat 36 distinct questions.</p>
+  <div style="overflow-x:auto" role="region" aria-label="Model comparison" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Diagnose</th><th scope="col">Respond</th><th scope="col">Verify recovery</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">NetConfig Qwen3-4B</th><td>86/108 (79.6%)</td><td>86.1%</td><td>83.3%</td><td>69.4%</td></tr>
+        <tr><th scope="row">Qwen2.5-1.5B Instruct</th><td>85/108 (78.7%)</td><td>86.1%</td><td>72.2%</td><td>77.8%</td></tr>
+        <tr><th scope="row">Qwen3-4B</th><td>70/108 (64.8%)</td><td>72.2%</td><td>69.4%</td><td>52.8%</td></tr>
+        <tr><th scope="row">SmolLM2-360M Instruct</th><td>31/108 (28.7%)</td><td>33.3%</td><td>27.8%</td><td>25.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NetConfig led by one correct decision overall. Recovery verification was its weakest stage at 69.4% (25/36), compared with 77.8% (28/36) for Qwen2.5-1.5B Instruct. In the night market scenario, NetConfig chose a tablet self-ping in every answer order. The task required checking that both tablets had distinct addresses and could complete test orders.</p>
+  <p class="note">All four models used Q4_K_M quantization and constrained answer selection. These results measure choices on scripted incidents. They do not establish a reliable overall lead or readiness for live network changes.</p>
+  <p><a href="incident-comparison/NetConfig-results.html">Interactive dashboard</a> · <a href="incident-comparison/NetConfig-decisions.csv" download>432-decision CSV</a> · <a href="incident-comparison/NetConfig-benchmark.zip" download>Reproducibility package</a></p>
+</section>
+
 <section id="mini-progress" aria-labelledby="mini-title">
   <h2 id="mini-title">Can a small model tell when to stop?</h2>
   <h3 id="balance-06">Latest test · Does more weight on cancellations help?</h3>
