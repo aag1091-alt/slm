@@ -1,0 +1,18 @@
+model,status,bench214,bench_v1,translation_mean_pct,conflict_mean_pct,flag_pct,flag_correct
+Inkling 2 Mini v71,Stable reference,203,206,98.21,94.57,97.08,1631
+Inkling 2 Mini v371,Latest published experiment,202,205,89.31,58.76,50.89,855
+Inkling 2 Mini v270,Experimental,203,205,95.96,34.71,34.35,577
+Inkling 2 Mini v247-control,Experimental,205,207,98.98,90.75,95.71,1608
+Inkling 2 Mini v247-blend,Experimental,202,205,95.98,21.19,20.12,338
+Inkling 2 Mini v143,Experimental,204,206,91.22,70.50,65.60,1102
+Inkling 2 Mini v98,Experimental,203,,96.34,70.65,70.42,1183
+Inkling 2 Mini base,Untuned baseline,,7,90.90,45.78,45.42,763
+Inkling 2 Mini smoke,Archived experiment,,92,,,,
+Qwen3-4B-Base run 2,Archived fine-tune,167,168,,,,
+Scratch 500K v372,Experimental,56,58,0,0,0,0
+Scratch 1M v372,Experimental,70,72,0,0,0,0
+Scratch 2M v372,Experimental,87,89,0,0,0,0
+Scratch 5M v372,Experimental,pending,pending,pending,pending,pending,
+Scratch 10M v372,Experimental,pending,pending,pending,pending,pending,
+Inkling 2 Mini v372,Experimental,pending,pending,pending,pending,pending,
+Qwen v372,Paused,,,,,,

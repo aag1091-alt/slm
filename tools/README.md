@@ -28,3 +28,9 @@ The [benchmark publisher](https://github.com/aag1091-alt/netconfig-stateful-benc
 Temporary network failures retry. A failed collection or check leaves the prior published snapshot intact. Inspect the Actions log and rerun after correcting a source. The build and checks work offline. Run python -B tools/test_refresh.py for rotation and score tests.
 
 Preserve the Search Console file, CNAME, optional GA4, private daily counters and incoming log anchors. The old log remains in Git history at bdd2ae9. The research-log counter groups visits to all five research pages. The interactive incident dashboard keeps its own counter. The offline study has no tracking.
+
+## Reviewed YANG and NetConfEval aggregates
+
+assets/yang-results.csv is a reviewed public aggregate series, independent of tools/activity.json. Record passed cases on Bench214 and v1 separately, mean percentages for the 1,665 translation and 1,680 conflict requests, and correct flags out of 1,680. Empty means unavailable, pending means unfinished, and zero is measured. The archived Inkling figures use the aggregate fields of yang-learn/tinker-bench at netconfig-slm revision 8a07db2acc4a2ab1013abe1ce9ba27e135b96a4e. Add only verified public aggregates. Never copy prediction files or private logs into the site. Keep the stable selection separate from research rows.
+
+The scheduled refresh reads this series on every build. The original Stateful Bench table falls back to tools/inkling.csv when newer publications rotate it out. Run python tools/check.py after rebuilding to verify retention.
