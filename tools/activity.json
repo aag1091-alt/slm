@@ -4,27 +4,168 @@
     {
       "name": "Inkling 2 Mini",
       "repo": "netconfig-yang-inkling-2-mini",
+      "version": "v71",
+      "released": "2026-12-05",
       "downloads": 136
     },
     {
       "name": "Mini 1M",
       "repo": "NetConfig-Mini-1M",
+      "version": "Trial 116",
+      "released": "2026-12-22",
       "downloads": 0
     },
     {
       "name": "Qwen3-4B",
       "repo": "netconfig-slm-qwen3-4b",
+      "version": "v0",
+      "released": "2026-11-25",
       "downloads": 1133
     },
     {
-      "name": "CLI dataset",
       "repo": "netconfig-slm-dataset",
+      "name": "CLI dataset",
       "downloads": 232
     },
     {
-      "name": "Stateful Bench dataset",
       "repo": "netconfig-stateful-bench",
+      "name": "Stateful Bench dataset",
       "downloads": 103
+    }
+  ],
+  "reports": [
+    {
+      "date": "2026-12-22",
+      "path": "results/inkling-648/comparison.csv",
+      "sha": "2da9abdd43212b5b679375997f3a90856742b6bc",
+      "rows": {
+        "v71": {
+          "yang_schema": [
+            283,
+            300
+          ],
+          "conflict_order": [
+            17,
+            148
+          ],
+          "requirements_reconciliation": [
+            32,
+            96
+          ],
+          "composition": [
+            48,
+            104
+          ]
+        },
+        "v98": {
+          "yang_schema": [
+            258,
+            300
+          ],
+          "conflict_order": [
+            62,
+            148
+          ],
+          "requirements_reconciliation": [
+            51,
+            96
+          ],
+          "composition": [
+            87,
+            104
+          ]
+        },
+        "v143": {
+          "yang_schema": [
+            268,
+            300
+          ],
+          "conflict_order": [
+            5,
+            148
+          ],
+          "requirements_reconciliation": [
+            47,
+            96
+          ],
+          "composition": [
+            93,
+            104
+          ]
+        },
+        "v247-control": {
+          "yang_schema": [
+            278,
+            300
+          ],
+          "conflict_order": [
+            28,
+            148
+          ],
+          "requirements_reconciliation": [
+            16,
+            96
+          ],
+          "composition": [
+            21,
+            104
+          ]
+        },
+        "v247-blend": {
+          "yang_schema": [
+            273,
+            300
+          ],
+          "conflict_order": [
+            20,
+            148
+          ],
+          "requirements_reconciliation": [
+            0,
+            96
+          ],
+          "composition": [
+            24,
+            104
+          ]
+        },
+        "v270": {
+          "yang_schema": [
+            250,
+            300
+          ],
+          "conflict_order": [
+            11,
+            148
+          ],
+          "requirements_reconciliation": [
+            7,
+            96
+          ],
+          "composition": [
+            75,
+            104
+          ]
+        },
+        "v371": {
+          "yang_schema": [
+            251,
+            300
+          ],
+          "conflict_order": [
+            10,
+            148
+          ],
+          "requirements_reconciliation": [
+            39,
+            96
+          ],
+          "composition": [
+            73,
+            104
+          ]
+        }
+      }
     }
   ]
 }

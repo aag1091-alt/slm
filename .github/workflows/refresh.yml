@@ -1,0 +1,48 @@
+name: Refresh NetConfig
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [netconfig-published]
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/refresh.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: netconfig-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 -B tools/test_refresh.py
+      - name: Collect publications and Hub statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/refresh_stats.py
+      - run: python3 tools/build.py && python3 tools/check.py
+      - name: Publish validated changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add tools/activity.json index.html models/index.html research/index.html resources/index.html benchmarks/index.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh NetConfig releases, results and downloads'
+            git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

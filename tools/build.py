@@ -26,9 +26,11 @@ dash=folder+'results.html'
 dcsv=folder+'decisions.csv'
 zipfile=folder+'benchmark.zip'
 archive=git+'slm/blob/bdd2ae9e199a673fab11c32923b79f56ba0bfdda/index.html'
-stamp='22 Dec 2026'
+
 # Read a local snapshot so visitors do not need to call the Hub.
 activity=json.loads(Path('tools/activity.json').read_text('utf8'))
+stamp=activity['date']
+current=activity['items'][:3]
 downloads=[[r['name'],format(r['downloads'],',')] for r in activity['items']]
 icons={'arrow':'M4 12h16m-6-6 6 6-6 6','out':'M5 19 19 5M6 5h13v13','down':'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5','cases':'M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 15h3m3 0h2','chart':'M4 4v16h16M8 15V9m5 6V5m5 10v-4','data':'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0m0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0','code':'m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18','chip':'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3','globe':'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m0 0h18M12 3c-6 6-6 12 0 18 6-6 6-12 0-18','book':'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v14','git':'M9 22v-4c-4 1-4-2-6-3m12 7v-4c0-1 0-2-1-2 4-.5 7-2 7-7 0-1-1-3-2-4 0-1 0-2-.2-3-2 0-3 1-4 2a12 12 0 0 0-6 0C8 3 7 2 5 2c-.3 1-.3 2 0 3-1 1-2 3-2 4 0 5 3 6.5 7 7-1 .5-1 1-1 2'}
 def icon(k):
@@ -119,12 +121,28 @@ def explorer():
  buttons=''.join(f'<button data-suite="{key}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(key,name,_) in enumerate(suites))
  panes=''.join(f'<div class="panel" id="{key}">{data}</div>' for key,_,data in suites)
  return f'<div class="box explorer"><div class="switcher"><div class="tabs" role="group" aria-label="Benchmark">{buttons}</div><button class="view" aria-pressed="false">{icon("cases")}<span>Table view</span></button></div>{panes}</div>'
+
+def published(run):
+ rows=run['rows']
+ tracks=list(dict.fromkeys(t for row in rows.values() for t in row))
+ def cell(row,t):
+  if t not in row:return '—'
+  a,b=row[t]
+  return f'{a}/{b} '+pct(a,b)
+ table=grid(['Checkpoint']+[escape(t.replace('_',' ')) for t in tracks],
+            [[escape(k)]+[cell(rows[k],t) for t in tracks] for k in sorted(rows,key=lambda k:k!='v71')])
+ return section(escape(run['path'].split('/')[1])+' · '+run['date'],table,
+                link('Scores CSV',bench+'/blob/'+run['sha']+'/'+run['path']))
+latest=activity['reports'][0]
+feed=section('Latest publications',grid(['Stable model','Version','Released','30-day downloads'],
+ [[link(m['name'],models+m['repo']),m['version'],m['released'],format(m['downloads'],',')] for m in current])+
+ links([('Latest scores · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
 hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
 <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling 2 Mini passed 283 of 300 schema checks. The hardest part is changing one setting without disturbing the rest.</p>
 <div class="actions">{link('Explore benchmarks','#benchmarks','primary','chart')}{link('View models','/models/','secondary')}</div></div>
 <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
- ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter','/models/#inkling'),
+ ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
  ('cases','Stateful Bench','648','Public cases across 4 tracks','/benchmarks/#stateful'),
  ('data','YANG training set','239,139','Examples in the full corpus','/resources/#data'),
  ('chart','Schema coverage','97.6%','75,194 of 77,026 raw paths',coverage)])+'</div>'
@@ -133,20 +151,32 @@ highlights=cards([
  ('code','Open problem','When should a port change?','A planner must distinguish “leave port 9 alone” from “cancel the entire change.” Both Mini sizes still made unwanted edits.',[('Read the cancellation study','/research/#mini-progress')]),
  ('globe','Interactive lab','Would you close the ticket?','Check the evidence in a night market, a busy arena and ten other simulated networks. Compare your decisions with four models.',[('Try the incident desk',demo)])])
 cta=f'<section class="wrap call"><div><h2>Bring your own model</h2><p>Run the same cases offline and share a failure others can reproduce.</p></div>{link("Get the benchmark",bench,"primary")}</section>'
-page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),
  ('globe','Incident response','Can it verify service?','OpenEnv asks for decisions, then shows scripted evidence. An answer can earn a point even if an earlier decision failed. These are simulated incidents.',[('Review all 432 decisions',dash),('Failure analysis',article)])])
-page('/benchmarks/','NetConfig benchmarks','Explore Inkling 2 Mini, Qwen and SmolLM results on matching tasks. Compare four suites, read scoring methods and download results.',intro('Evaluation','Benchmarks','Start with Inkling 2 Mini v71. Switch tests to see which models answered the same questions. An absent score means the model lacks a published result for that comparison.')+section('Compare results',explorer())+section('How to read the tests',method)+section('Single-model checks',grid(['Release','Check','Result'],[['Inkling 2 Mini v71','Bench214','203/214 · 94.9%'],['Qwen3-4B v0','Reviewed CLI intent','233/252 · 92.5%'],['Mini 1M Trial 116','Jetson output replay','192/192 · matches reference']])+note('Different tasks.','The Jetson result is a collaborator’s replay of Windows predictions. Matching predictions measures reproducibility, not the quality of the proposed edits.')+links([('Jetson report',project+'/pull/2#issuecomment-7955615329'),('CLI model',qwen),('Bench214',ink)]))+cta)
+page('/benchmarks/','NetConfig benchmarks','Explore Inkling 2 Mini, Qwen and SmolLM results on matching tasks. Compare four suites, read scoring methods and download results.',intro('Evaluation','Benchmarks','Start with Inkling 2 Mini v71. Switch tests to see which models answered the same questions. An absent score means the model lacks a published result for that comparison.')+section('Published comparisons',note('Raw scores.','Each table uses one published test set. A dash means no result was reported.'),id='published')+''.join(map(published,activity['reports']))+section('Reference comparisons · 22 Dec 2026',explorer())+section('How to read the tests',method)+section('Single-model checks',grid(['Release','Check','Result'],[['Inkling 2 Mini v71','Bench214','203/214 · 94.9%'],['Qwen3-4B v0','Reviewed CLI intent','233/252 · 92.5%'],['Mini 1M Trial 116','Jetson output replay','192/192 · matches reference']])+note('Different tasks.','The Jetson result is a collaborator’s replay of Windows predictions. Matching predictions measures reproducibility, not the quality of the proposed edits.')+links([('Jetson report',project+'/pull/2#issuecomment-7955615329'),('CLI model',qwen),('Bench214',ink)]))+cta)
 releases=[
  ('inkling','01 / YANG schema','Inkling 2 Mini','v71','Default adapter','Check whether a setting is valid, explain a schema path or propose a typed edit. This rank-32 LoRA adapter uses the Cisco IOS XE 26.2.1 native schema for Catalyst 9300.','94.3%','283 / 300 schema cases','The later multi-edit candidates improve composition at the cost of other skills. v71 remains the recommended starting point.',ink,[('Base model',hf+'thinkingmachines/Inkling-2-Mini'),('Compare scores','/benchmarks/#stateful')]),
  ('mini','02 / VLAN plans','NetConfig Mini 1M','Trial 116','Timing reference','Preview a plan for four simulated ports. The 1,036,336-parameter model can propose VLAN assignments or ask for clarification.','192 / 192','Jetson replay matches','A collaborator reported matching the saved Windows predictions on CPU and GPU. This checks reproducibility on reused prompts. Negation and protected ports remain risks.',mini,[('Jetson report',project+'/pull/2#issuecomment-7955615329'),('Mini study','/research/#mini-progress')]),
  ('qwen','03 / CLI drafts','NetConfig Qwen3-4B','v0','Published model','Draft IOS XE commands from an English request. The held-out set covers switching, management interfaces and routing.','92.5%','233 / 252 reviewed requests','All 252 drafts parsed and 249 passed Batfish. Manual review found 14 checker errors. Long lists can truncate, and a valid draft may still express the wrong intent.',qwen,[('Dataset',datasets+'netconfig-slm-dataset'),('Incident drills','/benchmarks/#openenv')])]
+templates={(x[-2],x[3]):x for x in releases}
+releases=[]
+for i,m in enumerate(current,1):
+ url=models+m['repo']
+ original=templates.get((url,m['version']))
+ if original:
+  key,num,*rest=original
+  releases.append((key,f'{i:02}'+num[2:]+' · '+m['released'],*rest))
+ else:
+  releases.append(('model-'+m['repo'],f'{i:02} / '+m['released'],m['name'],m['version'],'Stable release',
+   'See the model card for setup, intended uses and limitations.',format(m['downloads'],','),'Downloads in 30 days',
+   'Check the checkpoint name before comparing results.',url,[('Published scores','/benchmarks/#published')]))
 def modelrow(x):
  key,num,title,v,status,body,value,den,risk,url,ls=x
  return f'<article class="box release" id="{key}"><div><div class="kicker">{num} · {status}</div><h2>{title} <small>{v}</small></h2><p>{body}</p><p>{risk}</p>{links([("Model card",url)]+ls)}</div><aside><b>{value}</b>{den}</aside></article>'
-page('/models/','NetConfig models','Three reference releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Three reference releases','Start with Inkling 2 Mini for schema work. Choose Mini 1M for a small VLAN planner or Qwen3-4B for CLI drafts. All three are for offline research.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+section('Other model repositories',links([('Mini experiments',models+'NetConfig-Mini-Experiments'),('SmolLM2 study',models+'netconfig-mini-smollm2-135m'),('All models',models[:-1])])))
+page('/models/','NetConfig models','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
 updates=[
  ('22 Dec 2026','stateful-study','Seven adapters face the same 648 cases','Inkling v71 scores highest on YANG. v98 leads on conflicts and reconciliation. v143 combines edits best, passing 93 of 104. All seven failed every reconciliation request that needed an edit. The next useful test is whether a planner can change the requested setting while leaving protected settings intact.',[('See the comparison','/benchmarks/#stateful'),('Evaluation report',report+'REPORT.md')]),
  ('22 Dec 2026','incident-comparison','One correct answer separates the top two models','NetConfig Qwen3-4B scored 86/108 and Qwen2.5-1.5B scored 85/108. Recovery verification was the weak point at 69.4% versus 77.8%. NetConfig accepted a self-ping at the night market in all three answer orders. Inkling and Mini 1M did not take this test.',[('Dashboard',dash),('Analysis',article),('Decision CSV',dcsv),('Benchmark ZIP',zipfile)]),
