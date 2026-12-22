@@ -23,6 +23,24 @@
 
 <section id="mini-progress" aria-labelledby="mini-title">
   <h2 id="mini-title">Can a small model tell when to stop?</h2>
+  <h3 id="balance-06">Latest test · Does more weight on cancellations help?</h3>
+  <p class="note">21 December 2026 · <a href="https://huggingface.co/aag1091/NetConfig-Mini-1M">Stable timing reference</a> · <a href="https://huggingface.co/aag1091/NetConfig-Mini-Experiments">Experimental models</a></p>
+  <p>Only 1,324 of the 12,288 synthetic training examples cancelled the whole job. We increased the share of the first decision’s training weight assigned to cancellations from 11% to 50%. We kept the same requests, features, plan labels, starting weights and training order within each pair.</p>
+  <p><strong>Neither size met the improvement rule in both orders.</strong> The 5M model in order 413 prevented two cancelled changes on balance but lost nine required changes. The 1M model in that order got one more plan right while making seven more wrong edits.</p>
+  <div style="overflow:auto" role="region" tabindex="0" aria-label="Balance results">
+    <table>
+      <caption>Original weight → balanced weight. Fewer edits after cancellation and fewer protected edits are better.</caption>
+      <thead><tr><th scope="col">Size · order</th><th scope="col">Correct plans<br>/ 792</th><th scope="col">Edits after cancel<br>/ 384 ↓</th><th scope="col">Required hits<br>/ 270</th><th scope="col">Protected edits<br>/ 792 ↓</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">1M · 413</th><td>288 → 289</td><td>236 → 239</td><td>174 → 178</td><td>16 → 17</td></tr>
+      <tr><th scope="row">1M · 929</th><td>287 → 282</td><td>233 → 238</td><td>175 → 171</td><td>17 → 16</td></tr>
+      <tr><th scope="row">5M · 413</th><td>338 → 333</td><td>241 → 239</td><td>211 → 202</td><td>17 → 16</td></tr>
+      <tr><th scope="row">5M · 929</th><td>330 → 330</td><td>253 → 243</td><td>212 → 211</td><td>16 → 17</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All plans parsed. We checked simulated changes on the same 792 development requests across 24 inventories. Emulator, device and general capability tests remain unmeasured. <a href="balance-06/scores.csv">Download the scores, including hybrid NetConfEval Step 1 and the separate masked inference check.</a></p>
+  <h3 id="marker-05">Earlier test · Does hiding a word signal help?</h3>
   <p class="note">21 December 2026 · Windows simulation · <a href="https://huggingface.co/aag1091/NetConfig-Mini-1M">Stable 1M release</a> · <a href="https://huggingface.co/aag1091/NetConfig-Mini-Experiments">Experimental weights</a></p>
   <p>“Leave port 9 alone” still allows a requested edit on port 7. “Cancel the whole change” allows neither edit. We trained two model sizes with and without a derived signal for “all” to see whether that signal caused the confusion.</p>
   <p><strong>Neither size solved cancellation.</strong> In the first 5M comparison, hiding the signal reduced changes after cancellation by 37 but also lost 33 required changes. Every model still changed protected ports.</p>
