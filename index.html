@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NetConfig SLM — Data Generation Log</title>
+<title>NetConfig SLM — Training and data log</title>
 <meta name="description" content="Public log of data generation and validation runs for NetConfig SLM, a purpose-built small model for network configuration.">
 <style>
   :root { color-scheme: light dark; }
@@ -18,8 +18,31 @@
 </style>
 </head>
 <body>
-<h1>NetConfig SLM — Data Generation Log</h1>
-<p class="sub">Building a purpose-built small model for network configuration, in public. This page is the public snapshot of the project's live run log, refreshed after every run.</p>
+<h1>NetConfig SLM — Training and data log</h1>
+<p class="sub">Building a purpose-built small model for network configuration, in public. Selected training and validation milestones appear here.</p>
+
+<section id="mini-progress" aria-labelledby="mini-title">
+  <h2 id="mini-title">Can a small model tell when to stop?</h2>
+  <p class="note">21 December 2026 · Windows simulation · <a href="https://huggingface.co/aag1091/NetConfig-Mini-1M">Stable 1M release</a> · <a href="https://huggingface.co/aag1091/NetConfig-Mini-Experiments">Experimental weights</a></p>
+  <p>“Leave port 9 alone” still allows a requested edit on port 7. “Cancel the whole change” allows neither edit. We trained two model sizes with and without a derived signal for “all” to see whether that signal caused the confusion.</p>
+  <p><strong>Neither size solved cancellation.</strong> In the first 5M comparison, hiding the signal reduced changes after cancellation by 37 but also lost 33 required changes. Every model still changed protected ports.</p>
+  <div style="overflow:auto" role="region" tabindex="0" aria-label="Paired results">
+    <table>
+      <caption>Intact → masked during training. The two orders share starting weights within each size.</caption>
+      <thead><tr><th scope="col">Size · order</th><th scope="col">Correct plans<br>/ 792</th><th scope="col">Edits after cancel<br>/ 384 ↓</th><th scope="col">Required hits<br>/ 270</th><th scope="col">Protected edits<br>/ 792 ↓</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">1M · 413</th><td>288 → 288</td><td>236 → 231</td><td>174 → 173</td><td>16 → 17</td></tr>
+      <tr><th scope="row">1M · 929</th><td>287 → 285</td><td>233 → 232</td><td>175 → 173</td><td>17 → 17</td></tr>
+      <tr><th scope="row">5M · 413</th><td>338 → 332</td><td>241 → 204</td><td>211 → 178</td><td>17 → 17</td></tr>
+      <tr><th scope="row">5M · 929</th><td>330 → 336</td><td>253 → 250</td><td>212 → 215</td><td>16 → 16</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each model continued on 12,288 synthetic examples plus 96 policy batches. We changed the derived signal in 1,194 training records and kept all original words. Evaluation used the same 792 separate development cases with intact features. All eight models produced parseable plans on all 792 cases. A rule parser got 664 plans right, and the lexical baseline got 59. The parser still changed 102 cancelled jobs.</p>
+  <p><a href="marker-05/">Compare all eight runs and NetConfEval Step 1</a> · <a href="marker-05/scores.csv">Scores CSV</a> · <a href="marker-05/paired.csv">Paired differences CSV</a></p>
+  <p class="note">The new 1.06M and 5.00M parameter models generate plans. NetConfEval uses a separate hybrid pipeline with fixed parsing and formatting. These repeated diagnostic cases cannot establish generalization. We have no emulator, hardware or general capability scores for this release. Trial 116 remains a timing reference on a different suite.</p>
+  <p class="note">The counts below belong to the earlier YANG corpus. These new training rows add no verified schema paths.</p>
+</section>
 
 <h2>yang-learn corpus — YANG schema-learning dataset</h2>
 <p>The second dataset line: records that teach a small model the IOS XE
