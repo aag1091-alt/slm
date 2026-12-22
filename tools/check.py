@@ -1,0 +1,45 @@
+"""Validate generated links, evidence and required site infrastructure."""
+import xml.etree.ElementTree as xml
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin,urlparse
+host='https://slm.aag1091.com'
+class Page(HTMLParser):
+ def __init__(self,path):
+  super().__init__()
+  self.ids=set()
+  self.links=[]
+  self.scripts=[]
+  self.feed(path.read_text('utf8'))
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if 'id' in a:
+   assert a['id'] not in self.ids,a['id']
+   self.ids.add(a['id'])
+  if tag=='script' and 'src' in a: self.scripts.append(a['src'])
+  for key in ('href','src'):
+   if key in a:self.links.append(a[key])
+def file(path):return Path(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
+pages={}
+for loc in xml.parse('sitemap.xml').findall('.//{*}loc'):
+ assert loc.text.startswith(host+'/')
+ path=urlparse(loc.text).path
+ pages[path]=Page(file(path))
+assert len(pages)==7
+for path,page in pages.items():
+ if path in ('/','/models/','/resources/','/benchmarks/','/research/'):
+  assert '/optional-ga4.js' in page.scripts and '/readership.js?v=2' in page.scripts
+ for url in page.links:
+  u=urlparse(urljoin(host+path,url))
+  if u.hostname!='slm.aag1091.com':continue
+  assert file(u.path).is_file(),(path,url)
+  if u.fragment and u.path in pages and not (u.path=='/' and u.fragment in ['mini-progress','incident-comparison']):
+   assert u.fragment in pages[u.path].ids,(path,url)
+for name in ['index.html','benchmarks/index.html']:
+ s=Path(name).read_text('utf8')
+ for score in ['283/300 94.3%','62/148 41.9%','93/104 89.4%','206/217 94.9%','168/217 77.4%','25/36 69.4%','28/36 77.8%']:
+  assert score in s,score
+assert Path('models/index.html').read_text('utf8').count('class="box release"')==3
+assert Path('CNAME').read_text().strip()=='slm.aag1091.com'
+assert any(Path('.').glob('google*.html'))
+print('Passed internal links, key scores, model count, tracking, verification and sitemap checks')
