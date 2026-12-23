@@ -49,7 +49,7 @@ def page(path,title,desc,body):
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/assets/lab.css?v=3" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
+<link href="/assets/lab.css?v=4" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
 <script defer src="/optional-ga4.js"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
@@ -144,11 +144,11 @@ hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class=
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
  ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
  ('cases','Stateful Bench','648','Public cases across 4 tracks','/benchmarks/#stateful'),
- ('data','YANG training set','239,139','Examples in the full corpus','/resources/#data'),
- ('chart','Path coverage','97.6%','75,194 of 77,026 raw paths',coverage)])+'</div>'
+ ('data','YANG archive','239,139','Examples in the earlier corpus','/resources/#data'),
+ ('chart','v372 coverage','100%','154,052 eligible declarations',coverage)])+'</div>'
 highlights=cards([
  ('chip','Default adapter','Start with Inkling v71','The default adapter passed 283 of 300 schema checks. It still struggles to resolve competing rules.',[('Get the adapter',ink),('Recent stats','/resources/#activity')]),
- ('code','Open problem','When should a port change?','A planner must distinguish “leave port 9 alone” from “cancel the entire change.” Both Mini sizes still made unwanted edits.',[('Read the cancellation study','/research/#mini-progress')]),
+ ('code','Mini Tasks v1','When should a port change?','Test six small tasks offline. Every Mini system passed 34 of 48 pairs. Standalone rules passed 36.',[('Compare the controls','/benchmarks/#mini-tasks')]),
  ('globe','Interactive lab','Would you close the ticket?','Check the evidence in a night market, a busy arena and ten other simulated networks. Compare your decisions with four models.',[('Try the incident desk',demo)])])
 cta=f'<section class="wrap call"><div><h2>Bring your own model</h2><p>Run the same cases offline and share a failure others can reproduce.</p></div>{link("Get the benchmark",bench,"primary")}</section>'
 # Reviewed aggregate results remain separate from the rotating Hub snapshot.
@@ -169,21 +169,41 @@ def scoreline(row):
  return [escape(name)+'<small class="stage">'+escape(status)+'</small>',measure(clean,214),measure(full,217),measure(trans),measure(conf),measure(flag)+(f' · {hits}/1680' if hits else '')]
 head=['Checkpoint','Bench214','V1 · 217','Translation mean · 1,665','Conflict mean · 1,680','Flag accuracy · 1,680']
 lines=list(map(scoreline,records))
-def matrix(rows):
+def matrix(rows,head=head):
  table=grid(head,rows)
  import re
  labels=iter(head[1:]*len(rows))
  return re.sub('<td>',lambda _:f'<td data-label="{next(labels)}">',table)
-scale_summary='On the same filtered dataset, scratch models passed 56, 70 and 87 of 214 questions as size grew from 500K to 1M to 2M. All three scored 0% on both NetConfEval means and returned no parseable flags in 1,680 cases each.'
-overview=section('Stable vs. latest Inkling',grid(['Test','v71 · Stable','v371 · Experimental'],[[head[i],lines[0][i],lines[1][i]] for i in (1,3,4,5)])+note('Why keep v71?', 'The models differ by one Bench214 answer, but v71 made 776 more correct conflict decisions. The 97.6% figure above measures structural coverage of schema paths. It is separate from model accuracy.')+links([('Scratch models · v372','/benchmarks/#scratch'),('All model families','/models/#families')]),link('All benchmarks','/benchmarks/#step1'),'comparison')
+scale_summary='With the shared v372 training data, the v07 decoders passed 56, 70, 87, 91 and 102 of 214 NetConfig questions as size grew from 500K to 10M. Each scored zero on both Step 1 means. The later 5M v10 decoder passed 75/214 and recovered 7.77% of expected translation entries on average.'
+overview=section('Stable vs. latest Inkling',grid(['Test','v71 · Stable','v371 · Experimental'],[[head[i],lines[0][i],lines[1][i]] for i in (1,3,4,5)])+note('Why keep v71?', 'The models differ by one Bench214 answer, but v71 made 776 more correct conflict decisions. The v372 coverage figure counts eligible schema declarations, excluding 33,627 obsolete items. It does not measure model accuracy.')+links([('Mini · 500K to 10M','/benchmarks/#mini-tasks'),('Standalone decoders','/benchmarks/#scratch'),('All model families','/models/#families')]),link('All benchmarks','/benchmarks/#step1'),'comparison')
 comparison=section('YANG and NetConfEval Step 1',note('Compare Bench214 first.','It excludes three original questions that overlapped with v71 training. The 217-case test is historical. Translation and conflict means award partial credit. Flag accuracy counts correct conflict decisions.')+matrix(lines[:10])+note('Reading the results.','v247-control leads Bench214 with 205 passes. v71 leads on conflict mean and flags. Qwen run 2 was a full fine-tune on older data, separate from the CLI release. Unavailable means no verified score for that test.')+links([('Inkling model card',ink),('Benchmark methods',tinker+'RESULTS.md'),('NetConfEval scoring',tinker+'NETCONFEVAL_RESULTS.md')]),link('Aggregate CSV','/assets/yang-results.csv'),'step1')
-comparison+=section('Experimental runs · v372',note('22 Dec 2026.',scale_summary)+matrix(lines[10:])+note('Status at verification.','5M and Inkling were training, 10M was queued and Qwen was paused. Pending means verification is incomplete. A measured 0% is a completed score. These experiments are separate from the released Mini VLAN planners.'),id='scratch')
+comparison+=section('Experimental runs · v372',note('Standalone decoders.',scale_summary)+matrix(lines[10:])+note('Status at verification.','Inkling v372 awaits verified scores and Qwen v372 is paused. A measured 0% is a completed score. Compare complete Mini systems in the next table.'),id='scratch')
+mini_hub=models+'NetConfig-Mini-Experiments'
+mini_tasks=project+'/tree/main/mini-tasks/v1'
+mini_rev=mini_hub+'/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/'
+with open('assets/mini-scores.csv',encoding='utf8',newline='') as f:
+ mini_data={r['build']:r for r in csv.DictReader(f)}
+mini_builds=['07-500K','07-1M','07-2M','10-5M','07-10M','07-5M']
+def mini_row(k):
+ v,size=k.split('-')
+ r=mini_data[k]
+ title=size+' v'+v+{'10-5M':' · latest','07-5M':' · reference'}.get(k,'')
+ return [link(title,mini_rev+'mini-'+size+'-v'+v+'.safetensors'),f"{int(r['weight_bytes'])/1e6:.2f} MB",r['netconfig_214']+'/214',r['translation_1665']+'/1665',r['joint_conflict_1680']+'/1680']
+def mini_matrix(labels,rows):return matrix(rows,labels)
+mini_grid=mini_matrix(['Download','Weights','NetConfig','Translation','Conflict + flag'],[mini_row(k) for k in mini_builds])
+mini_links=links([('Model card',mini_hub),('Shared CPU runner',mini_rev+'mini-runner.zip'),('Six tasks and scorer',mini_tasks),('All scores','/assets/mini-scores.csv')])
+mini_table=section('Mini with skills · experimental',note('23 Dec 2026.','Choose one weight file and the shared runner. The 5M default is v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
+def task_row(k,label):
+ r=mini_data[k]
+ return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
+mini_tests=section('Mini Tasks v1',note('One decision changes per pair.','Test data and voice VLANs, protected ports, cancellation, route permission, waypoint order and conflicts. A pair passes only when both answers are correct.')+mini_matrix(['System','Exact','Both correct','Unresolved'],[task_row(k,label) for k,label in [('rules','Standalone rules'),('fixed-permit','Parser + fixed permit and edit'),('fixed-deny','Parser + fixed deny and edit'),('07-500K','Each Mini with skills')]])+note('What the controls show.','Fixed deny and edit choices reproduced all 96 projected Mini answers. Standalone rules passed two more complete pairs. Each system left two of eight protected cases and two of eight cancellations unresolved. No edits were observed on the stopped targets. These are public development checks, with no hardware validation.')+links([('Run locally',mini_tasks),('Research notes','/research/#mini-tasks')]),link('Scores CSV','/assets/mini-scores.csv'),'mini-tasks')
+comparison+=mini_table+'<div class="wrap">'+note('Exact Step 1 answers.','These rows include the parser, adapter, guard and compiler. Translation checks waypoint order. Conflicts require both the full specification and the correct flag. The parser was refined on public examples. Fixed permit choices matched the earlier public policy result. NetConfig reused 211 unchanged responses from the original 217 requests.')+'</div>'+mini_tests
 families=section('Model families and experiments',cards([
  ('chip','YANG · Stable and experimental','Inkling 2 Mini','v71 is the reference. Compare v98, v143, both v247 variants, v270 and v371. v372 remains experimental.',[('All checkpoint scores','/benchmarks/#step1'),('Adapters',ink)]),
  ('code','Experimental · YANG','Scratch models','The 500K, 1M and 2M runs improved on Bench214 with size. None produced a usable conflict flag.',[('v372 results','/benchmarks/#scratch')]),
  ('globe','CLI and archived YANG','Qwen3-4B','CLI v0 parsed 252/252 requests, passed 249 in simulation and matched 219 intents automatically or 233 after review. Archived YANG run 2 passed 167/214.',[('CLI release',qwen),('Incident drills','/benchmarks/#openenv')]),
  ('chip','VLAN · Timing reference','Mini 1M Trial 116','Jetson replay matched 192/192 saved predictions. This checks reproducibility, not plan correctness.',[('Timing model',mini)]),
- ('data','VLAN · Experimental','Mini 1M and 5M','The marker and cancellation studies measure unintended edits. Their hybrid NetConfEval pipelines use fixed code to assemble outputs.',[('Checkpoints',models+'NetConfig-Mini-Experiments'),('Study','/research/#mini-progress'),('Hybrid scores','/balance-06/scores.csv')]),
+ ('data','VLAN · Earlier experiments','Marker 05 and Balance 06','The marker and cancellation studies measure unintended edits. Their hybrid NetConfEval pipelines use fixed code to assemble outputs.',[('Checkpoints',models+'NetConfig-Mini-Experiments'),('Study','/research/#mini-progress'),('Hybrid scores','/balance-06/scores.csv')]),
  ('code','VLAN · Experimental','SmolLM2 135M','All 192 development plans parsed. Only 32 were correct (16.7%). It asked for clarification every time and proposed zero edits.',[('Adapter and results',models+'netconfig-mini-smollm2-135m')])
 ]),id='families')
 pinned=''
@@ -193,7 +213,7 @@ if not any(r['sha']=='2da9abdd43212b5b679375997f3a90856742b6bc' and r['path']=='
  pinned=published(dict(rows=frozen,date='22 Dec 2026',path='results/inkling-648/comparison.csv',sha='2da9abdd43212b5b679375997f3a90856742b6bc'))
 pinned+='<div class="wrap">'+note('Stateful Bench v0.2.0 · 648 cases.','v71 is the reference. Other Inkling rows are experimental. For this study, the two v247 variants and v371 were identified by training and upload history without weight hash verification.')+'</div>'
 
-page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('500K through 10M.','10M passed 102 of 214 NetConfig cases. A fixed decision rule matched all models on the six new tasks. Compare the systems and the controls side by side.')+links([('Choose weights','/models/#mini-systems'),('Check the six tasks','/benchmarks/#mini-tasks'),('Run offline',mini_tasks)]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),
@@ -218,14 +238,15 @@ for i,m in enumerate(current,1):
 def modelrow(x):
  key,num,title,v,status,body,value,den,risk,url,ls=x
  return f'<article class="box release" id="{key}"><div><div class="kicker">{num} · {status}</div><h2>{title} <small>{v}</small></h2><p>{body}</p><p>{risk}</p>{links([("Model card",url)]+ls)}</div><aside><b>{value}</b>{den}</aside></article>'
-page('/models/','NetConfig models','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+families+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
+page('/models/','NetConfig models','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+mini_table+families+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
 updates=[
+ ('23 Dec 2026','mini-tasks','Can a fixed rule match the model?','All eight Mini systems answered 74 of 96 new requests correctly and passed 34 of 48 complete pairs. A fixed deny and edit fallback with the same parser and guard matched every answer. Standalone rules scored 72 and 36. These results do not establish a learning advantage. We published five sizes with two tagged 5M choices. v07 passed 94/214 on NetConfig with skills and v10 passed 77/214.',[('Model downloads','/models/#mini-systems'),('Compare the controls','/benchmarks/#mini-tasks'),('Reproduce',mini_tasks)]),
  ('22 Dec 2026','scale-study','How far do small models get on YANG?',scale_summary,[('Compare NetConfEval and both YANG tests','/benchmarks/#step1'),('Aggregate scores','/assets/yang-results.csv')]),
  ('22 Dec 2026','stateful-study','Seven adapters face the same 648 cases','Inkling v71 scores highest on YANG. v98 leads on conflicts and reconciliation. v143 combines edits best, passing 93 of 104. All seven failed every reconciliation request that needed an edit. The next useful test is whether a planner can change the requested setting while leaving protected settings intact.',[('See the comparison','/benchmarks/#stateful'),('Evaluation report',report+'REPORT.md')]),
  ('22 Dec 2026','incident-comparison','One correct answer separates the top two models','NetConfig Qwen3-4B scored 86/108 and Qwen2.5-1.5B scored 85/108. Recovery verification was the weak point at 69.4% versus 77.8%. NetConfig accepted a self-ping at the night market in all three answer orders. Inkling and Mini 1M did not take this test.',[('Dashboard',dash),('Analysis',article),('Decision CSV',dcsv),('Benchmark ZIP',zipfile)]),
  ('21 Dec 2026','mini-progress','More weight on cancellations did not solve the problem','The Mini study increased the share of first-decision training weight for cancellations from 11% to 50%. Neither size improved consistently across the two orders. In order 413, the 5M variant avoided two unwanted changes on balance but lost nine required edits. The 792 diagnostic requests were reused for development.',[('Score CSV','/balance-06/scores.csv'),('Experimental weights',models+'NetConfig-Mini-Experiments')]),
  ('Earlier Mini study','marker-05','Hiding a word signal also cost required edits','In the first 5M comparison, hiding the derived signal for “all” prevented 37 changes after cancellation but lost 33 required changes. Every model still edited protected ports.',[('Detailed study','/marker-05/'),('Paired CSV','/marker-05/paired.csv'),('Scores','/marker-05/scores.csv')]),
- ('16 Dec 2026','corpus','Structural coverage reached 97.6%','The YANG corpus covers 75,194 raw paths. The current corpus contains 239,139 training records. The default v71 adapter was trained earlier on 105,406 records. The corpus count does not describe what that adapter saw.',[('Coverage map',coverage),('Build report',yang+'corpus/BUILD_V371_LOG.md')]),
+ ('16 Dec 2026','corpus','Structural coverage reached 97.6%','The YANG corpus covers 75,194 raw paths. That earlier corpus contained 239,139 training records. The default v71 adapter was trained earlier on 105,406 records. The corpus count does not describe what that adapter saw.',[('Coverage map',coverage),('Build report',yang+'corpus/BUILD_V371_LOG.md')]),
  ('05 Dec 2026','reference','Inkling becomes the YANG reference','The full adapter passed 206 of the original 217 questions. Qwen run 2 passed 168. On NetConfEval Step 1, Inkling reached 98.21% mean translation accuracy and 94.57% mean conflict accuracy.',[('Compare models','/benchmarks/#yang'),('YANG article',blog+'post/teaching-a-small-model-the-yang-schema-and-benchmarking-it/')])]
 def update(u):
  date,tag,title,body,ls=u
@@ -234,6 +255,7 @@ page('/research/','NetConfig research log','The latest NetConfig results, limita
 def directory(rows):
  return '<div class="box directory">'+''.join(f'<div><div><h3>{name}</h3><p>{desc}</p></div>{links(ls)}</div>' for name,desc,ls in rows)+'</div>'
 repos=[
+ ('Mini Tasks v1','Six offline checks for scope and routing. Includes a Python standard library baseline, scorer and a model adapter.',[('Code and tests',mini_tasks),('Downloads',mini_hub),('Score table','/benchmarks/#mini-tasks')]),
  ('NetConfig SLM','Main repository, schema work and plan engine.',[('GitHub',project),('Roadmap',project+'/blob/main/docs/ROADMAP.md'),('Plan contract',project+'/blob/main/docs/PLAN_CONTRACT.md')]),
  ('Stateful Bench','648 public cases, offline graders and answer files.',[('GitHub',bench),('Score your model',bench+'/blob/main/NETCONFEVAL.md'),('Results',report+'REPORT.md')]),
  ('OpenEnv','Incident simulation and stateful VLAN planner.',[('GitHub',env),('Try the lab',demo),('Share results',env+'/issues/1')]),

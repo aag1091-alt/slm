@@ -55,3 +55,12 @@ for expected in ['98.21%','94.57%','1631/1680','89.31%','58.76%','50.89%',
 for name in ['index.html','research/index.html','models/index.html']:
  assert '/benchmarks/#step1' in Path(name).read_text('utf8'),name
 print('Passed archived, experimental and Step 1 result checks')
+
+# Public Mini releases remain distinct from the stable selection.
+for page in ['models/index.html','benchmarks/index.html']:
+ text=Path(page).read_text('utf8')
+ for label in ['mini-5M-v07.safetensors','mini-5M-v10.safetensors','mini-10M-v07.safetensors',
+               'mini-runner.zip','/assets/mini-scores.csv','77/214','94/214','102/214']:
+  assert label in text,(page,label)
+assert '34/48' in bench and '36/48' in bench
+print('Passed Mini release and paired controls checks')

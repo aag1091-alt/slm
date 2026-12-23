@@ -12,7 +12,8 @@ Qwen3-4B-Base run 2,Archived fine-tune,167,168,,,,
 Scratch 500K v372,Experimental,56,58,0,0,0,0
 Scratch 1M v372,Experimental,70,72,0,0,0,0
 Scratch 2M v372,Experimental,87,89,0,0,0,0
-Scratch 5M v372,Experimental,pending,pending,pending,pending,pending,
-Scratch 10M v372,Experimental,pending,pending,pending,pending,pending,
+Scratch 5M v07,Experimental,91,93,0,0,0,0
+Scratch 5M v10,Experimental,75,76,7.77,0,0,0
+Scratch 10M v07,Experimental,102,105,0,0,0,0
 Inkling 2 Mini v372,Experimental,pending,pending,pending,pending,pending,
 Qwen v372,Paused,,,,,,
