@@ -25,9 +25,9 @@ for loc in xml.parse('sitemap.xml').findall('.//{*}loc'):
  assert loc.text.startswith(host+'/')
  path=urlparse(loc.text).path
  pages[path]=Page(file(path))
-assert len(pages)==7
+assert len(pages)==8
 for path,page in pages.items():
- if path in ('/','/models/','/resources/','/benchmarks/','/research/'):
+ if path in ('/challenge/','/','/models/','/resources/','/benchmarks/','/research/'):
   assert '/optional-ga4.js' in page.scripts and '/readership.js?v=2' in page.scripts
  for url in page.links:
   u=urlparse(urljoin(host+path,url))

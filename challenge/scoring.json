@@ -1,0 +1,542 @@
+{
+  "festival-0-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "The phone self-assigned a link-local address. Check whether the server receives requests and has addresses to offer."
+  },
+  "festival-7-diagnose": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "The phone self-assigned a link-local address. Check whether the server receives requests and has addresses to offer."
+  },
+  "festival-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "The phone self-assigned a link-local address. Check whether the server receives requests and has addresses to offer."
+  },
+  "festival-0-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "The server can now offer new addresses without disturbing current leases. Resetting radios cannot expand a pool."
+  },
+  "festival-7-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "The server can now offer new addresses without disturbing current leases. Resetting radios cannot expand a pool."
+  },
+  "festival-42-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "The server can now offer new addresses without disturbing current leases. Resetting radios cannot expand a pool."
+  },
+  "festival-0-verify": {
+    "correct": "AC",
+    "net": "AB",
+    "why": "A new lease and a completed page load check the entire affected path. The separate staff network was never broken."
+  },
+  "festival-7-verify": {
+    "correct": "CD",
+    "net": "AD",
+    "why": "A new lease and a completed page load check the entire affected path. The separate staff network was never broken."
+  },
+  "festival-42-verify": {
+    "correct": "BC",
+    "net": "BD",
+    "why": "A new lease and a completed page load check the entire affected path. The separate staff network was never broken."
+  },
+  "warehouse-0-diagnose": {
+    "correct": "B",
+    "net": "B",
+    "why": "PoE denial events distinguish a switch power shortage from a radio or routing fault."
+  },
+  "warehouse-7-diagnose": {
+    "correct": "C",
+    "net": "C",
+    "why": "PoE denial events distinguish a switch power shortage from a radio or routing fault."
+  },
+  "warehouse-42-diagnose": {
+    "correct": "A",
+    "net": "A",
+    "why": "PoE denial events distinguish a switch power shortage from a radio or routing fault."
+  },
+  "warehouse-0-respond": {
+    "correct": "AB",
+    "net": "BC",
+    "why": "You need 352 + 48 + 10 \u2212 370 = 40 W. The display and demo panel free exactly 40 W."
+  },
+  "warehouse-7-respond": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "You need 352 + 48 + 10 \u2212 370 = 40 W. The display and demo panel free exactly 40 W."
+  },
+  "warehouse-42-respond": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "You need 352 + 48 + 10 \u2212 370 = 40 W. The display and demo panel free exactly 40 W."
+  },
+  "warehouse-0-verify": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "The APs need to rejoin and clients must be able to complete their actual task."
+  },
+  "warehouse-7-verify": {
+    "correct": "AC",
+    "net": "AC",
+    "why": "The APs need to rejoin and clients must be able to complete their actual task."
+  },
+  "warehouse-42-verify": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "The APs need to rejoin and clients must be able to complete their actual task."
+  },
+  "arena-0-diagnose": {
+    "correct": "A",
+    "net": "A",
+    "why": "The offered load exceeds the uplink capacity. Queue drops correlated with sync are the useful evidence."
+  },
+  "arena-7-diagnose": {
+    "correct": "B",
+    "net": "B",
+    "why": "The offered load exceeds the uplink capacity. Queue drops correlated with sync are the useful evidence."
+  },
+  "arena-42-diagnose": {
+    "correct": "B",
+    "net": "B",
+    "why": "The offered load exceeds the uplink capacity. Queue drops correlated with sync are the useful evidence."
+  },
+  "arena-0-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "100 \u2212 36 \u2212 14 leaves 50 Mb/s for replay traffic. A smaller cap wastes capacity."
+  },
+  "arena-7-respond": {
+    "correct": "A",
+    "net": "B",
+    "why": "100 \u2212 36 \u2212 14 leaves 50 Mb/s for replay traffic. A smaller cap wastes capacity."
+  },
+  "arena-42-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "100 \u2212 36 \u2212 14 leaves 50 Mb/s for replay traffic. A smaller cap wastes capacity."
+  },
+  "arena-0-verify": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "Both services must work during contention. An idle test would miss the fault."
+  },
+  "arena-7-verify": {
+    "correct": "AD",
+    "net": "AC",
+    "why": "Both services must work during contention. An idle test would miss the fault."
+  },
+  "arena-42-verify": {
+    "correct": "CD",
+    "net": "BD",
+    "why": "Both services must work during contention. An idle test would miss the fault."
+  },
+  "hotel-0-diagnose": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "The affected subnet may be using the wrong DNS view. Compare the actual resolver and the same query."
+  },
+  "hotel-7-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "The affected subnet may be using the wrong DNS view. Compare the actual resolver and the same query."
+  },
+  "hotel-42-diagnose": {
+    "correct": "AB",
+    "net": "BD",
+    "why": "The affected subnet may be using the wrong DNS view. Compare the actual resolver and the same query."
+  },
+  "hotel-0-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Updating the affected DHCP scope restores the intended resolver pair for new leases."
+  },
+  "hotel-7-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Updating the affected DHCP scope restores the intended resolver pair for new leases."
+  },
+  "hotel-42-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Updating the affected DHCP scope restores the intended resolver pair for new leases."
+  },
+  "hotel-0-verify": {
+    "correct": "B",
+    "net": "B",
+    "why": "The operator needs the named application path. A ping to an IP cannot verify that."
+  },
+  "hotel-7-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "The operator needs the named application path. A ping to an IP cannot verify that."
+  },
+  "hotel-42-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "The operator needs the named application path. A ping to an IP cannot verify that."
+  },
+  "ferry-0-diagnose": {
+    "correct": "AC",
+    "net": "AC",
+    "why": "Verify the alternate path can carry ticket traffic to its destination before moving the queue."
+  },
+  "ferry-7-diagnose": {
+    "correct": "CD",
+    "net": "CD",
+    "why": "Verify the alternate path can carry ticket traffic to its destination before moving the queue."
+  },
+  "ferry-42-diagnose": {
+    "correct": "AD",
+    "net": "AD",
+    "why": "Verify the alternate path can carry ticket traffic to its destination before moving the queue."
+  },
+  "ferry-0-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "A link light says little about upstream reachability. Move only the approved service that fits."
+  },
+  "ferry-7-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "A link light says little about upstream reachability. Move only the approved service that fits."
+  },
+  "ferry-42-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "A link light says little about upstream reachability. Move only the approved service that fits."
+  },
+  "ferry-0-verify": {
+    "correct": "B",
+    "net": "B",
+    "why": "The hold time prevents route flapping. Restart the healthy interval if probes fail again."
+  },
+  "ferry-7-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "The hold time prevents route flapping. Restart the healthy interval if probes fail again."
+  },
+  "ferry-42-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "The hold time prevents route flapping. Restart the healthy interval if probes fail again."
+  },
+  "museum-0-diagnose": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "The reading is 5 dB below the stated minimum. Compare both ends and watch new errors."
+  },
+  "museum-7-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "The reading is 5 dB below the stated minimum. Compare both ends and watch new errors."
+  },
+  "museum-42-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "The reading is 5 dB below the stated minimum. Compare both ends and watch new errors."
+  },
+  "museum-0-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "Use the working path while a qualified technician services the failing span."
+  },
+  "museum-7-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Use the working path while a qualified technician services the failing span."
+  },
+  "museum-42-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Use the working path while a qualified technician services the failing span."
+  },
+  "museum-0-verify": {
+    "correct": "BC",
+    "net": "BD",
+    "why": "A cumulative counter can retain history. Look for fresh errors and a working application."
+  },
+  "museum-7-verify": {
+    "correct": "AC",
+    "net": "AB",
+    "why": "A cumulative counter can retain history. Look for fresh errors and a working application."
+  },
+  "museum-42-verify": {
+    "correct": "CD",
+    "net": "AC",
+    "why": "A cumulative counter can retain history. Look for fresh errors and a working application."
+  },
+  "campus-0-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "Rapid MAC moves and spanning tree changes point to a possible layer 2 loop."
+  },
+  "campus-7-diagnose": {
+    "correct": "BC",
+    "net": "CD",
+    "why": "Rapid MAC moves and spanning tree changes point to a possible layer 2 loop."
+  },
+  "campus-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "Rapid MAC moves and spanning tree changes point to a possible layer 2 loop."
+  },
+  "campus-0-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Taking the identified temporary link out of service breaks the loop and leaves essential links intact."
+  },
+  "campus-7-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "Taking the identified temporary link out of service breaks the loop and leaves essential links intact."
+  },
+  "campus-42-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "Taking the identified temporary link out of service breaks the loop and leaves essential links intact."
+  },
+  "campus-0-verify": {
+    "correct": "AC",
+    "net": "AC",
+    "why": "Look for stable forwarding and restored service, rather than a change to inventory."
+  },
+  "campus-7-verify": {
+    "correct": "CD",
+    "net": "CD",
+    "why": "Look for stable forwarding and restored service, rather than a change to inventory."
+  },
+  "campus-42-verify": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "Look for stable forwarding and restored service, rather than a change to inventory."
+  },
+  "studio-0-diagnose": {
+    "correct": "B",
+    "net": "B",
+    "why": "Vary only packet size and check where the path stops forwarding."
+  },
+  "studio-7-diagnose": {
+    "correct": "C",
+    "net": "C",
+    "why": "Vary only packet size and check where the path stops forwarding."
+  },
+  "studio-42-diagnose": {
+    "correct": "A",
+    "net": "A",
+    "why": "Vary only packet size and check where the path stops forwarding."
+  },
+  "studio-0-respond": {
+    "correct": "C",
+    "net": "B",
+    "why": "The inner packet plus 80 bytes must fit in 1,500 bytes. The largest value is 1,420."
+  },
+  "studio-7-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "The inner packet plus 80 bytes must fit in 1,500 bytes. The largest value is 1,420."
+  },
+  "studio-42-respond": {
+    "correct": "C",
+    "net": "B",
+    "why": "The inner packet plus 80 bytes must fit in 1,500 bytes. The largest value is 1,420."
+  },
+  "studio-0-verify": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "Test the size boundary and the original application workload."
+  },
+  "studio-7-verify": {
+    "correct": "AC",
+    "net": "AC",
+    "why": "Test the size boundary and the original application workload."
+  },
+  "studio-42-verify": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "Test the size boundary and the original application workload."
+  },
+  "market-0-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "Compare who owns the lease with the devices answering for that IP."
+  },
+  "market-7-diagnose": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "Compare who owns the lease with the devices answering for that IP."
+  },
+  "market-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "Compare who owns the lease with the devices answering for that IP."
+  },
+  "market-0-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Correct the conflicting manual assignment without disturbing the valid lease."
+  },
+  "market-7-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Correct the conflicting manual assignment without disturbing the valid lease."
+  },
+  "market-42-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Correct the conflicting manual assignment without disturbing the valid lease."
+  },
+  "market-0-verify": {
+    "correct": "A",
+    "net": "C",
+    "why": "The service needs to work on both devices at the same time."
+  },
+  "market-7-verify": {
+    "correct": "C",
+    "net": "B",
+    "why": "The service needs to work on both devices at the same time."
+  },
+  "market-42-verify": {
+    "correct": "C",
+    "net": "B",
+    "why": "The service needs to work on both devices at the same time."
+  },
+  "train-0-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "A large common offset and zero peers point to synchronization rather than feed latency."
+  },
+  "train-7-diagnose": {
+    "correct": "BC",
+    "net": "CD",
+    "why": "A large common offset and zero peers point to synchronization rather than feed latency."
+  },
+  "train-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "A large common offset and zero peers point to synchronization rather than feed latency."
+  },
+  "train-0-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Correct the source of drift and let the approved policy converge without an abrupt jump."
+  },
+  "train-7-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Correct the source of drift and let the approved policy converge without an abrupt jump."
+  },
+  "train-42-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Correct the source of drift and let the approved policy converge without an abrupt jump."
+  },
+  "train-0-verify": {
+    "correct": "B",
+    "net": "B",
+    "why": "Improvement alone is insufficient. Verify sustained accuracy and compare the passenger display with the feed."
+  },
+  "train-7-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "Improvement alone is insufficient. Verify sustained accuracy and compare the passenger display with the feed."
+  },
+  "train-42-verify": {
+    "correct": "A",
+    "net": "A",
+    "why": "Improvement alone is insufficient. Verify sustained accuracy and compare the passenger display with the feed."
+  },
+  "expo-0-diagnose": {
+    "correct": "AB",
+    "net": "AB",
+    "why": "Strong signal can coexist with busy airtime. Compare the wireless path with wired service."
+  },
+  "expo-7-diagnose": {
+    "correct": "BC",
+    "net": "CD",
+    "why": "Strong signal can coexist with busy airtime. Compare the wireless path with wired service."
+  },
+  "expo-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "Strong signal can coexist with busy airtime. Compare the wireless path with wired service."
+  },
+  "expo-0-respond": {
+    "correct": "B",
+    "net": "A",
+    "why": "Channel 11 has the most free airtime in this survey. Start with a single radio."
+  },
+  "expo-7-respond": {
+    "correct": "A",
+    "net": "B",
+    "why": "Channel 11 has the most free airtime in this survey. Start with a single radio."
+  },
+  "expo-42-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "Channel 11 has the most free airtime in this survey. Start with a single radio."
+  },
+  "expo-0-verify": {
+    "correct": "AC",
+    "net": "AC",
+    "why": "Check actual client experience and retry rates before expanding the change."
+  },
+  "expo-7-verify": {
+    "correct": "CD",
+    "net": "CD",
+    "why": "Check actual client experience and retry rates before expanding the change."
+  },
+  "expo-42-verify": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "Check actual client experience and retry rates before expanding the change."
+  },
+  "library-0-diagnose": {
+    "correct": "AB",
+    "net": "BD",
+    "why": "Check that both links forward and whether each flow is pinned to one member."
+  },
+  "library-7-diagnose": {
+    "correct": "BC",
+    "net": "BC",
+    "why": "Check that both links forward and whether each flow is pinned to one member."
+  },
+  "library-42-diagnose": {
+    "correct": "BD",
+    "net": "BD",
+    "why": "Check that both links forward and whether each flow is pinned to one member."
+  },
+  "library-0-respond": {
+    "correct": "A",
+    "net": "A",
+    "why": "Different flows can land on different members. One pinned flow cannot use both links at once."
+  },
+  "library-7-respond": {
+    "correct": "B",
+    "net": "B",
+    "why": "Different flows can land on different members. One pinned flow cannot use both links at once."
+  },
+  "library-42-respond": {
+    "correct": "C",
+    "net": "C",
+    "why": "Different flows can land on different members. One pinned flow cannot use both links at once."
+  },
+  "library-0-verify": {
+    "correct": "C",
+    "net": "C",
+    "why": "The aggregate and single-flow measurements describe different capabilities."
+  },
+  "library-7-verify": {
+    "correct": "B",
+    "net": "B",
+    "why": "The aggregate and single-flow measurements describe different capabilities."
+  },
+  "library-42-verify": {
+    "correct": "B",
+    "net": "B",
+    "why": "The aggregate and single-flow measurements describe different capabilities."
+  }
+}

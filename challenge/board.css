@@ -1,0 +1,18 @@
+.contest{max-width:1020px}.pitch{display:grid;grid-template-columns:1.8fr 1fr;gap:5%;align-items:center;padding:64px 0 0}
+.pitch h1{font-size:clamp(36px,5vw,65px);margin:16px 0}.pitch p{font-size:19px;max-width:530px}
+.pitch aside{background:#202043;color:white;padding:28px;border-radius:20px}
+.pitch aside strong{font:700 62px var(--mono)}.pitch aside span{color:#b5b2dc;font-size:28px}
+.pitch aside p{font-size:15px;color:#efedff;margin-bottom:0}.pitch aside .eyebrow{color:#c9c6ff}
+.ticks{height:22px;background:repeating-linear-gradient(to right,transparent 0 calc(8.333% - 4px),#202043 calc(8.333% - 4px) 8.333%),linear-gradient(to right,#71e0bb 75%,#535276 75%)}
+.contest section{margin-top:60px}.contest .fine,.contest #hint{font-size:14px;color:var(--muted)}
+.contest h3{margin:22px 0 10px}.desk{padding:clamp(16px,3vw,34px);margin-top:18px}
+.contest button{cursor:pointer;font-weight:600}.contest button:disabled{opacity:.5;cursor:default}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#answers button{text-align:left;color:var(--text);background:white;border:1px solid #c9c6e4;padding:16px;border-radius:10px}
+#answers button[aria-pressed=true]{background:#eeedff;border-color:var(--ink);color:#3b2bad}
+#ticket h3{margin-top:0}.contest pre{padding:15px;background:#201e3c;color:white;overflow:auto;border-radius:10px}
+.contest label{display:block;font-weight:600}.contest input{display:block;width:100%;max-width:510px;padding:12px;margin:7px 0 20px;border:1px solid #c9c6e4;border-radius:8px;font:inherit}
+.contest a:not(.ln){color:var(--ink);text-decoration:underline}.contest [hidden]{display:none}
+.contest .actions{flex-wrap:wrap}.contest table{border-radius:10px;overflow:hidden}
+@media(max-width:780px){.pitch,#answers{grid-template-columns:1fr}.pitch{gap:24px;padding-top:34px}.contest section{margin-top:36px}}
+@media(min-width:781px) and (max-width:1100px){header .repo{display:none}header nav{gap:13px}}

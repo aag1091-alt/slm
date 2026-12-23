@@ -1,0 +1,249 @@
+{
+  "festival-0-verify": {
+    "site": "Festival grounds",
+    "incident": "Visitors join the festival Wi-Fi but the food truck ordering page never loads. Staff tablets on a separate network work.",
+    "readings": {
+      "Guest associations": "1,240",
+      "Radio retries": "3%",
+      "New client": "169.254.8.22"
+    },
+    "evidence": [
+      "Guest pool: 1,250 of 1,250 leased. 82 Discovers, zero Offers. A reserved, conflict-checked overflow range on this subnet is approved.",
+      "Overflow active. The queue is still growing. Which two checks justify closing?"
+    ],
+    "question": "Pick two end-to-end checks.",
+    "select": 2,
+    "options": {
+      "A": "Fresh guest gets a valid lease",
+      "B": "Existing staff tablet still works",
+      "C": "Fresh guest opens the ordering page",
+      "D": "AP uptime is over a day"
+    }
+  },
+  "warehouse-0-verify": {
+    "site": "Warehouse 7",
+    "incident": "A new camera came online. Two ceiling access points lost power. The supervisor needs both back before dispatch.",
+    "readings": {
+      "PoE budget": "370 W",
+      "In use": "352 W",
+      "Offline APs": "2 \u00d7 24 W"
+    },
+    "evidence": [
+      "Both ports report insufficient power. The change policy requires 10 W of spare capacity after recovery. Only these nonessential loads may move.",
+      "The two devices have moved. Both APs now draw 24 W each. The switch reports 360 W used."
+    ],
+    "question": "Which two signals confirm service recovery?",
+    "select": 2,
+    "options": {
+      "A": "Camera still records",
+      "B": "Both APs joined the controller",
+      "C": "Both aisles complete a scan",
+      "D": "Uplink speed stays at 1 Gb/s"
+    }
+  },
+  "arena-0-verify": {
+    "site": "Riverside arena",
+    "incident": "The director sees a frozen video feed whenever the replay server syncs. Keep both services running on the same uplink.",
+    "readings": {
+      "Link capacity": "100 Mb/s",
+      "Live feed": "36 Mb/s",
+      "Replay sync": "86 Mb/s"
+    },
+    "evidence": [
+      "Live queue drops spike during each transfer. The event requires 36 Mb/s for live video plus 14 Mb/s of control and safety margin.",
+      "Sync is capped at 50 Mb/s. The next replay transfer starts now."
+    ],
+    "question": "Pick the two acceptance checks.",
+    "select": 2,
+    "options": {
+      "A": "Live queue drops stop under load",
+      "B": "Replay still advances",
+      "C": "Sync finishes before kick-off",
+      "D": "The sync queue empties at idle"
+    }
+  },
+  "hotel-0-verify": {
+    "site": "Harbor hotel",
+    "incident": "Front desk staff can reach the booking service by IP. Its internal hostname fails only on the new staff network.",
+    "readings": {
+      "HTTPS by IP": "Reachable",
+      "Name lookup": "NXDOMAIN",
+      "Affected desks": "8 of 24"
+    },
+    "evidence": [
+      "The new scope supplies a public resolver. The approved internal pair returns the correct private answer. Other scopes are healthy.",
+      "A test desk renewed its lease and sees the internal resolver pair."
+    ],
+    "question": "What proves the booking path is back?",
+    "select": 1,
+    "options": {
+      "A": "The original IP still responds",
+      "B": "The desk resolves the hostname and completes a test lookup in the booking app",
+      "C": "The staff gateway answers"
+    }
+  },
+  "ferry-0-verify": {
+    "site": "Island ferry",
+    "incident": "Ticket readers time out. The primary circuit still reports link up, but its provider has confirmed an upstream outage. The backup is metered.",
+    "readings": {
+      "Primary loss": "100%",
+      "Backup capacity": "12 Mb/s",
+      "Ticket traffic": "3 Mb/s"
+    },
+    "evidence": [
+      "The backup reaches the ticket service. Public Wi-Fi uses 28 Mb/s. Only ticketing is approved for the backup.",
+      "Readers work on backup. Primary probes have passed for two minutes. Policy requires ten consecutive healthy minutes before failback."
+    ],
+    "question": "What should happen now?",
+    "select": 1,
+    "options": {
+      "A": "Move everything back",
+      "B": "Stay on backup for at least eight more healthy minutes",
+      "C": "Disable health probes"
+    }
+  },
+  "museum-0-verify": {
+    "site": "City museum",
+    "incident": "Interactive displays in one wing disconnect intermittently after a maintenance visit. A redundant fiber path is available.",
+    "readings": {
+      "Receive power": "\u221219 dBm",
+      "Supported minimum": "\u221214 dBm",
+      "CRC errors": "+390 / min"
+    },
+    "evidence": [
+      "The receive side is below specification. The redundant path is tested, approved and has spare capacity.",
+      "After service the receive reading is \u221210 dBm. The acceptable range is \u221214 to \u22123 dBm."
+    ],
+    "question": "Select two checks before restoring normal routing.",
+    "select": 2,
+    "options": {
+      "A": "The old cumulative CRC count is nonzero",
+      "B": "A controlled test adds no CRC errors",
+      "C": "A display sustains a test session",
+      "D": "The backup path still works"
+    }
+  },
+  "campus-0-verify": {
+    "site": "University campus",
+    "incident": "Every wired lecture podium slows down when a temporary demonstration bench is connected. Audio and video stutter together.",
+    "readings": {
+      "Broadcast rate": "74,000/s",
+      "MAC moves": "680/min",
+      "Affected rooms": "12"
+    },
+    "evidence": [
+      "The moves alternate between the temporary bench ports. Facilities confirms an accidental loop on the bench. The incident lead approves isolating that bench only.",
+      "The temporary link is isolated. Which two readings show that the network has stabilized?"
+    ],
+    "question": "Select two live indicators.",
+    "select": 2,
+    "options": {
+      "A": "Broadcasts return to baseline",
+      "B": "IP lease counts stay steady",
+      "C": "MAC moves stop and podium streams recover",
+      "D": "Total stored MAC entries stay high"
+    }
+  },
+  "studio-0-verify": {
+    "site": "Animation studio",
+    "incident": "Render jobs reach cloud storage over a new tunnel. Small transfers work, but larger transfers hang. You have an approved lab replica.",
+    "readings": {
+      "Outer MTU": "1,500 B",
+      "Tunnel overhead": "80 B",
+      "Inner MTU": "1,500 B"
+    },
+    "evidence": [
+      "The lab confirms a fixed 80-byte encapsulation overhead. No other headers need to be added to the inner IP packet in this exercise.",
+      "The lab tunnel now uses the calculated MTU. Before proposing a rollout, what should you verify?"
+    ],
+    "question": "Pick two tests.",
+    "select": 2,
+    "options": {
+      "A": "Only tiny pings work",
+      "B": "A full render upload completes",
+      "C": "Packets at the calculated boundary traverse the tunnel",
+      "D": "The storage account name is unchanged"
+    }
+  },
+  "market-0-verify": {
+    "site": "Night market",
+    "incident": "Two vendor tablets alternate between working and losing connectivity. One address keeps changing its hardware mapping.",
+    "readings": {
+      "Address": "192.0.2.45",
+      "MAC addresses": "2 seen",
+      "Lease time left": "3 h"
+    },
+    "evidence": [
+      "Tablet A has a valid lease. The owner confirms tablet B was manually configured with the same address. Both should use DHCP and the pool has room.",
+      "Both tablets have reconnected."
+    ],
+    "question": "What should you check before leaving?",
+    "select": 1,
+    "options": {
+      "A": "Each tablet holds a different IP and completes a test order",
+      "B": "The AP has no CRC errors",
+      "C": "One tablet can ping itself"
+    }
+  },
+  "train-0-verify": {
+    "site": "Commuter rail",
+    "incident": "Station display logs are seven minutes ahead. The scheduling feed arrives on time, but the screens show old departures.",
+    "readings": {
+      "Clock offset": "+420 s",
+      "NTP peers": "0 reachable",
+      "Feed lag": "0.3 s"
+    },
+    "evidence": [
+      "A template points the signage group to a retired time source. Two approved internal peers are healthy. Manual clock jumps are prohibited.",
+      "The offset has fallen to 18 seconds. The acceptance limit is 2 seconds across three consecutive samples."
+    ],
+    "question": "Can the ticket close?",
+    "select": 1,
+    "options": {
+      "A": "Yes, one source is reachable",
+      "B": "No, monitor until three samples meet the limit and departures match",
+      "C": "Yes, the offset is smaller"
+    }
+  },
+  "expo-0-verify": {
+    "site": "Design expo",
+    "incident": "Visitors at two adjacent booths have a strong signal and very poor throughput. Both radios share the same busy channel.",
+    "readings": {
+      "Client signal": "\u221248 dBm",
+      "Channel busy": "94%",
+      "Wired load": "14%"
+    },
+    "evidence": [
+      "A survey of the approved 20 MHz channels shows channel 1 at 94% busy, 6 at 79%, and 11 at 18%. A neighboring AP must remain on 1. One test radio can change.",
+      "Utilization drops to 42% after the trial. A booth owner still reports slowness."
+    ],
+    "question": "Pick two checks before extending the change.",
+    "select": 2,
+    "options": {
+      "A": "Compare retries before and after",
+      "B": "Ignore the client report",
+      "C": "Repeat a client transaction under comparable load",
+      "D": "Change all radios at once"
+    }
+  },
+  "library-0-verify": {
+    "site": "Central library",
+    "incident": "A single backup stream tops out near 1 Gb/s after two 1 Gb/s links were bundled. Staff expected one stream to reach 2 Gb/s.",
+    "readings": {
+      "Port channel": "2 \u00d7 1 Gb/s",
+      "Single stream": "940 Mb/s",
+      "Link errors": "0"
+    },
+    "evidence": [
+      "Both members forward. The bundle hashes each flow to one member. Reordering packets is prohibited. The storage service supports parallel jobs.",
+      "Four parallel flows now total 1.72 Gb/s. A single flow remains at 940 Mb/s."
+    ],
+    "question": "What should the handover say?",
+    "select": 1,
+    "options": {
+      "A": "The second link is broken",
+      "B": "Every stream can now reach 2 Gb/s",
+      "C": "Aggregate throughput improved, but one flow remains limited to one member"
+    }
+  }
+}

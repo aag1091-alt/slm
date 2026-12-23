@@ -40,7 +40,7 @@ def link(name,url,css='',ic=None):
  return f'<a class="ln {css}" href="{escape(url)}">{name} {icon(ic)}</a>'
 def links(items): return '<div class="links">'+''.join(link(*i) for i in items)+'</div>'
 logo='<a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a>'
-nav={'/':'Overview','/benchmarks/':'Benchmarks','/models/':'Models','/research/':'Research log','/resources/':'Resources'}
+nav={'/':'Overview','/benchmarks/':'Benchmarks','/challenge/':'Challenge','/models/':'Models','/research/':'Research log','/resources/':'Resources'}
 def page(path,title,desc,body):
  menu=''.join('<a '+('aria-current="page" ' if url==path else '')+f'href="{url}">{name}</a>' for url,name in nav.items())
  meta=escape(desc,quote=True)
@@ -49,7 +49,7 @@ def page(path,title,desc,body):
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/assets/lab.css?v=2" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
+<link href="/assets/lab.css?v=3" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
 <script defer src="/optional-ga4.js"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
@@ -139,7 +139,7 @@ feed=section('Latest publications',grid(['Stable model','Version','Released','30
  links([('All verified results','/benchmarks/#step1'),('Latest CSV · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
 hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
 <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v371 passed 202, but its conflict decisions were much less reliable.</p>
-<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Model library','/models/','secondary')}</div></div>
+<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Beat NetConfig 4B','/challenge/','secondary')}</div></div>
 <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
  ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
@@ -246,4 +246,19 @@ data=[
  ('Stateful Bench v0.2.0','300 YANG · 148 conflicts · 96 reconciliation · 104 composition.',[('Hugging Face',datasets+'netconfig-stateful-bench'),('Score table',report+'comparison.csv')]),
  ('Incident decisions','432 saved decisions with expected answers, selections and feedback.',[('Dashboard',dash),('Decisions CSV',dcsv),('Replay ZIP',zipfile)])]
 page('/resources/','NetConfig resources','Source repositories, model cards, datasets, benchmark scripts and downloadable evaluation files for NetConfig by Avinash Gosavi.',intro('Open source','Resources','Find the code, data and saved predictions behind each result. The evaluation files can be inspected without running a model.')+section('Repositories',directory(repos),link('Model library','/models/'))+section('Data and downloads',directory(data),id='data')+section('Hugging Face activity',grid(['Public repository','Downloads'],downloads)+note('Snapshot · '+activity['date']+'.','Hugging Face reports downloads over the preceding month. These counts can include automated requests and repeat downloads. They do not measure unique users.')+links([('Current counts on Hugging Face',models[:-1]),('Read the research',blog+'netconfig/')]),id='activity'))
+# Public challenge results are independent of the model publication rotation.
+def board(track):
+ entries=json.loads(Path('challenge/entries.json').read_text('utf8'))
+ quick=track=='quick'
+ rows=[dict(agent='NetConfig Qwen3-4B',score=9 if quick else 86,verify=9 if quick else 25,issue=0)]
+ rows.extend(r for r in entries if r['track']==track)
+ rows.sort(key=lambda r:(-r['score'],-r['verify'],r['issue']))
+ data=[]
+ for i,r in enumerate(rows,1):
+  source=link('@'+escape(r['author']),git+'slm/issues/'+str(int(r['issue']))) if r['issue'] else 'Archived reference'
+  data.append([str(i),escape(r['agent']),str(r['score'])+('/12' if quick else '/108')]+([] if quick else [str(r['verify'])+'/36'])+[source])
+ title='Quick · Recovery only' if quick else 'Full · All three stages'
+ return '<h3>'+title+'</h3>'+grid(['Rank','Agent','Score']+([] if quick else ['Recovery'])+['Source'],data)+('<p class="fine">No community entries yet. Be the first to submit.</p>' if len(rows)==1 else '')
+page('/challenge/','Beat NetConfig 4B','Test your agent on 12 network incidents. Play for free, compare recovery decisions and join the public leaderboard.',Path('tools/challenge.html').read_text('utf-8-sig').replace('BOARDS',board('quick')+board('full')))
+
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,dash,'/marker-05/'])+'</urlset>\n')

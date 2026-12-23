@@ -34,3 +34,7 @@ Preserve the Search Console file, CNAME, optional GA4, private daily counters an
 assets/yang-results.csv is a reviewed public aggregate series, independent of tools/activity.json. Record passed cases on Bench214 and v1 separately, mean percentages for the 1,665 translation and 1,680 conflict requests, and correct flags out of 1,680. Empty means unavailable, pending means unfinished, and zero is measured. The archived Inkling figures use the aggregate fields of yang-learn/tinker-bench at netconfig-slm revision 8a07db2acc4a2ab1013abe1ce9ba27e135b96a4e. Add only verified public aggregates. Never copy prediction files or private logs into the site. Keep the stable selection separate from research rows.
 
 The scheduled refresh reads this series on every build. The original Stateful Bench table falls back to tools/inkling.csv when newer publications rotate it out. Run python tools/check.py after rebuilding to verify retention.
+
+## Beat NetConfig 4B
+
+The browser creates a GitHub issue draft with a version marker, track, public model label and answers in the supplied JSON key order. Keep the question order fixed. Each scheduled run regrades open submissions using tools/leaderboard.py before building the two boards. Close or lock a submission to exclude it. Names are self-reported. Only the public handle, issue number, label and derived scores enter the board snapshot. Original reference totals are checked by tools/test_leaderboard.py.

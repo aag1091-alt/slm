@@ -26,6 +26,7 @@ jobs:
         with:
           ref: main
       - run: python3 -B tools/test_refresh.py
+      - run: python3 -B tools/test_leaderboard.py && python3 -B tools/leaderboard.py
       - name: Collect publications and Hub statistics
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add tools/activity.json index.html models/index.html research/index.html resources/index.html benchmarks/index.html sitemap.xml
+          git add challenge/index.html challenge/entries.json tools/activity.json index.html models/index.html research/index.html resources/index.html benchmarks/index.html sitemap.xml
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
