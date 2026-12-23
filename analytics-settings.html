@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Analytics settings | Avinash Gosavi</title>
+<style>
+:root{color-scheme:light dark}body{font:1.1rem/1.55 system-ui;margin:10vh auto;padding:0 1.25rem;max-width:34rem}
+h1{font-size:1.6rem}button{padding:.7rem 1rem;font:inherit;cursor:pointer;border-radius:.5rem;border:1px solid}
+#state{font-weight:600}
+</style>
+<main>
+<h1>Analytics settings</h1>
+<p id="host"></p>
+<p>Exclude this browser from Google Analytics and anonymous counts on this site. This setting lasts until you change it or clear site data. Reload any pages you already have open.</p>
+<p id="state" role="status">JavaScript is required to check this setting.</p>
+<button hidden type="button"></button>
+<p>Restoring counts leaves Google Analytics off until you allow it again.</p>
+<a href="/">Home</a>
+</main>
+<script>
+const state = document.querySelector('#state'), button = document.querySelector('button');
+document.querySelector('#host').textContent = location.hostname;
+function update(change) {
+  try {
+    const key = 'exclude-visits';
+    if (change) {
+      if (localStorage.getItem(key) === 'yes') localStorage.removeItem(key);
+      else {
+        localStorage.setItem('optional-ga4-v1','no');
+        localStorage.setItem(key,'yes');
+        for (const name of ['_ga','_ga_VLR5GMVQKW']) {
+          document.cookie = name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax';
+        }
+      }
+    }
+    const off = localStorage.getItem(key) === 'yes';
+    state.textContent = off ? 'Visits from this browser are excluded.' : 'Standard counting rules apply.';
+    button.textContent = off ? 'Restore standard settings' : 'Exclude my visits';
+    button.hidden = false;
+  } catch (_) {
+    button.hidden = true;
+    state.textContent = 'Browser storage is blocked. This setting is unavailable.';
+  }
+}
+button.onclick = () => update(true);
+window.addEventListener('storage', () => update(false));
+update(false);
+</script>
+</html>

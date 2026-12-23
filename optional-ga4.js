@@ -1,6 +1,11 @@
 /* GA4 is optional. Keep the independent daily counter running if the tag is blocked. */
 (() => {
   'use strict';
+  function excluded() {
+    try { return localStorage.getItem('exclude-visits') === 'yes'; }
+    catch (_) { return false; }
+  }
+  if (excluded()) return;
   const id = 'G-VLR5GMVQKW';
   const main = 'https://www.avinashgosavi.com';
   const log = 'https://slm.aag1091.com';
@@ -15,7 +20,7 @@
   const clean = location.origin + location.pathname;
   function tag() {window.dataLayer.push(arguments);}
   function start() {
-    if (!allowed || loaded || document.prerendering || document.visibilityState !== 'visible') return;
+    if (excluded() || !allowed || loaded || document.prerendering || document.visibilityState !== 'visible') return;
     loaded = true;
     window[disabled] = false;
     window.dataLayer = window.dataLayer || [];
@@ -86,6 +91,7 @@
     start();
   }
   window.addEventListener('storage', e=>{
+    if(excluded()){disable();panel.hidden=true;settings.hidden=true;return;}
     if(e.key!==preference && e.key!==null)return;
     if(e.newValue!=='yes'){disable();label();panel.hidden=!!e.newValue;}
     else {panel.hidden=true;allowed=true;window[disabled]=false;if(loaded)tag('consent','update',{analytics_storage:'granted'});label();start();}

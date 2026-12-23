@@ -1,6 +1,11 @@
-/* Aggregate counters for the public site and research log. No persistent browser state. */
+/* Aggregate counters for the public site and research log. Only the opt-out preference is read. */
 (() => {
   'use strict';
+  function excluded() {
+    try { return localStorage.getItem('exclude-visits') === 'yes'; }
+    catch (_) { return false; }
+  }
+  if (excluded()) return;
   const site = 'https://www.avinashgosavi.com';
   const log = 'https://slm.aag1091.com';
   const endpoint = 'https://script.google.com/macros/s/AKfycby_eHYaKdQnmDRG4olOxmxxPmI38gCLSd9ddVisxyocsoZcGcPeV8uW0AGTvG7VPFb9/exec';
@@ -13,6 +18,7 @@
   const automated = navigator.webdriver ||
     /bot\b|spider|crawler|headless|lighthouse|pagespeed|facebookexternalhit|preview|slurp|puppeteer|playwright|curl\//i.test(navigator.userAgent);
   function send(key, action) {
+    if (excluded()) return;
     // The optional GA listener mirrors only events that occur after consent.
     if (typeof CustomEvent === 'function' && !automated && action !== 'open')
       document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{key,action}}));
