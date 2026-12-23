@@ -33,17 +33,17 @@ aside[data-measure-choice]{font-family:DM,Arial,sans-serif!important;font-size:1
 aside[data-measure-choice] a{color:#4935c4!important}aside[data-measure-choice] button{background:#f3f2ff!important;color:#392b96!important;border-color:#b5afe6!important;font:600 14px DM,Arial,sans-serif!important}
 @media(max-width:530px){aside[data-measure-choice]{font-size:13px!important;padding:10px 12px!important}aside[data-measure-choice] button{padding:7px 15px!important}}
 .stage{display:block;font-size:12px;font-weight:500;color:#555678}
-:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) .scroll{margin-top:20px}
-:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) thead th{font-size:13px}
-:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) :is(th,td){padding:12px 10px}
+:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) .scroll{margin-top:20px}
+:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) thead th{font-size:13px}
+:is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) :is(th,td){padding:12px 10px}
 :is(#step1,#comparison) tbody tr:first-child{background:#f0fbf6}
 :is(#step1,#comparison) tbody tr:first-child .stage{color:#087556}
 #comparison tbody tr td:first-of-type{font-weight:700;color:#41319a}
 @media(max-width:1000px){
- :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) :is(table,tbody,tr,th){display:block}
- :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) tbody th{background:#eeeefa}
- :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) tbody td{display:flex;justify-content:space-between;gap:6px;white-space:normal;text-align:right;align-items:center}
- :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2) td:before{content:attr(data-label);text-align:left;color:#555678;font:13px DM,Arial,sans-serif}
+ :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) :is(table,tbody,tr,th){display:block}
+ :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) tbody th{background:#eeeefa}
+ :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) tbody td{display:flex;justify-content:space-between;gap:6px;white-space:normal;text-align:right;align-items:center}
+ :is(#step1,#scratch,#mini-systems,#mini-tasks,#mini-tasks-v2,#mini-v12) td:before{content:attr(data-label);text-align:left;color:#555678;font:13px DM,Arial,sans-serif}
 }
 @media(min-width:781px) and (max-width:1100px){header .repo{display:none}header nav{gap:13px}}

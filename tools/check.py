@@ -80,3 +80,11 @@ for k in ['rules','deny/edit','lexical']+[k for k in data if k[0].isdigit()]:
 for path in ('index.html','research/index.html','models/index.html','resources/index.html'):
  assert '/benchmarks/#mini-tasks-v2' in Path(path).read_text('utf8'),path
 print('Passed Mini Tasks v2 result checks')
+
+for page in ('models/index.html','benchmarks/index.html'):
+ text=Path(page).read_text('utf8')
+ for item in ['id="mini-v12"','mini-5M-v12.zip','mini-runner-v12.zip','qwen-skills-v12.zip','smol-skills-v12.zip','508/512','504/512','408/512','351/512','0/96','8/96','20/96','36/96']:
+  assert item in text,(page,item)
+for page in ('models','research','benchmarks','resources','marker-05',''):
+ assert ('NetConfig-Mini-'+'Experiments') not in (Path(page)/'index.html').read_text('utf8'),page
+print('Passed v12 result and migration checks')
