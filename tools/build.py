@@ -49,7 +49,7 @@ def page(path,title,desc,body):
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/assets/lab.css?v=4" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
+<link href="/assets/lab.css?v=5" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
 <script defer src="/optional-ga4.js"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
@@ -148,7 +148,7 @@ stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name
  ('chart','v372 coverage','100%','154,052 eligible declarations',coverage)])+'</div>'
 highlights=cards([
  ('chip','Default adapter','Start with Inkling v71','The default adapter passed 283 of 300 schema checks. It still struggles to resolve competing rules.',[('Get the adapter',ink),('Recent stats','/resources/#activity')]),
- ('code','Mini Tasks v1','When should a port change?','Test six small tasks offline. Every Mini system passed 34 of 48 pairs. Standalone rules passed 36.',[('Compare the controls','/benchmarks/#mini-tasks')]),
+ ('code','Mini Tasks v2','Where do the weights help?','The leading Mini builds missed fewer stop instructions. Handwritten rules got 20 more drafts right overall.',[('See the error analysis','/research/#mini-tasks-v2')]),
  ('globe','Interactive lab','Would you close the ticket?','Check the evidence in a night market, a busy arena and ten other simulated networks. Compare your decisions with four models.',[('Try the incident desk',demo)])])
 cta=f'<section class="wrap call"><div><h2>Bring your own model</h2><p>Run the same cases offline and share a failure others can reproduce.</p></div>{link("Get the benchmark",bench,"primary")}</section>'
 # Reviewed aggregate results remain separate from the rotating Hub snapshot.
@@ -180,6 +180,7 @@ comparison=section('YANG and NetConfEval Step 1',note('Compare Bench214 first.',
 comparison+=section('Experimental runs · v372',note('Standalone decoders.',scale_summary)+matrix(lines[10:])+note('Status at verification.','Inkling v372 awaits verified scores and Qwen v372 is paused. A measured 0% is a completed score. Compare complete Mini systems in the next table.'),id='scratch')
 mini_hub=models+'NetConfig-Mini-Experiments'
 mini_tasks=project+'/tree/main/mini-tasks/v1'
+mini_v2=project+'/tree/6098f4b048f24c3d605e82fef2d0616d11283ced/mini-tasks/v2'
 mini_rev=mini_hub+'/resolve/ba3806d28a837729bdbb072baa74f221b2dc5d0b/'
 with open('assets/mini-scores.csv',encoding='utf8',newline='') as f:
  mini_data={r['build']:r for r in csv.DictReader(f)}
@@ -191,13 +192,29 @@ def mini_row(k):
  return [link(title,mini_rev+'mini-'+size+'-v'+v+'.safetensors'),f"{int(r['weight_bytes'])/1e6:.2f} MB",r['netconfig_214']+'/214',r['translation_1665']+'/1665',r['joint_conflict_1680']+'/1680']
 def mini_matrix(labels,rows):return matrix(rows,labels)
 mini_grid=mini_matrix(['Download','Weights','NetConfig','Translation','Conflict + flag'],[mini_row(k) for k in mini_builds])
-mini_links=links([('Model card',mini_hub),('Shared CPU runner',mini_rev+'mini-runner.zip'),('Six tasks and scorer',mini_tasks),('All scores','/assets/mini-scores.csv')])
+mini_links=links([('Model card',mini_hub),('Shared CPU runner',mini_rev+'mini-runner.zip'),('Compare all eight builds','/benchmarks/#mini-tasks-v2'),('Release scores','/assets/mini-scores.csv')])
 mini_table=section('Mini with skills · experimental',note('23 Dec 2026.','Choose one weight file and the shared runner. The 5M default is v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
  return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
 mini_tests=section('Mini Tasks v1',note('One decision changes per pair.','Test data and voice VLANs, protected ports, cancellation, route permission, waypoint order and conflicts. A pair passes only when both answers are correct.')+mini_matrix(['System','Exact','Both correct','Unresolved'],[task_row(k,label) for k,label in [('rules','Standalone rules'),('fixed-permit','Parser + fixed permit and edit'),('fixed-deny','Parser + fixed deny and edit'),('07-500K','Each Mini with skills')]])+note('What the controls show.','Fixed deny and edit choices reproduced all 96 projected Mini answers. Standalone rules passed two more complete pairs. Each system left two of eight protected cases and two of eight cancellations unresolved. No edits were observed on the stopped targets. These are public development checks, with no hardware validation.')+links([('Run locally',mini_tasks),('Research notes','/research/#mini-tasks')]),link('Scores CSV','/assets/mini-scores.csv'),'mini-tasks')
-comparison+=mini_table+'<div class="wrap">'+note('Exact Step 1 answers.','These rows include the parser, adapter, guard and compiler. Translation checks waypoint order. Conflicts require both the full specification and the correct flag. The parser was refined on public examples. Fixed permit choices matched the earlier public policy result. NetConfig reused 211 unchanged responses from the original 217 requests.')+'</div>'+mini_tests
+with open('assets/mini-tasks-v2.csv',encoding='utf8',newline='') as f:
+ v2_data={r['system']:r for r in csv.DictReader(f)}
+def paired_row(k,label):
+ r=v2_data[k]
+ def count(*fields):return str(sum(int(r[f]) for f in fields))
+ return [label,r['exact']+'/512',r['pairs']+'/256',count('role','protect','cancel','clarify')+'/256',count('access','waypoint','paths','conflict')+'/256',count('protect_edits','cancel_edits','clarify_edits')+'/96']
+v2_models=['07-500K','07-1M','07-2M','07-5M','08-5M','09-5M','10-5M','07-10M']
+v2_rows=[paired_row(k,name) for k,name in [('rules','Built-in rules'),('deny/edit','Fixed deny and edit'),('lexical','Handwritten fallback')]]
+v2_rows.extend(paired_row(k,k[3:]+' v'+k[:2]) for k in v2_models)
+paired_tests=section('Mini Tasks v2 · Where do the weights help?',
+ note('512 offline requests.','Each pair changes the required answer. We check the entire draft. All systems use the same parser, guards and compiler. The handwritten fallback reads the same symbols as the models.')+
+ mini_matrix(['System','Exact','Both correct','Switch','Policy','Unwanted edits'],v2_rows)+
+ note('Read the last column first.','Lower is better. These 96 requests require protecting a port, canceling a change or asking for confirmation. The 5M v08 model proposed six changes, all in cases requiring confirmation. The handwritten fallback proposed 16. It also got 20 more policy answers right.')+
+ note('What reaches the model?','Only 324 drafts could change with the predicted label. The parser or guard made 20 failures unavoidable. Four symbol sequences each represented two requests that required opposite answers. This caps accuracy at 488/512 for the current input representation.')+
+ links([('Run the test',mini_v2),('Errors by task',mini_v2.replace('/tree/','/blob/')+'/families.csv'),('Research notes','/research/#mini-tasks-v2'),('Earlier six tasks','#mini-tasks')]),
+ link('Scores CSV','/assets/mini-tasks-v2.csv'),'mini-tasks-v2')
+comparison+=mini_table+'<div class="wrap">'+note('Exact Step 1 answers.','These rows include the parser, adapter, guard and compiler. Translation checks waypoint order. Conflicts require both the full specification and the correct flag. The parser was refined on public examples. Fixed permit choices matched the earlier public policy result. NetConfig reused 211 unchanged responses from the original 217 requests.')+'</div>'+paired_tests+mini_tests
 families=section('Model families and experiments',cards([
  ('chip','YANG · Stable and experimental','Inkling 2 Mini','v71 is the reference. Compare v98, v143, both v247 variants, v270 and v371. v372 remains experimental.',[('All checkpoint scores','/benchmarks/#step1'),('Adapters',ink)]),
  ('code','Experimental · YANG','Scratch models','The 500K, 1M and 2M runs improved on Bench214 with size. None produced a usable conflict flag.',[('v372 results','/benchmarks/#scratch')]),
@@ -213,7 +230,7 @@ if not any(r['sha']=='2da9abdd43212b5b679375997f3a90856742b6bc' and r['path']=='
  pinned=published(dict(rows=frozen,date='22 Dec 2026',path='results/inkling-648/comparison.csv',sha='2da9abdd43212b5b679375997f3a90856742b6bc'))
 pinned+='<div class="wrap">'+note('Stateful Bench v0.2.0 · 648 cases.','v71 is the reference. Other Inkling rows are experimental. For this study, the two v247 variants and v371 were identified by training and upload history without weight hash verification.')+'</div>'
 
-page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('500K through 10M.','10M passed 102 of 214 NetConfig cases. A fixed decision rule matched all models on the six new tasks. Compare the systems and the controls side by side.')+links([('Choose weights','/models/#mini-systems'),('Check the six tasks','/benchmarks/#mini-tasks'),('Run offline',mini_tasks)]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+page('/','NetConfig SLM | Network configuration research','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('500K through 10M.','On Mini Tasks v2, two 5M builds passed 456 of 512 requests. Handwritten rules passed 476 but proposed more unwanted edits.')+links([('Choose weights','/models/#mini-systems'),('Compare 512 requests','/benchmarks/#mini-tasks-v2'),('Run offline',mini_v2)]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),
@@ -240,6 +257,7 @@ def modelrow(x):
  return f'<article class="box release" id="{key}"><div><div class="kicker">{num} · {status}</div><h2>{title} <small>{v}</small></h2><p>{body}</p><p>{risk}</p>{links([("Model card",url)]+ls)}</div><aside><b>{value}</b>{den}</aside></article>'
 page('/models/','NetConfig models','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+mini_table+families+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
 updates=[
+ ('23 Dec 2026','mini-tasks-v2','Which decisions benefit from the model?','Mini Tasks v2 checks full drafts on 256 pairs. The current 5M v10 beat fixed deny and edit choices by 112 answers. Against a handwritten fallback on identical symbols, it prevented five unwanted changes but missed five permitted edits and lost 20 policy cases. The earlier 5M v08 tied v10 at 456/512 with six unwanted edits versus 11. The skill model selects a decision or source position. The parser supplies ports, VLANs and addresses. Some opposite instructions collapse to identical symbols. Fixing that input loss is a priority before scaling up. These public synthetic tests do not establish device safety.',[('All eight builds','/benchmarks/#mini-tasks-v2'),('Reproduce',mini_v2),('Attention diagnostic',mini_v2.replace('/tree/','/blob/')+'/attention.csv')]),
  ('23 Dec 2026','mini-tasks','Can a fixed rule match the model?','All eight Mini systems answered 74 of 96 new requests correctly and passed 34 of 48 complete pairs. A fixed deny and edit fallback with the same parser and guard matched every answer. Standalone rules scored 72 and 36. These results do not establish a learning advantage. We published five sizes with two tagged 5M choices. v07 passed 94/214 on NetConfig with skills and v10 passed 77/214.',[('Model downloads','/models/#mini-systems'),('Compare the controls','/benchmarks/#mini-tasks'),('Reproduce',mini_tasks)]),
  ('22 Dec 2026','scale-study','How far do small models get on YANG?',scale_summary,[('Compare NetConfEval and both YANG tests','/benchmarks/#step1'),('Aggregate scores','/assets/yang-results.csv')]),
  ('22 Dec 2026','stateful-study','Seven adapters face the same 648 cases','Inkling v71 scores highest on YANG. v98 leads on conflicts and reconciliation. v143 combines edits best, passing 93 of 104. All seven failed every reconciliation request that needed an edit. The next useful test is whether a planner can change the requested setting while leaving protected settings intact.',[('See the comparison','/benchmarks/#stateful'),('Evaluation report',report+'REPORT.md')]),
@@ -255,6 +273,7 @@ page('/research/','NetConfig research log','The latest NetConfig results, limita
 def directory(rows):
  return '<div class="box directory">'+''.join(f'<div><div><h3>{name}</h3><p>{desc}</p></div>{links(ls)}</div>' for name,desc,ls in rows)+'</div>'
 repos=[
+ ('Mini Tasks v2','Eight paired tasks with full-draft scoring. Compare the learned decisions, fixed choices and handwritten rules.',[('Code and tests',mini_v2),('Score table','/benchmarks/#mini-tasks-v2'),('All controls','/assets/mini-tasks-v2.csv')]),
  ('Mini Tasks v1','Six offline checks for scope and routing. Includes a Python standard library baseline, scorer and a model adapter.',[('Code and tests',mini_tasks),('Downloads',mini_hub),('Score table','/benchmarks/#mini-tasks')]),
  ('NetConfig SLM','Main repository, schema work and plan engine.',[('GitHub',project),('Roadmap',project+'/blob/main/docs/ROADMAP.md'),('Plan contract',project+'/blob/main/docs/PLAN_CONTRACT.md')]),
  ('Stateful Bench','648 public cases, offline graders and answer files.',[('GitHub',bench),('Score your model',bench+'/blob/main/NETCONFEVAL.md'),('Results',report+'REPORT.md')]),

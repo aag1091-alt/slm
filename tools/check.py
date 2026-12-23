@@ -64,3 +64,19 @@ for page in ['models/index.html','benchmarks/index.html']:
   assert label in text,(page,label)
 assert '34/48' in bench and '36/48' in bench
 print('Passed Mini release and paired controls checks')
+
+# Full-draft results and earlier projected results must stay distinct.
+import csv
+with Path('assets/mini-tasks-v2.csv').open(encoding='utf8', newline='') as source:
+ data={r['system']:r for r in csv.DictReader(source)}
+assert len(data)==38
+assert sum(k[0].isdigit() for k in data)==8
+assert 'id="mini-tasks-v2"' in bench and 'id="mini-tasks"' in bench
+assert '/assets/mini-tasks-v2.csv' in bench and '488/512' in bench
+for k in ['rules','deny/edit','lexical']+[k for k in data if k[0].isdigit()]:
+ row=data[k]
+ assert row['exact']+'/512' in bench and row['pairs']+'/256' in bench
+ assert int(row['exact'])==476+int(row['lex_wins'])-int(row['lex_losses'])
+for path in ('index.html','research/index.html','models/index.html','resources/index.html'):
+ assert '/benchmarks/#mini-tasks-v2' in Path(path).read_text('utf8'),path
+print('Passed Mini Tasks v2 result checks')
