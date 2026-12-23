@@ -1,7 +1,7 @@
 """Regrade public submissions. Store no free-form issue text."""
 import json, re
 from pathlib import Path
-from refresh_stats import get
+from refresh_stats import ISSUES, get
 
 root=Path('challenge')
 key=json.loads((root/'scoring.json').read_text())
@@ -26,7 +26,7 @@ def grade(issue):
 def collect():
     entries=[]
     for page in range(1,51):
-        issues=get(f'https://api.github.com/repos/aag1091-alt/slm/issues?state=open&per_page=100&page={page}')
+        issues=get(f'{ISSUES}state=open&per_page=100&page={page}')
         entries.extend(r for r in map(grade,issues) if r)
         if len(issues)<100: break
     else: raise ValueError('Incomplete issue list')

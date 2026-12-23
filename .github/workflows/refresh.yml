@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: read
 concurrency:
   group: netconfig-refresh
   cancel-in-progress: false
@@ -26,7 +27,11 @@ jobs:
         with:
           ref: main
       - run: python3 -B tools/test_refresh.py
-      - run: python3 -B tools/test_leaderboard.py && python3 -B tools/leaderboard.py
+      - run: python3 -B tools/test_leaderboard.py
+      - name: Read public challenge submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/leaderboard.py
       - name: Collect publications and Hub statistics
         env:
           GH_TOKEN: ${{ github.token }}

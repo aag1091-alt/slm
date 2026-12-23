@@ -9,17 +9,22 @@ ORIGINAL = {INK: ('Inkling 2 Mini','v71'), 'NetConfig-Mini-1M': ('Mini 1M','Tria
             'netconfig-slm-qwen3-4b': ('Qwen3-4B','v0')}
 DATA = {'netconfig-slm-dataset':'CLI dataset','netconfig-stateful-bench':'Stateful Bench dataset'}
 API = 'https://api.github.com/repos/aag1091-alt/netconfig-stateful-bench/'
+ISSUES = 'https://api.github.com/repos/aag1091-alt/slm/issues?'
 RAW = 'https://raw.githubusercontent.com/aag1091-alt/netconfig-stateful-bench/'
 HUB = 'https://huggingface.co/api/'
 SAFE = r'[A-Za-z0-9][A-Za-z0-9_.-]*'
 
 def get(url, raw=False):
     headers = {'User-Agent':'netconfig-site'}
-    if url.startswith(API) and os.getenv('GH_TOKEN'):
+    if url.startswith((API, ISSUES)) and os.getenv('GH_TOKEN'):
         headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
+    # Never forward API credentials to a redirected host.
+    req = urllib.request.Request(url)
+    for name, value in headers.items():
+        req.add_unredirected_header(name, value)
     for delay in (15,60,180,None):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as r:
+            with urllib.request.urlopen(req,timeout=30) as r:
                 data = r.read().decode('utf-8-sig')
             break
         except (urllib.error.URLError,TimeoutError) as exc:
