@@ -38,3 +38,6 @@ The scheduled refresh reads this series on every build. The original Stateful Be
 ## Beat NetConfig 4B
 
 The browser creates a GitHub issue draft with a version marker, track, public model label and answers in the supplied JSON key order. Keep the question order fixed. Each scheduled run regrades open submissions using tools/leaderboard.py before building the two boards. Close or lock a submission to exclude it. Names are self-reported. Only the public handle, issue number, label and derived scores enter the board snapshot. Original reference totals are checked by tools/test_leaderboard.py.
+
+## Daily incident and local MCP
+The build regenerates daily/index.html, mcp/index.html and mcp/netconfig.py from tools/build_practice.py, tools/server.py.in, mcp/models.json and the public challenge JSON. Keep the 12 quick IDs in their current order. The UTC epoch day modulo 36 selects site (mod 12) and option order (0, 7, 42 in blocks of 12). The server uses stdio and the public answer key. Never add private inputs. Update the pinned catalog manually when local formats change. Test with Python 3.10+ and mcp==1.30.0 via python tools/test_practice_mcp.py. No model required.

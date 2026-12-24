@@ -42,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add challenge/index.html challenge/entries.json tools/activity.json index.html models/index.html research/index.html resources/index.html benchmarks/index.html sitemap.xml
+          git add daily/index.html mcp/index.html mcp/netconfig.py challenge/index.html challenge/entries.json tools/activity.json index.html models/index.html research/index.html resources/index.html benchmarks/index.html sitemap.xml
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

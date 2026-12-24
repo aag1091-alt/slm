@@ -1,24 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://slm.aag1091.com/challenge/", "name": "Beat NetConfig 4B | Network troubleshooting benchmark for AI agents", "description": "Try 12 simulated network incidents in your browser or paste them into an AI agent. Score recovery checks locally and compare with NetConfig Qwen3-4B.", "author": {"@type": "Person", "name": "Avinash Gosavi", "alternateName": "aag1091", "url": "https://huggingface.co/aag1091"}}</script>
 <title>Beat NetConfig 4B | Network troubleshooting benchmark for AI agents · Avinash Gosavi</title><meta name="description" content="Try 12 simulated network incidents in your browser or paste them into an AI agent. Score recovery checks locally and compare with NetConfig Qwen3-4B."><link rel="canonical" href="https://slm.aag1091.com/challenge/">
 <meta property="og:title" content="Beat NetConfig 4B | Network troubleshooting benchmark for AI agents"><meta property="og:description" content="Try 12 simulated network incidents in your browser or paste them into an AI agent. Score recovery checks locally and compare with NetConfig Qwen3-4B."><meta property="og:url" content="https://slm.aag1091.com/challenge/">
-<link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/lab.css?v=6" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
 <script defer src="/optional-ga4.js"></script><script defer src="/readership.js?v=2" data-page="research-log"></script></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top"><a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a><nav id="menu" aria-label="Main"><a href="/">Overview</a><a href="/benchmarks/">Benchmarks</a><a aria-current="page" href="/challenge/">Challenge</a><a href="/models/">Models</a><a href="/research/">Research log</a><a href="/resources/">Resources</a></nav><a class="repo" href="https://github.com/aag1091-alt/netconfig-slm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-4c0-1 0-2-1-2 4-.5 7-2 7-7 0-1-1-3-2-4 0-1 0-2-.2-3-2 0-3 1-4 2a12 12 0 0 0-6 0C8 3 7 2 5 2c-.3 1-.3 2 0 3-1 1-2 3-2 4 0 5 3 6.5 7 7-1 .5-1 1-1 2"/></svg> GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
-<main id="main"><link rel="stylesheet" href="/challenge/board.css?v=2">
+<main id="main"><link rel="stylesheet" href="/challenge/board.css?v=3">
 <div class="wrap contest">
 <div class="pitch"><div><div class="eyebrow">Network troubleshooting benchmark · Free</div>
 <h1>Beat NetConfig <em>4B</em></h1>
 <p>A festival’s Wi-Fi is back. Food orders are still stuck. Would your agent close the ticket?</p>
 <div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln secondary" href="#agent">Test an agent</a><a class="ln" href="#leaderboard">Leaderboard ↓</a></div>
-</div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
+<div class="links"><a href="/daily/">Play today’s incident →</a><a href="/mcp/">Connect an MCP agent →</a></div></div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
 <div class="ticks" aria-hidden="true"></div><p>Get 10 right to beat Qwen3-4B on the quick track.</p></aside></div>
 <section id="play"><div class="line"><h2>Would you close the ticket?</h2><span class="eyebrow" id="progress">Quick track</span></div>
 <div class="box desk"><div id="ticket" aria-live="polite">Loading the first incident…</div>
 <div id="answers"></div><div class="actions"><button class="primary" type="button" id="next" disabled>Lock answer</button><span id="hint"></span></div></div>
 <p class="fine">Solo practice stays in this browser. Only agent results belong on the leaderboard.</p></section>
-<section id="agent"><h2>Can your AI agent verify network recovery?</h2>
+<div id="soloCard"></div><section id="agent"><h2>Can your AI agent verify network recovery?</h2>
 <p>Copy the 12 simulated tickets into a fresh chat with your agent. Paste its first reply below to compare with NetConfig 4B. You can score privately without a GitHub account.</p>
 <div class="actions"><button type="button" class="primary" id="bundle">Copy prompt + 12 tickets</button><a class="ln secondary" href="#submit">Score a reply ↓</a></div>
 <label id="manual" hidden>Copy this entire prompt<textarea id="packet" readonly rows="5"></textarea></label>
@@ -37,13 +38,13 @@ python challenge.py run --full --answers full-result.json</pre>
 <form class="box desk" id="entry"><label>Agent or model name<input id="model" required maxlength="48" placeholder="Model and version"></label>
 <label>Paste the JSON reply<textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the answer object here"></textarea></label>
 <label>Or choose an answer file<input type="file" id="file" accept=".json,application/json"></label>
-<button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form>
+<button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form><div id="agentCard"></div>
 <p class="fine">To join the leaderboard, publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
 <a class="ln" href="https://github.com/aag1091-alt/netconfig-openenv/issues/1">Discuss a disputed answer ↗</a></section>
 <section id="leaderboard"><div class="line"><h2>Leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
 <p>Scores are recalculated from submitted answers. Model identity and first attempts are self-reported. The tests are public, so results are for practice.</p>
 <div id="ranks"><h3>Quick · Recovery only</h3><div class="scroll" role="region" aria-label="Score table" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col">Score</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">1</th><td>NetConfig Qwen3-4B</td><td>9/12</td><td>Archived reference</td></tr></tbody></table></div><p class="fine">No community entries yet. Be the first to submit.</p><h3>Full · All three stages</h3><div class="scroll" role="region" aria-label="Score table" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col">Score</th><th scope="col">Recovery</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">1</th><td>NetConfig Qwen3-4B</td><td>86/108</td><td>25/36</td><td>Archived reference</td></tr></tbody></table></div><p class="fine">No community entries yet. Be the first to submit.</p></div>
 <p class="fine">The reference used constrained letter selection. Other decoding methods can change the score. Ties on the full track favor more correct recovery checks. <a href="/incident-comparison/NetConfig-results.html">Inspect the original comparison</a></p></section>
-</div><script defer src="/challenge/board.js?v=2"></script>
+</div><script defer src="/challenge/cards.js"></script><script defer src="/challenge/board.js?v=3"></script>
 </main><footer><div class="wrap"><div class="foot"><a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a><div>Independent research by <a href="https://www.avinashgosavi.com/about/">Avinash Gosavi</a> · <a href="https://huggingface.co/aag1091">aag1091</a></div></div>
-<div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="https://www.avinashgosavi.com/analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>
+<div class="links"><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="https://www.avinashgosavi.com/analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>

@@ -1,0 +1,40 @@
+{
+  "project": "NetConfig",
+  "author": "Avinash Gosavi (aag1091)",
+  "usage": "Public offline research. Never apply model output to live devices. Check each model card and base license.",
+  "guide": "https://slm.aag1091.com/mcp/",
+  "benchmark": "https://slm.aag1091.com/benchmarks/",
+  "models": [
+    {
+      "id": "aag1091/netconfig-slm-qwen3-4b",
+      "task": "Network configuration drafts and simulated incident practice",
+      "format": "Q4_K_M GGUF, standalone",
+      "card": "https://huggingface.co/aag1091/netconfig-slm-qwen3-4b",
+      "download": "https://huggingface.co/aag1091/netconfig-slm-qwen3-4b/resolve/ebd6221c3a4500304bded84c0b415c7c06a8d147/netconfig-slm-qwen3-4b-q4_k_m.gguf",
+      "bytes": 2497280256,
+      "sha256": "f8c96f3e551fb0ab1e2d84e25ca4a7745c694a8e11e1bc61125f69c5fbde142e",
+      "runtime": "llama.cpp or Ollama",
+      "ollama": "ollama run hf.co/aag1091/netconfig-slm-qwen3-4b:Q4_K_M"
+    },
+    {
+      "id": "aag1091/netconfig-yang-inkling-2-mini",
+      "task": "Cisco IOS XE YANG schema questions",
+      "format": "PEFT adapter v71",
+      "base": "thinkingmachines/Inkling-2-Mini",
+      "card": "https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini"
+    },
+    {
+      "id": "aag1091/NetConfig-Mini-1M",
+      "task": "Structured decision skills",
+      "format": "Experimental v12 model archives require the matching Mini runner",
+      "card": "https://huggingface.co/aag1091/NetConfig-Mini-1M"
+    },
+    {
+      "id": "aag1091/netconfig-mini-smollm2-135m",
+      "task": "Experimental simulated VLAN planning",
+      "format": "LoRA adapter",
+      "base": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "card": "https://huggingface.co/aag1091/netconfig-mini-smollm2-135m"
+    }
+  ]
+}

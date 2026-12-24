@@ -1,0 +1,67 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["mcp==1.30.0"]
+# ///
+"""NetConfig practice server. Run locally with uv run --script netconfig.py."""
+import json
+import re
+from datetime import date, datetime, timezone
+from typing import Literal
+from mcp.server.fastmcp import FastMCP
+
+app = FastMCP("NetConfig", instructions="Simulated network incidents only. Ask for decisions before scoring. Never contact devices.")
+BASE = "https://slm.aag1091.com"
+STAGES = ("diagnose", "respond", "verify")
+
+def daily_ids(day):
+    index = (date.fromisoformat(day) - date(1970, 1, 1)).days % 36
+    site = list(QUICK)[index % 12].split("-")[0]
+    order = (0, 7, 42)[index // 12]
+    return [f"{site}-{order}-{stage}" for stage in STAGES]
+
+@app.tool()
+def daily_incident(step: Literal["diagnose","respond","verify"]="diagnose", day: str="") -> dict:
+    """Get one decision for a UTC day (YYYY-MM-DD, defaults to today). Start with diagnose. Later steps reveal prior reference actions."""
+    day = date.fromisoformat(day).isoformat() if day else datetime.now(timezone.utc).date().isoformat()
+    key = daily_ids(day)[STAGES.index(step)]
+    return {"day":day, "id":key, "step":step, "ticket":QUESTIONS[key], "play":BASE+"/daily/?day="+day}
+
+@app.tool()
+def practice_questions(track: Literal["quick","full"]="quick", offset:int=0, limit:int=12) -> dict:
+    """Fetch 12 recovery checks or page through 108 full decisions. Each answer is a string of distinct option letters. No keys included."""
+    ids = list(QUICK if track=="quick" else QUESTIONS)
+    if not 0 <= offset < len(ids) or not 1 <= limit <= 12:
+        raise ValueError("Use an in-range offset and a limit of 1 to 12.")
+    return {"total":len(ids), "next":offset+limit if offset+limit<len(ids) else None,
+            "questions":{k:QUESTIONS[k] for k in ids[offset:offset+limit]}}
+
+@app.tool()
+def score_answers(answers:dict[str,str], track:Literal["daily","quick","full"]="daily", day:str="") -> dict:
+    """Score a complete ID-to-letters mapping locally, e.g. A or B,D. Use the day returned by daily_incident. Returns feedback without publishing."""
+    day = date.fromisoformat(day).isoformat() if day else datetime.now(timezone.utc).date().isoformat()
+    ids = daily_ids(day) if track=="daily" else list(QUICK if track=="quick" else QUESTIONS)
+    if set(answers)!=set(ids):
+        raise ValueError(f"Supply exactly the {len(ids)} question IDs for this track and date.")
+    misses = {}
+    for k in ids:
+        raw = re.sub(r"\s", "", answers[k].upper())
+        if not re.fullmatch(r"[A-D](,?[A-D])*",raw) or "".join(sorted(raw.replace(",","")))!=KEY[k]["correct"]:
+            misses[k] = {"expected":KEY[k]["correct"],"why":KEY[k]["why"]}
+    return {"track":track,"correct":len(ids)-len(misses),"total":len(ids),"misses":misses,
+            "netconfig_4b":sum(KEY[k]["net"]==KEY[k]["correct"] for k in ids),
+            "link":BASE+("/daily/?day="+day if track=="daily" else "/challenge/#submit")}
+
+@app.resource("netconfig://guide")
+def guide() -> str:
+    """Free local practice workflow."""
+    return "Request diagnose, respond and verify one at a time. Freeze each answer before requesting the next step. Pass the three IDs and letters to score_answers. Public practice only."
+
+@app.tool()
+def local_models() -> dict:
+    """Find NetConfig local network models, GGUF downloads, runtimes and required adapter bases. No downloads or execution."""
+    return json.loads(r'''CATALOG_JSON''')
+
+# Public fixtures are bundled so scoring never needs network access.
+QUESTIONS, QUICK, KEY = json.loads(r'''FIXTURES''')
+if __name__ == "__main__":
+    app.run(transport="stdio")

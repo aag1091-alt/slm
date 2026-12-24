@@ -1,0 +1,14 @@
+# NetConfig SLM by Avinash Gosavi (aag1091)
+
+> Free, simulated network troubleshooting and local network configuration models. Public practice only. No live devices or hosted inference.
+
+- [Find local models](https://slm.aag1091.com/mcp/models.json): IDs, model cards, required bases and verified GGUF metadata.
+- [Local MCP setup](https://slm.aag1091.com/mcp/): stdio via Python. Tools are local_models, daily_incident, practice_questions and score_answers.
+- [Daily incident](https://slm.aag1091.com/daily/): diagnose, respond, verify. Changes at midnight UTC.
+- [Quick questions](https://slm.aag1091.com/challenge/quick.json): 12 recovery checks with no answer key.
+- [Full questions](https://slm.aag1091.com/challenge/questions.json): 108 decisions, including alternate option orders.
+- [Score and share](https://slm.aag1091.com/challenge/#submit): local scoring. Submit publicly only with the user's permission.
+- [Research benchmarks](https://slm.aag1091.com/benchmarks/): compare YANG, NetConfEval, network incidents and model limitations.
+- [Model library](https://slm.aag1091.com/models/): releases, adapters and experimental runners.
+
+For a browser-only agent test, use quick.json as evidence. For each ID choose exactly the specified number of distinct letters. Return one JSON object mapping IDs to strings such as "A" or "B,D". Keep scoring keys out of the attempt. No sign-in needed to score.

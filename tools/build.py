@@ -44,17 +44,29 @@ nav={'/':'Overview','/benchmarks/':'Benchmarks','/challenge/':'Challenge','/mode
 def page(path,title,desc,body):
  menu=''.join('<a '+('aria-current="page" ' if url==path else '')+f'href="{url}">{name}</a>' for url,name in nav.items())
  meta=escape(desc,quote=True)
+ schema={"@context":"https://schema.org","@type":"WebPage","url":home+path,"name":title,"description":desc,
+         "author":{"@type":"Person","name":"Avinash Gosavi","alternateName":"aag1091","url":"https://huggingface.co/aag1091"}}
+ if path=='/mcp/':
+  schema["mainEntity"]={"@type":"SoftwareApplication","name":"NetConfig MCP server","applicationCategory":"DeveloperApplication",
+      "operatingSystem":"Windows, macOS, Linux","downloadUrl":home+"/mcp/netconfig.py","isAccessibleForFree":True,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+ if path=='/daily/':
+  schema["mainEntity"]={"@type":"Game","name":"NetConfig daily network troubleshooting puzzle","isAccessibleForFree":True,"url":home+path}
+ if path=='/models/':
+  schema["mainEntity"]={"@type":"ItemList","name":"Local NetConfig model catalog","itemListElement":[
+   {"@type":"ListItem","position":i,"name":m["id"],"url":m["card"]} for i,m in enumerate(json.loads(Path('mcp/models.json').read_text('utf8'))['models'],1)]}
  counter='<script defer src="/readership.js?v=2" data-page="research-log"></script>'
  doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{json.dumps(schema)}</script>
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
-<link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/lab.css?v=6" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
 <script defer src="/optional-ga4.js"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
 <main id="main">{body}</main><footer><div class="wrap"><div class="foot">{logo}<div>Independent research by <a href="{blog}about/">Avinash Gosavi</a> · <a href="{models[:-1]}">aag1091</a></div></div>
-<div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
+<div class="links"><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
  (Path(path.strip('/'))/'index.html').write_text(doc,encoding='utf8')
 def intro(tag,title,text):
  return f'<div class="intro"><div class="wrap"><div class="eyebrow">{tag}</div><h1>{title}</h1><p>{text}</p></div></div>'
@@ -139,7 +151,7 @@ feed=section('Latest publications',grid(['Stable model','Version','Released','30
  links([('All verified results','/benchmarks/#step1'),('Latest CSV · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
 hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
 <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v372 passed 200 and missed all 1,680 conflict flags.</p>
-<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div></div>
+<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
 <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
  ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
@@ -275,7 +287,7 @@ for i,m in enumerate(current,1):
 def modelrow(x):
  key,num,title,v,status,body,value,den,risk,url,ls=x
  return f'<article class="box release" id="{key}"><div><div class="kicker">{num} · {status}</div><h2>{title} <small>{v}</small></h2><p>{body}</p><p>{risk}</p>{links([("Model card",url)]+ls)}</div><aside><b>{value}</b>{den}</aside></article>'
-page('/models/','NetConfig models | Cisco IOS XE, YANG and VLAN planning','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+mini_table+families+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
+page('/models/','NetConfig models | Cisco IOS XE, YANG and VLAN planning','Latest stable releases for YANG schema checks, VLAN planning and Cisco CLI drafts. Find weights, evaluation reports and limitations.',intro('Model library','Latest stable releases','The three most recent stable models. Inkling appears first when available. Updated '+stamp+'.')+'<div class="wrap links"><a class="ln" href="/mcp/#local">Run 4B locally →</a><a class="ln" href="/mcp/models.json">Model catalog JSON ↓</a></div><div class="wrap stack">'+''.join(map(modelrow,releases))+'</div>'+mini_table+families+section('Release data',links([('Downloads','/resources/#activity'),('All models',models[:-1])])))
 updates=[
  ('24 Dec 2026','inkling-v372','Did broader coverage help Inkling?', 'v372 passed 200/214 NetConfig questions versus 203 for v71. The Step 1 translation mean fell from 98.21% to 44.92% and the conflict mean from 94.57% to 0.05%. Of 1,680 conflict flags, 1,677 were missing and three were wrong. A stricter JSON replay confirmed the regression. Keep v71 as the reference. The sampler needs another session and temporary storage for export, so this release covers results only.',[('Paired analysis','https://github.com/aag1091-alt/netconfig-slm/tree/aba5927cb06ce58cc1f18bc027103361c9bb3bdb/yang-learn/inkling-v372'),('All scores','/benchmarks/#scratch')]),
  ('23 Dec 2026','mini-v12','Where did the 5M gain come from?','Better preprocessing raised the handwritten fallback from 476 to 504 correct drafts. With six loadable skills, Mini 5M rose from 456 to 508. It prevented eight unwanted edits compared with the updated fallback and missed four permitted changes. Mini 500K tied the 5M result on these tasks. Qwen3-4B scored 408 and SmolLM2 scored 351 using raw text. Public examples informed development. A fresh test is needed to measure generalization.',[('Compare v12','/benchmarks/#mini-v12'),('Reproduce',skills)]),
@@ -325,4 +337,6 @@ def board(track):
  return '<h3>'+title+'</h3>'+grid(['Rank','Agent','Score']+([] if quick else ['Recovery'])+['Source'],data)+('<p class="fine">No community entries yet. Be the first to submit.</p>' if len(rows)==1 else '')
 page('/challenge/','Beat NetConfig 4B | Network troubleshooting benchmark for AI agents','Try 12 simulated network incidents in your browser or paste them into an AI agent. Score recovery checks locally and compare with NetConfig Qwen3-4B.',Path('tools/challenge.html').read_text('utf-8-sig').replace('BOARDS',board('quick')+board('full')))
 
-Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,dash,'/marker-05/'])+'</urlset>\n')
+from build_practice import build_practice
+build_practice(page)
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,'/daily/','/mcp/',dash,'/marker-05/'])+'</urlset>\n')

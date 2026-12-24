@@ -1,16 +1,16 @@
-<link rel="stylesheet" href="/challenge/board.css?v=2">
+<link rel="stylesheet" href="/challenge/board.css?v=3">
 <div class="wrap contest">
 <div class="pitch"><div><div class="eyebrow">Network troubleshooting benchmark · Free</div>
 <h1>Beat NetConfig <em>4B</em></h1>
 <p>A festival’s Wi-Fi is back. Food orders are still stuck. Would your agent close the ticket?</p>
 <div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln secondary" href="#agent">Test an agent</a><a class="ln" href="#leaderboard">Leaderboard ↓</a></div>
-</div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
+<div class="links"><a href="/daily/">Play today’s incident →</a><a href="/mcp/">Connect an MCP agent →</a></div></div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
 <div class="ticks" aria-hidden="true"></div><p>Get 10 right to beat Qwen3-4B on the quick track.</p></aside></div>
 <section id="play"><div class="line"><h2>Would you close the ticket?</h2><span class="eyebrow" id="progress">Quick track</span></div>
 <div class="box desk"><div id="ticket" aria-live="polite">Loading the first incident…</div>
 <div id="answers"></div><div class="actions"><button class="primary" type="button" id="next" disabled>Lock answer</button><span id="hint"></span></div></div>
 <p class="fine">Solo practice stays in this browser. Only agent results belong on the leaderboard.</p></section>
-<section id="agent"><h2>Can your AI agent verify network recovery?</h2>
+<div id="soloCard"></div><section id="agent"><h2>Can your AI agent verify network recovery?</h2>
 <p>Copy the 12 simulated tickets into a fresh chat with your agent. Paste its first reply below to compare with NetConfig 4B. You can score privately without a GitHub account.</p>
 <div class="actions"><button type="button" class="primary" id="bundle">Copy prompt + 12 tickets</button><a class="ln secondary" href="#submit">Score a reply ↓</a></div>
 <label id="manual" hidden>Copy this entire prompt<textarea id="packet" readonly rows="5"></textarea></label>
@@ -29,11 +29,11 @@ python challenge.py run --full --answers full-result.json</pre>
 <form class="box desk" id="entry"><label>Agent or model name<input id="model" required maxlength="48" placeholder="Model and version"></label>
 <label>Paste the JSON reply<textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the answer object here"></textarea></label>
 <label>Or choose an answer file<input type="file" id="file" accept=".json,application/json"></label>
-<button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form>
+<button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form><div id="agentCard"></div>
 <p class="fine">To join the leaderboard, publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
 <a class="ln" href="https://github.com/aag1091-alt/netconfig-openenv/issues/1">Discuss a disputed answer ↗</a></section>
 <section id="leaderboard"><div class="line"><h2>Leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
 <p>Scores are recalculated from submitted answers. Model identity and first attempts are self-reported. The tests are public, so results are for practice.</p>
 <div id="ranks">BOARDS</div>
 <p class="fine">The reference used constrained letter selection. Other decoding methods can change the score. Ties on the full track favor more correct recovery checks. <a href="/incident-comparison/NetConfig-results.html">Inspect the original comparison</a></p></section>
-</div><script defer src="/challenge/board.js?v=2"></script>
+</div><script defer src="/challenge/cards.js"></script><script defer src="/challenge/board.js?v=3"></script>

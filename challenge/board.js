@@ -22,6 +22,7 @@ function render(){
  el('ticket').replaceChildren();el('answers').replaceChildren();picks=[];
  if(i===ids.length){
   el('progress').textContent='Complete';
+  window.scorecard(el('soloCard'),'Solo practice',ids.map(id=>!misses.includes(id)),9,'/challenge/#play','Recovery checks');
   line('h3',score+'/12 · '+(score>9?'You beat NetConfig 4B':score===9?'You tied NetConfig 4B':'NetConfig 4B scored 9'));
   for(const k of misses)line('p',quick[k].site+' · '+key[k].why);
   el('next').textContent='Play again';el('hint').textContent='';return
@@ -42,7 +43,7 @@ function render(){
  }
 }
 el('next').onclick=()=>{
- if(i===ids.length){i=0;score=0;misses=[]}
+ if(i===ids.length){i=0;score=0;misses=[];el('soloCard').replaceChildren()}
  else{if(i===0)trackEvent('start');if(i===ids.length-1)trackEvent('finish');if(picks.sort().join('')===key[ids[i]].correct)score++;else misses.push(ids[i]);i++}
  render();el('play').scrollIntoView()
 };
@@ -50,7 +51,7 @@ render();
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').innerText);el('copy').textContent='Copied'}catch{el('copy').textContent='Select the prompt above to copy'}};
 let revision=0;
 el('entry').oninput=e=>{
- revision++;
+ revision++;el('agentCard').replaceChildren();
  if(e.target.id==='file')el('reply').value='';
  if(e.target.id==='reply')el('file').value='';
  el('review').replaceChildren();el('send').hidden=true;el('score').textContent=''};
@@ -78,6 +79,7 @@ el('entry').onsubmit=async e=>{
   el('score').textContent=hits+'/'+keys.length+' correct · '+bad+' invalid answers. '+(bad===keys.length?'Check the answer format.':'');
   if(bad===keys.length)return;
   trackEvent('scored');
+  window.scorecard(el('agentCard'),'Agent practice',keys.map((k,j)=>key[k].correct===answers[j]),keys.filter(k=>key[k].net===key[k].correct).length,'/challenge/#agent',track==='quick'?'Recovery checks':'Full incident benchmark');
   if(track==='quick'&&hits<12){
    const review=document.createElement('details');
    const title=document.createElement('summary');

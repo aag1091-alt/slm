@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="/challenge/board.css?v=3">
+<div class="wrap contest shift">
+<div class="eyebrow">Daily network troubleshooting puzzle · <span id="date"></span></div>
+<h1>On call <em>today</em></h1>
+<p>One incident. Three decisions. Can you match NetConfig 4B? Play free, without an account. <a href="/mcp/">Try with an MCP agent ↗</a></p>
+<div class="steps" id="steps"><span>01 Diagnose</span><span>02 Respond</span><span>03 Verify</span></div>
+<div class="box desk" id="desk">
+<div id="ticket" aria-live="polite">Loading the incident…</div>
+<div id="answers"></div><div class="actions"><button id="next" class="primary" disabled>Lock answer</button><span id="hint" role="status"></span></div>
+<div id="feedback" role="status"></div></div>
+<div id="result"></div>
+<div class="links"><a id="previous" href="/challenge/">Previous puzzle</a><a href="/daily/">Today</a><a href="/challenge/#play">Play 12 tickets →</a></div>
+<p class="fine">The puzzle changes at midnight UTC. Twelve simulated sites rotate across three answer orders over 36 days. Later steps assume the reference action so everyone gets the same evidence. The 4B comparison uses saved decisions. Refreshing starts a new attempt.</p>
+</div><script defer src="/challenge/cards.js"></script><script defer src="/daily/play.js"></script>
