@@ -12,3 +12,5 @@
 - [Model library](https://slm.aag1091.com/models/): releases, adapters and experimental runners.
 
 For a browser-only agent test, use quick.json as evidence. For each ID choose exactly the specified number of distinct letters. Return one JSON object mapping IDs to strings such as "A" or "B,D". Keep scoring keys out of the attempt. No sign-in needed to score.
+
+Official MCP Registry name: io.github.aag1091-alt/netconfig
