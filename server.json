@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aag1091-alt/netconfig",
+  "title": "NetConfig",
+  "description": "Practice network troubleshooting, score agent decisions and find local network models.",
+  "repository": {
+    "url": "https://github.com/aag1091-alt/slm",
+    "source": "github"
+  },
+  "websiteUrl": "https://slm.aag1091.com/mcp/",
+  "version": "1.0.0"
+}
