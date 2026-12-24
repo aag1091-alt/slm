@@ -49,7 +49,7 @@ bench=Path('benchmarks/index.html').read_text('utf8')
 for expected in ['98.21%','94.57%','1631/1680','89.31%','58.76%','50.89%',
                  '167/214','168/217','56/214','70/214','87/214','89/217',
                  'v247-control','v247-blend','v143','v98','v270','v371',
-                 '0/1680','Pending','Unavailable','SmolLM2 135M','Trial 116',
+                 '0/1680','200/214','44.92%','0.05%','Results only','Unavailable','SmolLM2 135M','Trial 116',
                  'results/inkling-648/comparison.csv','/assets/yang-results.csv']:
  assert expected in bench,expected
 for name in ['index.html','research/index.html','models/index.html']:

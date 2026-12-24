@@ -1,6 +1,6 @@
 model,status,bench214,bench_v1,translation_mean_pct,conflict_mean_pct,flag_pct,flag_correct
 Inkling 2 Mini v71,Stable reference,203,206,98.21,94.57,97.08,1631
-Inkling 2 Mini v371,Latest published experiment,202,205,89.31,58.76,50.89,855
+Inkling 2 Mini v371,Latest downloadable experiment,202,205,89.31,58.76,50.89,855
 Inkling 2 Mini v270,Experimental,203,205,95.96,34.71,34.35,577
 Inkling 2 Mini v247-control,Experimental,205,207,98.98,90.75,95.71,1608
 Inkling 2 Mini v247-blend,Experimental,202,205,95.98,21.19,20.12,338
@@ -15,5 +15,5 @@ Scratch 2M v372,Experimental,87,89,0,0,0,0
 Scratch 5M v07,Experimental,91,93,0,0,0,0
 Scratch 5M v10,Experimental,75,76,7.77,0,0,0
 Scratch 10M v07,Experimental,102,105,0,0,0,0
-Inkling 2 Mini v372,Experimental,pending,pending,pending,pending,pending,
+Inkling 2 Mini v372,Results only,200,203,44.92,0.05,0.00,0
 Qwen v372,Paused,,,,,,
