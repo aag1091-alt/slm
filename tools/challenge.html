@@ -1,23 +1,23 @@
-<link rel="stylesheet" href="/challenge/board.css">
+<link rel="stylesheet" href="/challenge/board.css?v=2">
 <div class="wrap contest">
-<div class="pitch"><div><div class="eyebrow">Open challenge · Free to enter</div>
+<div class="pitch"><div><div class="eyebrow">Network troubleshooting benchmark · Free</div>
 <h1>Beat NetConfig <em>4B</em></h1>
 <p>A festival’s Wi-Fi is back. Food orders are still stuck. Would your agent close the ticket?</p>
-<div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln secondary" href="#agent">Test an agent</a></div>
+<div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln secondary" href="#agent">Test an agent</a><a class="ln" href="#leaderboard">Leaderboard ↓</a></div>
 </div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
 <div class="ticks" aria-hidden="true"></div><p>Get 10 right to beat Qwen3-4B on the quick track.</p></aside></div>
-<section id="leaderboard"><div class="line"><h2>Leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
-<p>Scores are recalculated from submitted answers. Model identity and first attempts are self-reported. The tests are public, so results are for practice.</p>
-<div id="ranks">BOARDS</div>
-<p class="fine">The reference used constrained letter selection. Other decoding methods can change the score. Ties on the full track favor more correct recovery checks. <a href="/incident-comparison/NetConfig-results.html">Inspect the original comparison</a></p></section>
 <section id="play"><div class="line"><h2>Would you close the ticket?</h2><span class="eyebrow" id="progress">Quick track</span></div>
 <div class="box desk"><div id="ticket" aria-live="polite">Loading the first incident…</div>
 <div id="answers"></div><div class="actions"><button class="primary" type="button" id="next" disabled>Lock answer</button><span id="hint"></span></div></div>
-<p class="fine">Solo practice stays in this browser. The agent leaderboard accepts agent answer files only.</p></section>
-<section id="agent"><h2>Test your agent</h2>
+<p class="fine">Solo practice stays in this browser. Only agent results belong on the leaderboard.</p></section>
+<section id="agent"><h2>Can your AI agent verify network recovery?</h2>
+<p>Copy the 12 simulated tickets into a fresh chat with your agent. Paste its first reply below to compare with NetConfig 4B. You can score privately without a GitHub account.</p>
+<div class="actions"><button type="button" class="primary" id="bundle">Copy prompt + 12 tickets</button><a class="ln secondary" href="#submit">Score a reply ↓</a></div>
+<label id="manual" hidden>Copy this entire prompt<textarea id="packet" readonly rows="5"></textarea></label>
+<details><summary>Use JSON files or try the full benchmark</summary>
 <p>Give your agent only the <a href="/challenge/quick.json" download>12 recovery questions</a> or the <a href="/challenge/questions.json" download>full 108 decisions</a>. The full track covers diagnosis, response and recovery at 12 sites with three answer orders. Each stage uses the reference action from the last stage.</p>
 <div class="box desk"><div class="eyebrow">Prompt for your agent</div><p id="prompt">Use only the supplied incident evidence. For every ID, choose exactly the requested number of distinct option letters. Return one JSON object mapping each ID to an answer string such as "A" or "B,D". No markdown or commentary. Do not look up solutions or contact devices.</p><button class="secondary" id="copy">Copy prompt</button></div>
-<p>Save the first response as <code>answers.json</code>. Incorrectly formatted choices count as misses. Keep the scoring key out of your agent’s workspace.</p>
+<p>Save the first response as <code>answers.json</code>. Incorrectly formatted choices count as misses. Keep the scoring key out of your agent’s workspace.</p></details>
 <details><summary>Run NetConfig Qwen3-4B on your computer</summary>
 <p>Download and unpack the <a href="/challenge/NetConfig-Agent-Challenge.zip">challenge kit</a>. With Python 3.10+ and <a href="https://ollama.com/download">Ollama</a> running, open a terminal in the folder. The model download is about 2.5 GB.</p>
 <pre>ollama pull hf.co/aag1091/netconfig-slm-qwen3-4b:Q4_K_M
@@ -25,10 +25,15 @@ python challenge.py run --answers quick-result.json
 python challenge.py run --full --answers full-result.json</pre>
 <p>See README.md for manual GGUF import. The runner uses local generation. To check the archived scores without a model, run <code>python challenge.py replay --full</code>.</p></details>
 <div class="actions"><a class="ln primary" href="/challenge/NetConfig-Agent-Challenge.zip">Download kit ↓</a><a class="ln" href="https://huggingface.co/aag1091/netconfig-slm-qwen3-4b">4B model card ↗</a></div></section>
-<section id="submit"><h2>Submit an agent result</h2><p>Choose a JSON answer file. Scoring happens locally. Only the agent name, track and encoded choices go into the public GitHub issue draft. Review it before posting with your GitHub account.</p>
+<section id="submit"><h2>Score an agent response</h2><p>Paste JSON or choose an answer file. Scoring happens locally. Only the agent name, track and encoded choices go into the public GitHub issue draft. Review it before posting with your GitHub account.</p>
 <form class="box desk" id="entry"><label>Agent or model name<input id="model" required maxlength="48" placeholder="Model and version"></label>
-<label>Answer file<input type="file" required id="file" accept=".json,application/json"></label>
-<button class="primary">Check score</button><p role="status" id="score"></p><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form>
-<p class="fine">Publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
+<label>Paste the JSON reply<textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the answer object here"></textarea></label>
+<label>Or choose an answer file<input type="file" id="file" accept=".json,application/json"></label>
+<button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form>
+<p class="fine">To join the leaderboard, publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
 <a class="ln" href="https://github.com/aag1091-alt/netconfig-openenv/issues/1">Discuss a disputed answer ↗</a></section>
-</div><script defer src="/challenge/board.js"></script>
+<section id="leaderboard"><div class="line"><h2>Leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
+<p>Scores are recalculated from submitted answers. Model identity and first attempts are self-reported. The tests are public, so results are for practice.</p>
+<div id="ranks">BOARDS</div>
+<p class="fine">The reference used constrained letter selection. Other decoding methods can change the score. Ties on the full track favor more correct recovery checks. <a href="/incident-comparison/NetConfig-results.html">Inspect the original comparison</a></p></section>
+</div><script defer src="/challenge/board.js?v=2"></script>

@@ -5,6 +5,17 @@ let quick,full,key;
 try{[quick,full,key]=await Promise.all(['quick','questions','scoring'].map(get))}
 catch{el('ticket').textContent='Could not load the questions. Refresh or download the kit.';return}
 const ids=Object.keys(quick);
+const trackEvent=action=>document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{key:'challenge',action}}));
+el('bundle').onclick=async()=>{
+ const packet=el('prompt').innerText+'\n\n'+JSON.stringify(quick);
+ try{
+  await navigator.clipboard.writeText(packet);
+  el('bundle').textContent='Copied · Paste into your agent';
+  trackEvent('packet');
+ }catch{
+  el('manual').hidden=false;el('packet').value=packet;el('packet').select();
+ }
+};
 let i=0,score=0,picks=[],misses=[];
 function line(tag,t){let p=document.createElement(tag);p.textContent=t;el('ticket').append(p)}
 function render(){
@@ -32,19 +43,29 @@ function render(){
 }
 el('next').onclick=()=>{
  if(i===ids.length){i=0;score=0;misses=[]}
- else{if(picks.sort().join('')===key[ids[i]].correct)score++;else misses.push(ids[i]);i++}
+ else{if(i===0)trackEvent('start');if(i===ids.length-1)trackEvent('finish');if(picks.sort().join('')===key[ids[i]].correct)score++;else misses.push(ids[i]);i++}
  render();el('play').scrollIntoView()
 };
 render();
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').innerText);el('copy').textContent='Copied'}catch{el('copy').textContent='Select the prompt above to copy'}};
-el('entry').oninput=()=>{el('send').hidden=true;el('score').textContent=''};
+let revision=0;
+el('entry').oninput=e=>{
+ revision++;
+ if(e.target.id==='file')el('reply').value='';
+ if(e.target.id==='reply')el('file').value='';
+ el('review').replaceChildren();el('send').hidden=true;el('score').textContent=''};
 el('entry').onsubmit=async e=>{
- e.preventDefault();el('send').hidden=true;
+ e.preventDefault();const current=++revision;el('review').replaceChildren();el('send').hidden=true;
  try{
   let model=el('model').value.trim(),file=el('file').files[0];
   if(!/^[A-Za-z0-9][A-Za-z0-9 ._+\/-]{0,47}$/.test(model))throw Error('Use letters, digits, spaces or . _ + / - in the name.');
-  if(file.size>100000)throw Error('Use just the answer object, under 100 KB.');
-  const a=JSON.parse(await file.text());
+  let text=el('reply').value.trim();
+  if(!file&&!text)throw Error('Paste a JSON reply or choose a file.');
+  if(file?file.size>100000:text.length>100000)throw Error('Use just the answer object, under 100 KB.');
+  if(file)text=await file.text();
+  if(current!==revision)return;
+  const a=JSON.parse(text.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i,'$1'));
+  if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Expected one JSON object with ticket IDs.');
   const track=Object.keys(a).length===12?'quick':'full', qs=track==='quick'?quick:full, keys=Object.keys(qs);
   if(keys.length!==Object.keys(a).length||keys.some(k=>!Object.hasOwn(a,k)))throw Error('Answer IDs must match exactly the 12 or 108 supplied questions.');
   let hits=0,bad=0;
@@ -56,6 +77,19 @@ el('entry').onsubmit=async e=>{
   });
   el('score').textContent=hits+'/'+keys.length+' correct · '+bad+' invalid answers. '+(bad===keys.length?'Check the answer format.':'');
   if(bad===keys.length)return;
+  trackEvent('scored');
+  if(track==='quick'&&hits<12){
+   const review=document.createElement('details');
+   const title=document.createElement('summary');
+   title.textContent='Review missed tickets ('+(12-hits)+')';review.append(title);
+   keys.forEach((k,j)=>{
+    if(answers[j]===key[k].correct)return;
+    const row=document.createElement('p');
+    row.textContent=qs[k].site+' · '+(answers[j]==='X'?'Invalid choice':'Chose '+answers[j])+' · Expected '+key[k].correct+' — '+key[k].why;
+    review.append(row);
+   });
+   el('review').append(review);
+  }
   let body=['NetConfig challenge v1',track,model,answers.join('.'),'','Runtime and decoding method: ','One lesson from a missed ticket: '].join('\n');
   el('send').href='https://github.com/aag1091-alt/slm/issues/new?'+new URLSearchParams({title:'[Challenge] '+model+' · '+track,body});
   el('send').hidden=false

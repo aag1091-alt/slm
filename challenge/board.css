@@ -16,3 +16,4 @@
 .contest .actions{flex-wrap:wrap}.contest table{border-radius:10px;overflow:hidden}
 @media(max-width:780px){.pitch,#answers{grid-template-columns:1fr}.pitch{gap:24px;padding-top:34px}.contest section{margin-top:36px}}
 @media(min-width:781px) and (max-width:1100px){header .repo{display:none}header nav{gap:13px}}
+.contest textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;resize:vertical;margin:8px 0 20px;padding:12px;border:1px solid #c9c6e4;border-radius:8px;font:14px/1.5 var(--mono)}.contest #bundle{white-space:normal;max-width:100%}.contest .pitch>*{min-width:0}

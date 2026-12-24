@@ -38,7 +38,7 @@
     script.src='https://www.googletagmanager.com/gtag/js?id='+id;
     document.head.appendChild(script);
   }
-  const events={engaged:'nc_engaged', click:'nc_file_click', received:'nc_file_received', outbound:'nc_outbound'};
+  const events={packet:'nc_challenge_copy',start:'nc_challenge_start',finish:'nc_challenge_finish',scored:'nc_agent_scored',engaged:'nc_engaged', click:'nc_file_click', received:'nc_file_received', outbound:'nc_outbound'};
   document.addEventListener('netconfig-count', e=>{
     if (!allowed || !loaded) return;
     const {key,action}=e.detail;
