@@ -6,7 +6,7 @@
       "repo": "netconfig-yang-inkling-2-mini",
       "version": "v71",
       "released": "2026-12-05",
-      "downloads": 176
+      "downloads": 186
     },
     {
       "name": "Mini 1M",
@@ -20,17 +20,17 @@
       "repo": "netconfig-slm-qwen3-4b",
       "version": "v0",
       "released": "2026-11-25",
-      "downloads": 1628
+      "downloads": 1845
     },
     {
       "repo": "netconfig-slm-dataset",
       "name": "CLI dataset",
-      "downloads": 205
+      "downloads": 196
     },
     {
       "repo": "netconfig-stateful-bench",
       "name": "Stateful Bench dataset",
-      "downloads": 189
+      "downloads": 257
     }
   ],
   "reports": [
