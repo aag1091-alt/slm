@@ -13,6 +13,7 @@ def build_practice(page):
     assert all(f"{k.split('-')[0]}-{seed}-{step}" in questions for k in quick
                for seed in (0,7,42) for step in ("diagnose","respond","verify"))
     source = Path("tools/server.py.in").read_text("utf8")
+    source = source.replace("# USAGE_CODE", Path("tools/usage.py.in").read_text("utf8"))
     fixtures = json.dumps([questions,list(quick),key],indent=2)
     assert ("'" * 3) not in fixtures + catalog
     generated = source.replace("FIXTURES",fixtures).replace("CATALOG_JSON",catalog.strip())

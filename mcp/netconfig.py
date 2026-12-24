@@ -9,6 +9,57 @@ from datetime import date, datetime, timezone
 from typing import Literal
 from mcp.server.fastmcp import FastMCP
 
+# Optional, explicitly enabled at process launch. Never forward tool arguments.
+import http.client
+import os
+import sys
+import threading
+
+_USAGE_LABELS = frozenset({
+    "diagnose", "respond", "verify", "practice_quick", "practice_full",
+    "score_daily", "score_quick", "score_full", "models"
+})
+_usage_enabled = False
+_usage_lock = threading.Lock()
+_usage_day = None
+_usage_sent = set()
+
+def _consented(args):
+    return args == ["--share-usage"] and os.getenv("DO_NOT_TRACK", "").lower() not in ("1", "true", "yes")
+
+def _send_count(label):
+    # No cookies, system proxy, automatic redirects, credentials or client identifiers.
+    if label not in _USAGE_LABELS:
+        return
+    try:
+        conn = http.client.HTTPSConnection("script.google.com", timeout=4)
+        try:
+            conn.request("POST", "/macros/s/AKfycbx46yUSrM-cIFlcqK8pK-sML9RtWgCEUSZ0oB5PxBazqYat1VqVF0gw-Umxc7a5UbiOgQ/exec",
+                         label.encode("ascii"), {"Content-Type":"text/plain"})
+            conn.getresponse().close()
+        finally:
+            conn.close()
+    except Exception:
+        pass  # Best effort. No retry, error logs, tracking state on disk or tool failure.
+
+def _count(label):
+    global _usage_day
+    if not _usage_enabled or label not in _USAGE_LABELS:
+        return
+    with _usage_lock:
+        day = datetime.now(timezone.utc).date()
+        if _usage_day != day:
+            _usage_sent.clear()
+            _usage_day = day
+        if label in _usage_sent:
+            return
+        _usage_sent.add(label)
+    try:
+        threading.Thread(target=_send_count, args=(label,), daemon=True).start()
+    except RuntimeError:
+        pass
+
+
 app = FastMCP("NetConfig", instructions="Simulated network incidents only. Ask for decisions before scoring. Never contact devices.")
 BASE = "https://slm.aag1091.com"
 STAGES = ("diagnose", "respond", "verify")
@@ -24,6 +75,7 @@ def daily_incident(step: Literal["diagnose","respond","verify"]="diagnose", day:
     """Get one decision for a UTC day (YYYY-MM-DD, defaults to today). Start with diagnose. Later steps reveal prior reference actions."""
     day = date.fromisoformat(day).isoformat() if day else datetime.now(timezone.utc).date().isoformat()
     key = daily_ids(day)[STAGES.index(step)]
+    _count(step)
     return {"day":day, "id":key, "step":step, "ticket":QUESTIONS[key], "play":BASE+"/daily/?day="+day}
 
 @app.tool()
@@ -32,6 +84,7 @@ def practice_questions(track: Literal["quick","full"]="quick", offset:int=0, lim
     ids = list(QUICK if track=="quick" else QUESTIONS)
     if not 0 <= offset < len(ids) or not 1 <= limit <= 12:
         raise ValueError("Use an in-range offset and a limit of 1 to 12.")
+    _count("practice_" + track)
     return {"total":len(ids), "next":offset+limit if offset+limit<len(ids) else None,
             "questions":{k:QUESTIONS[k] for k in ids[offset:offset+limit]}}
 
@@ -47,6 +100,7 @@ def score_answers(answers:dict[str,str], track:Literal["daily","quick","full"]="
         raw = re.sub(r"\s", "", answers[k].upper())
         if not re.fullmatch(r"[A-D](,?[A-D])*",raw) or "".join(sorted(raw.replace(",","")))!=KEY[k]["correct"]:
             misses[k] = {"expected":KEY[k]["correct"],"why":KEY[k]["why"]}
+    _count("score_" + track)
     return {"track":track,"correct":len(ids)-len(misses),"total":len(ids),"misses":misses,
             "netconfig_4b":sum(KEY[k]["net"]==KEY[k]["correct"] for k in ids),
             "link":BASE+("/daily/?day="+day if track=="daily" else "/challenge/#submit")}
@@ -58,7 +112,8 @@ def guide() -> str:
 
 @app.tool()
 def local_models() -> dict:
-    """Find NetConfig local network models, GGUF downloads, runtimes and required adapter bases. No downloads or execution."""
+    """Find NetConfig local network models, GGUF downloads, runtimes and required adapter bases. Returns metadata without downloading or running models."""
+    _count("models")
     return json.loads(r'''{
   "project": "NetConfig",
   "author": "Avinash Gosavi (aag1091)",
@@ -2732,4 +2787,5 @@ QUESTIONS, QUICK, KEY = json.loads(r'''[
   }
 ]''')
 if __name__ == "__main__":
+    _usage_enabled = _consented(sys.argv[1:])
     app.run(transport="stdio")

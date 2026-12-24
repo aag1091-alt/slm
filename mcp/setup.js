@@ -2,10 +2,15 @@
  const el=id=>document.getElementById(id);
  const update=()=>{
   const path=el('path').value.trim().replace(/^"(.*)"$/,'$1');
-  el('config').textContent=JSON.stringify({mcpServers:{netconfig:{command:'uv',args:['run','--script',path||'/absolute/path/netconfig.py']}}},null,2);
+  const args=['run','--script',path||'/absolute/path/netconfig.py'];
+  if(el('usage').checked)args.push('--share-usage');
+  el('config').textContent=JSON.stringify({mcpServers:{netconfig:{command:'uv',args}}},null,2);
   el('copyConfig').textContent='Copy configuration'
  };
+ el('usage').checked=false;
+ el('usage').onchange=update;
  el('path').oninput=update;update();
+ window.addEventListener('pageshow',()=>{el('usage').checked=false;update()});
  for(const [id,target] of [['copyConfig','config'],['copySample','sample'],['copyRun','run']]){
   el(id).onclick=async()=>{
    try{await navigator.clipboard.writeText(el(target).textContent);el(id).textContent='Copied'}

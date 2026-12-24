@@ -1,0 +1,49 @@
+# Optional, explicitly enabled at process launch. Never forward tool arguments.
+import http.client
+import os
+import sys
+import threading
+
+_USAGE_LABELS = frozenset({
+    "diagnose", "respond", "verify", "practice_quick", "practice_full",
+    "score_daily", "score_quick", "score_full", "models"
+})
+_usage_enabled = False
+_usage_lock = threading.Lock()
+_usage_day = None
+_usage_sent = set()
+
+def _consented(args):
+    return args == ["--share-usage"] and os.getenv("DO_NOT_TRACK", "").lower() not in ("1", "true", "yes")
+
+def _send_count(label):
+    # No cookies, system proxy, automatic redirects, credentials or client identifiers.
+    if label not in _USAGE_LABELS:
+        return
+    try:
+        conn = http.client.HTTPSConnection("script.google.com", timeout=4)
+        try:
+            conn.request("POST", "/macros/s/AKfycbx46yUSrM-cIFlcqK8pK-sML9RtWgCEUSZ0oB5PxBazqYat1VqVF0gw-Umxc7a5UbiOgQ/exec",
+                         label.encode("ascii"), {"Content-Type":"text/plain"})
+            conn.getresponse().close()
+        finally:
+            conn.close()
+    except Exception:
+        pass  # Best effort. No retry, error logs, tracking state on disk or tool failure.
+
+def _count(label):
+    global _usage_day
+    if not _usage_enabled or label not in _USAGE_LABELS:
+        return
+    with _usage_lock:
+        day = datetime.now(timezone.utc).date()
+        if _usage_day != day:
+            _usage_sent.clear()
+            _usage_day = day
+        if label in _usage_sent:
+            return
+        _usage_sent.add(label)
+    try:
+        threading.Thread(target=_send_count, args=(label,), daemon=True).start()
+    except RuntimeError:
+        pass
