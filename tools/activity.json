@@ -6,7 +6,7 @@
       "repo": "netconfig-yang-inkling-2-mini",
       "version": "v71",
       "released": "2026-12-05",
-      "downloads": 186
+      "downloads": 200
     },
     {
       "name": "Mini 1M",
@@ -20,7 +20,7 @@
       "repo": "netconfig-slm-qwen3-4b",
       "version": "v0",
       "released": "2026-11-25",
-      "downloads": 1845
+      "downloads": 2032
     },
     {
       "repo": "netconfig-slm-dataset",
