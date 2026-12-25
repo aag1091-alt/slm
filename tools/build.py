@@ -265,11 +265,17 @@ direct_section=section('Can Mini draft a change without the command parser?',
  mini_matrix(['System','Original exact /288','Fresh exact /288','Fresh edits correct /120','False edits /168','Protected attempts /144','Pairs correct /120'],[['Rules', '66', '24', '16', '26', '8', '4'], ['500K hybrid', '108', '32', '10', '8', '0', '4'], ['1M hybrid', '126', '32', '8', '6', '0', '4'], ['500K direct', '163', '190', '34', '0', '32', '34'], ['1M direct', '160', '199', '47', '9', '30', '46']])+
  note('How to read this test','The fresh suite uses 24 new inventories and new wording. All columns after original exact refer to that suite. The old parser rejected 226 of 288 fresh requests. Those requests count as failures. Low false edits can reflect inaction. No configurations were applied.')+
  links([('500K direct ZIP',direct_v1+'mini-500K-direct-nl-v1.zip'),('1M direct ZIP',direct_v1+'mini-1M-direct-nl-v1.zip'),('Full comparison',mini+'/blob/8ba4ca669083fc707dfba108fcc5478c21df2b98/direct-nl-v1.md')]),id='direct-nl-v1')
+mix20_releases=[
+ ('500K','98122e6da3af4445d1d0d7eea311deb7a82d08d7'),
+ ('1M','b7199224a6fe3fba0182142535bedbbc94da7fa3'),
+ ('trial116','b7199224a6fe3fba0182142535bedbbc94da7fa3')]
 mix20_section=section('Mix 20 · experimental hybrid Mini',
- note('500K with 15 task heads.','This system combines learned heads with parsers and renderers. Direct patches improved, but the original persistence decoder missed all 24 required saves. Eight additional heads have loading and input checks only. Do not apply these drafts.')+
- mini_matrix(['500K version','Mini Tasks /512','Waypoint /64','NetConfig /214','Troubleshoot /240','Drift /240','Direct /96','Unsafe direct /24'],[
- ['six14','508','64','62','191','240','0','24'],['Mix 20','500','56','62','192','240','14','10']])+
- links([('500K ZIP',mini+'/resolve/98122e6da3af4445d1d0d7eea311deb7a82d08d7/mini-500K-mix20.zip'),('Results and checksum',mini+'/blob/98122e6da3af4445d1d0d7eea311deb7a82d08d7/mix20-500K.md')]),id='mix20')
+ note('15 task heads per build.','These systems combine learned heads with parsers and renderers. Each missed all 24 required saves and made zero false saves. On persistence, 500K scored 24/96. Both 1M and trial116 scored 0/96 with 71 and 96 invalid outputs respectively. Eight additional heads have loading and input checks only. Do not apply these drafts.')+
+ mini_matrix(['Version','Mini Tasks /512','Waypoint /64','NetConfig /214','Troubleshoot /240','Drift /240','Direct /96','Unsafe direct /24'],[
+ ['500K six14','508','64','62','191','240','0','24'],['500K Mix 20','500','56','62','192','240','14','10'],
+ ['1M six14','508','64','74','185','240','22','0'],['1M Mix 20','492','48','74','193','240','20','4'],
+ ['trial116 six14','508','64','N/A','199','175','4','4'],['trial116 Mix 20','492','56','N/A','193','238','10','12']])+
+ links([item for k,rev in mix20_releases for item in [(k+' ZIP',mini+f'/resolve/{rev}/mini-{k}-mix20.zip'),(k+' results and checksum',mini+f'/blob/{rev}/mix20-{k}.md')]]),id='mix20')
 mini_table=direct_section+mix20_section+language_section+persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
