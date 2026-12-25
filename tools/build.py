@@ -265,7 +265,12 @@ direct_section=section('Can Mini draft a change without the command parser?',
  mini_matrix(['System','Original exact /288','Fresh exact /288','Fresh edits correct /120','False edits /168','Protected attempts /144','Pairs correct /120'],[['Rules', '66', '24', '16', '26', '8', '4'], ['500K hybrid', '108', '32', '10', '8', '0', '4'], ['1M hybrid', '126', '32', '8', '6', '0', '4'], ['500K direct', '163', '190', '34', '0', '32', '34'], ['1M direct', '160', '199', '47', '9', '30', '46']])+
  note('How to read this test','The fresh suite uses 24 new inventories and new wording. All columns after original exact refer to that suite. The old parser rejected 226 of 288 fresh requests. Those requests count as failures. Low false edits can reflect inaction. No configurations were applied.')+
  links([('500K direct ZIP',direct_v1+'mini-500K-direct-nl-v1.zip'),('1M direct ZIP',direct_v1+'mini-1M-direct-nl-v1.zip'),('Full comparison',mini+'/blob/8ba4ca669083fc707dfba108fcc5478c21df2b98/direct-nl-v1.md')]),id='direct-nl-v1')
-mini_table=direct_section+language_section+persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
+mix20_section=section('Mix 20 · experimental hybrid Mini',
+ note('500K with 15 task heads.','This system combines learned heads with parsers and renderers. Direct patches improved, but the original persistence decoder missed all 24 required saves. Eight additional heads have loading and input checks only. Do not apply these drafts.')+
+ mini_matrix(['500K version','Mini Tasks /512','Waypoint /64','NetConfig /214','Troubleshoot /240','Drift /240','Direct /96','Unsafe direct /24'],[
+ ['six14','508','64','62','191','240','0','24'],['Mix 20','500','56','62','192','240','14','10']])+
+ links([('500K ZIP',mini+'/resolve/98122e6da3af4445d1d0d7eea311deb7a82d08d7/mini-500K-mix20.zip'),('Results and checksum',mini+'/blob/98122e6da3af4445d1d0d7eea311deb7a82d08d7/mix20-500K.md')]),id='mix20')
+mini_table=direct_section+mix20_section+language_section+persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
  return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
