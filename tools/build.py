@@ -245,7 +245,15 @@ six_section=section('Qwen v13 and Mini six14 · experimental',
  note('Direct changes remain unreliable.','None of the six systems got any of the 62 required direct edits exactly right. The direct score includes cases requiring no edit. Unsafe counts cover cancellation and clarification. Drift code supplies paths and desired values. Use these models offline only.')+
  note('NetConfEval Step 1.','All six Mini systems scored 1,665/1,665 on translation and 1,637/1,680 on conflicts with a parser and compiler. These are system regression scores. NetConfig reuses verified frozen decoder outputs. Qwen v13 has no matched NetConfEval result here.')+
  links([('Mini scores','/assets/six14-results.csv'),('Qwen paired results','/assets/qwen-paired13.json'),('Mini files',models+'NetConfig-Mini-1M/tree/main'),('Qwen files',models+'netconfig-slm-qwen3-4b/tree/main')]),id='six14')
-mini_table=six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
+persist_rev=mini+'/resolve/339dad314891a7b5f6c47fb5a658d40f9cf834ba/'
+persist_section=section('Should the switch save its configuration? · Experimental',
+ note('Both sizes tied the handwritten rule.','The new adapters matched all five output fields on 192 independent synthetic cases. Each identified every required save and withheld every unsafe save. The test uses structured snapshots and makes no device changes.')+
+ mini_matrix(['System','Original /96','Fresh /192','Missed saves /96','Unsafe saves /96','Malformed /192'],[
+ ['500K · Mix 20','24','32','96','0','0'],['1M · Mix 20','0','0','96','0','174'],
+ ['500K · typed v1','96','192','0','0','0'],['1M · typed v1','96','192','0','0','0'],['Fixed rule','96','192','0','0','0']])+
+ note('What changed','The new pipeline binds each path to its device. Two learned decisions and fixed rules replace free-form decoding. Training reduced 25,200 examples to 261 local patterns and added three from the task rules. The results measure the whole pipeline. On a separate format test with a schema adapter, both builds and the rule scored 768/768.')+
+ links([('500K ZIP',persist_rev+'mini-500K-persist-v1.zip'),('1M ZIP',persist_rev+'mini-1M-persist-v1.zip'),('Method and checksums',mini+'/blob/339dad314891a7b5f6c47fb5a658d40f9cf834ba/persist-v1.md')]),id='persist-v1')
+mini_table=persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
  return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
