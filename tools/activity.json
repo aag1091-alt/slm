@@ -25,12 +25,12 @@
     {
       "repo": "netconfig-slm-dataset",
       "name": "CLI dataset",
-      "downloads": 196
+      "downloads": 200
     },
     {
       "repo": "netconfig-stateful-bench",
       "name": "Stateful Bench dataset",
-      "downloads": 257
+      "downloads": 281
     }
   ],
   "reports": [
