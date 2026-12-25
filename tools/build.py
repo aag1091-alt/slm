@@ -50,6 +50,8 @@ def page(path,title,desc,body):
   schema["mainEntity"]={"@type":"SoftwareApplication","name":"NetConfig MCP server","applicationCategory":"DeveloperApplication",
       "operatingSystem":"Windows, macOS, Linux","downloadUrl":home+"/mcp/netconfig.py","isAccessibleForFree":True,
       "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+ if path=='/duel/':
+  schema['mainEntity']={'@type':'Game','name':'NetConfig Human vs AI','isAccessibleForFree':True,'url':home+path}
  if path=='/daily/':
   schema["mainEntity"]={"@type":"Game","name":"NetConfig daily network troubleshooting puzzle","isAccessibleForFree":True,"url":home+path}
  if path=='/models/':
@@ -66,7 +68,7 @@ def page(path,title,desc,body):
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
 <main id="main">{body}</main><footer><div class="wrap"><div class="foot">{logo}<div>Independent research by <a href="{blog}about/">Avinash Gosavi</a> · <a href="{models[:-1]}">aag1091</a></div></div>
-<div class="links"><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
+<div class="links"><a href="/duel/">Human vs AI</a><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
  (Path(path.strip('/'))/'index.html').write_text(doc,encoding='utf8')
 def intro(tag,title,text):
  return f'<div class="intro"><div class="wrap"><div class="eyebrow">{tag}</div><h1>{title}</h1><p>{text}</p></div></div>'
@@ -151,7 +153,7 @@ feed=section('Latest publications',grid(['Stable model','Version','Released','30
  links([('All verified results','/benchmarks/#step1'),('Latest CSV · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
 hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
 <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v372 passed 200 and missed all 1,680 conflict flags.</p>
-<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
+<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
 <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
  ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
@@ -398,4 +400,4 @@ page('/challenge/','Beat NetConfig 4B | Network troubleshooting benchmark for AI
 
 from build_practice import build_practice
 build_practice(page)
-Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,'/daily/','/mcp/',dash,'/marker-05/'])+'</urlset>\n')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,'/duel/','/daily/','/mcp/',dash,'/marker-05/'])+'</urlset>\n')

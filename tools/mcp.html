@@ -4,7 +4,13 @@
 <h1>Test a local <em>agent</em></h1>
 <p>Give your agent a network incident, ask what it would do, then check its decisions against the simulated ticket. No API key, hosted inference or live switch required.</p>
 <div class="actions"><a class="ln primary" href="/daily/">Play in browser →</a><a class="ln secondary" href="#setup">Connect MCP</a><a class="ln" href="#local">Run 4B locally ↓</a></div>
-<section class="box desk" id="setup"><h2>Connect the local MCP server</h2>
+<section class="box desk" id="setup"><h2>Install with one command</h2>
+<p>With <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed, run this in a terminal. It installs a pinned version of the server and its Python dependencies. No model download. Usage reporting is off by default.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code id="install">uv tool install "https://github.com/aag1091-alt/slm/archive/2ba5376e54fcda26a630bfde11ced15b42f6033e.zip#subdirectory=mcp"</code></pre>
+<button type="button" class="primary" id="copyInstall">Copy install command</button>
+<p>In your MCP client select local stdio, use <code>netconfig-mcp</code> as the command and leave arguments empty. If the client cannot find it, use the full path from <code>uv tool dir --bin</code> plus the executable name (.exe on Windows). Restart the client and ask it to show today’s incident.</p>
+<p>Remove with <code>uv tool uninstall netconfig-practice-mcp</code>. <a href="https://github.com/aag1091-alt/slm/tree/2ba5376e54fcda26a630bfde11ced15b42f6033e/mcp">Inspect this version ↗</a></p></section>
+<section class="box desk"><h2>Alternative · Download the script</h2>
 <p>Use a client that supports local stdio servers and <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>. Download the Python server, review it and save it somewhere permanent. It includes all 108 public decisions. First launch downloads the Python dependencies.</p>
 <div class="actions"><a class="ln primary" href="/mcp/netconfig.py" download>Download netconfig.py ↓</a><a class="ln" href="https://github.com/aag1091-alt/slm/blob/main/mcp/netconfig.py">Review source ↗</a></div>
 <p>Enter the full file path to build a client configuration. Merge the netconfig entry into your existing MCP settings and restart your client. The path stays on this page.</p>
@@ -31,4 +37,4 @@
 <p>For a repeatable local test, use the <a href="/challenge/#agent">Python challenge kit</a>. The 4B model drafts answers. An MCP client handles tool calls separately. Review outputs offline and never apply drafts directly to devices.</p>
 <p>Inkling 2 Mini and SmolLM2 require base models. Mini v12 needs its own runner. See <a href="/models/">model details</a> and <a href="/benchmarks/">benchmark limitations</a>.</p></section>
 <p class="fine">The browser game and server are free. Local inference uses your hardware. A third-party AI client may charge for its own service. <a href="/llms.txt">Agent guide</a> · <a href="/mcp/models.json">Model JSON</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.aag1091-alt%2Fnetconfig/versions/latest">Official MCP Registry</a></p>
-</div><script defer src="/mcp/setup.js?v=2"></script>
+</div><script defer src="/mcp/setup.js?v=3"></script>

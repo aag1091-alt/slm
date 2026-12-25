@@ -19,6 +19,10 @@ def build_practice(page):
     generated = source.replace("FIXTURES",fixtures).replace("CATALOG_JSON",catalog.strip())
     compile(generated,"netconfig.py","exec")
     Path("mcp/netconfig.py").write_text(generated,"utf8",newline="\n")
+    Path('duel').mkdir(exist_ok=True)
+    page('/duel/', 'Human vs AI | Weekly network troubleshooting competition',
+         'Take four network incidents on the same shift as NetConfig 4B. Compare 12 decisions and challenge a friend for free.',
+         Path('tools/duel.html').read_text('utf8'))
     page('/daily/', 'Daily network troubleshooting puzzle | NetConfig',
          'Diagnose, respond and verify a simulated network incident. Compare three decisions with NetConfig 4B and share a spoiler-free scorecard.',
          Path('tools/daily.html').read_text('utf8'))

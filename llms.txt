@@ -14,3 +14,7 @@
 For a browser-only agent test, use quick.json as evidence. For each ID choose exactly the specified number of distinct letters. Return one JSON object mapping IDs to strings such as "A" or "B,D". Keep scoring keys out of the attempt. No sign-in needed to score.
 
 Official MCP Registry name: io.github.aag1091-alt/netconfig
+
+Weekly Human vs AI: https://slm.aag1091.com/duel/
+Local MCP installation (uv required): uv tool install "https://github.com/aag1091-alt/slm/archive/2ba5376e54fcda26a630bfde11ced15b42f6033e.zip#subdirectory=mcp"
+Launch as netconfig-mcp over stdio.

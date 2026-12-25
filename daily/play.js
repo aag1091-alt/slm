@@ -2,16 +2,24 @@
 const el=id=>document.getElementById(id);
 const iso=t=>new Date(t).toISOString().slice(0,10);
 const now=iso(Date.now()), requested=new URLSearchParams(location.search).get('day');
-const day=/^20\d\d-\d\d-\d\d$/.test(requested)&&requested<=now&&Number.isFinite(Date.parse(requested))&&iso(requested)===requested?requested:now;
+const duel=!!el('round');
+const chosen=/^20\d\d-\d\d-\d\d$/.test(requested)&&requested<=now&&Number.isFinite(Date.parse(requested))&&iso(requested)===requested?requested:now;
+const day=duel?iso(Date.parse(chosen)-((new Date(chosen).getUTCDay()+6)%7)*86400000):chosen;
+const route=duel?'/duel/':'/daily/';
 const epoch=Date.parse(day), n=Math.floor(epoch/86400000)%36;
 el('date').textContent=day+' UTC';
-el('previous').href='/daily/?day='+iso(epoch-86400000);
+el('previous').href=route+'?day='+iso(epoch-(duel?7:1)*86400000);
 const load=async file=>{const r=await fetch('/challenge/'+file+'.json');if(!r.ok)throw Error();return r.json()};
 let q,key,quick;
 try{[q,key,quick]=await Promise.all(['questions','scoring','quick'].map(load))}
 catch{el('ticket').textContent='Could not load today’s incident. Please refresh.';return}
-const site=Object.keys(quick)[n%12].split('-')[0];
-const ids=['diagnose','respond','verify'].map(s=>site+'-'+[0,7,42][Math.floor(n/12)]+'-'+s);
+const week=Math.floor(epoch/604800000);
+const ids=Array.from({length:duel?4:1},(_,j)=>{
+ const slot=duel?(week*4+j)%36:n;
+ const site=Object.keys(quick)[slot%12].split('-')[0];
+ return ['diagnose','respond','verify'].map(s=>site+'-'+[0,7,42][Math.floor(slot/12)]+'-'+s)
+}).flat();
+const aiHit=id=>key[id].net===key[id].correct;
 const results=[],button=el('next');
 const event=action=>document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{action,key:'daily'}}));
 function add(parent,tag,text){
@@ -20,7 +28,7 @@ function add(parent,tag,text){
 function present(i){
  const k=ids[i],item=q[k],ticket=el('ticket'),answers=el('answers'),fb=el('feedback');
  ticket.replaceChildren();answers.replaceChildren();fb.replaceChildren();
- [...el('steps').children].forEach((s,j)=>s.className=j===i?'current':j<i?(results[j]?'right':'wrong'):'');
+ [...el('steps').children].forEach((s,j)=>s.className=j===i%3?'current':j<i%3?(results[i-i%3+j]?'right':'wrong'):'');
  add(ticket,'h2',item.site);add(ticket,'p',item.incident);
  const gauges=add(ticket,'div','');gauges.className='gauges';
  for(const [label,value] of Object.entries(item.readings)){
@@ -43,20 +51,35 @@ function present(i){
   }
  }
  button.onclick=()=>{
-  if(!i)event('dailyStart');
+  if(duel)el('round').textContent='Site '+(1+Math.floor(i/3))+' / 4';
+  if(!duel&&!i)event('dailyStart');
   const ref=key[k], ok=[...picks].sort().join('')===ref.correct;
   results.push(ok);
   for(const b of answers.children){b.disabled=true;b.className=ref.correct.includes(b.textContent[0])?'right':picks.has(b.textContent[0])?'wrong':''}
-  el('steps').children[i].className=ok?'right':'wrong';
+  el('steps').children[i%3].className=ok?'right':'wrong';
   el('hint').textContent='';
   add(fb,'strong',(ok?'Correct':'Missed')+' · '+ref.correct.split('').join(' + '));
   add(fb,'p',ref.why);
-  if(i<2){
-   button.textContent=i===0?'Next · Respond →':'Next · Verify →';
-   button.onclick=()=>{present(i+1);el('steps').scrollIntoView();answers.firstChild.focus({preventScroll:true})}
+  if(duel){
+   el('human').textContent='You · '+results.filter(Boolean).length;
+   el('ai').textContent='NetConfig 4B · '+ids.slice(0,i+1).filter(aiHit).length;
+   add(fb,'p','4B chose '+ref.net.split('').join(' + ')+(aiHit(k)?' · Correct':' · Missed'));
+  }
+  if(i<ids.length-1){
+   button.textContent=i%3===2?'Next site →':i%3===0?'Next · Respond →':'Next · Verify →';
+   button.onclick=()=>{present(i+1);if(duel)el('round').textContent='Site '+(1+Math.floor((i+1)/3))+' / 4';el('steps').scrollIntoView();answers.firstChild.focus({preventScroll:true})}
   }else{
-   button.hidden=true;event('dailyFinish');
+   button.hidden=true;if(!duel)event('dailyFinish');
    const total=results.filter(Boolean).length, base=ids.filter(id=>key[id].net===key[id].correct).length;
+   if(duel){
+    add(fb,'h2',(total===base?'Draw':total>base?'You win':'4B wins')+' · You '+total+' / 12 · AI '+base+' / 12');
+    ['Diagnose','Respond','Verify'].forEach((name,j)=>{
+     const count=arr=>arr.filter((hit,p)=>p%3===j&&hit).length;
+     add(fb,'p',name+' · You '+count(results)+'/4 · AI '+count(ids.map(aiHit))+'/4')
+    });
+    window.scorecard(el('result'),'Human vs AI',results,base,route+'?day='+day,'Week of '+day);
+    fb.scrollIntoView({block:'start'});return
+   }
    add(fb,'h2',total+'/3 · '+(total===base?'Tied with':total>base?'Ahead of':'Behind')+' NetConfig 4B ('+base+'/3)');
    window.scorecard(el('result'),'Daily incident',results,base,'/daily/?day='+day,item.site+' · '+day);
   }

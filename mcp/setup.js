@@ -18,3 +18,8 @@
   }
  }
 })();
+
+document.getElementById('copyInstall').onclick=async function(){
+ try{await navigator.clipboard.writeText(document.getElementById('install').textContent);this.textContent='Copied'}
+ catch{this.textContent='Select and copy the command above'}
+};
