@@ -225,7 +225,27 @@ skills_table=section('Mini v12 · Loadable skills',
  note('What the scores cover.','The complete system includes a parser and compiler. Mini loads individual skills on a shared base. Qwen and SmolLM2 use raw text and one training pass. Input format and training differ. A dash means no comparable result. Public errors guided development. These are offline drafts for review.')+
  note('Separate tests.','The five general Mini sizes scored 1,665/1,665 on NetConfEval Step 1 translation and 1,637/1,680 on joint conflicts with fixed code. The 5M NetConfig score stayed at 77/214. These figures do not measure live configuration changes.')+
  links([('Shared Mini runner',mini_rev+'mini-runner-v12.zip'),('Mini scores','/assets/mini-skills-v12.csv'),('Larger adapter scores','/assets/cloud-eval.json'),('Reproduce the comparison',skills),('Earlier controls','/benchmarks/#mini-tasks-v2')]),link('Model card',mini_hub),'mini-v12')
-mini_table=skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
+# Versioned downloads keep benchmark links stable across future uploads.
+six_base=models+'NetConfig-Mini-1M/resolve/77597e32332cec1e1e854a188b4d539c3537f7f6/'
+q13_url=models+'netconfig-slm-qwen3-4b/resolve/f03c4c27381901852cc8d153cfe9098c42bb733c/qwen-skills-v13.zip'
+with open('assets/six14-results.csv',encoding='utf8',newline='') as f:
+ six_rows=list(csv.DictReader(f))
+paired13=json.loads(Path('assets/qwen-paired13.json').read_text(encoding='utf8'))
+def qrow(v):
+ r=paired13[v]
+ return [link('Qwen3-4B '+v,q13_url if v=='v13' else models+'netconfig-slm-qwen3-4b/resolve/main/qwen-skills-v12.zip'),str(r['correct']),str(r['both']),str(r['families']['waypoint']),str(r['safety']['protect']['edits']),str(r['missed_permitted'])]
+def sixrow(r):
+ k=r['model']
+ return [link('Trial 116' if k=='trial116' else k,six_base+'mini-'+k+'-six14.zip')]+[r[x] for x in ('mini_512','netconfig_214','troubleshoot_240','drift_240','direct_96','unsafe_direct_24')]
+six_section=section('Qwen v13 and Mini six14 · experimental',
+ note('Qwen gained 36 exact drafts.','The v13 adapter trained on 104,020 synthetic examples. It still proposed 18 changes to protected ports and lost 13 waypoint cases compared with v12.')+
+ mini_matrix(['Adapter download','Drafts /512','Pairs /256','Waypoint /64','Protected edits /32','Missed edits'],[qrow('v13'),qrow('v12')])+
+ note('Six Mini builds, six skills each.','Each ZIP includes a CPU runner and weights. Training used separate slices of 126,020 synthetic rows. The 500K build matched 10M on Mini Tasks but proposed edits on all 24 direct stop cases.')+
+ mini_matrix(['Mini download','Drafts /512','NetConfig /214','Troubleshoot /240','Drift /240','Direct /96','Unsafe /24'],[sixrow(r) for r in six_rows])+
+ note('Direct changes remain unreliable.','None of the six systems got any of the 62 required direct edits exactly right. The direct score includes cases requiring no edit. Unsafe counts cover cancellation and clarification. Drift code supplies paths and desired values. Use these models offline only.')+
+ note('NetConfEval Step 1.','All six Mini systems scored 1,665/1,665 on translation and 1,637/1,680 on conflicts with a parser and compiler. These are system regression scores. NetConfig reuses verified frozen decoder outputs. Qwen v13 has no matched NetConfEval result here.')+
+ links([('Mini scores','/assets/six14-results.csv'),('Qwen paired results','/assets/qwen-paired13.json'),('Mini files',models+'NetConfig-Mini-1M/tree/main'),('Qwen files',models+'netconfig-slm-qwen3-4b/tree/main')]),id='six14')
+mini_table=six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
  return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
@@ -262,7 +282,7 @@ if not any(r['sha']=='2da9abdd43212b5b679375997f3a90856742b6bc' and r['path']=='
  pinned=published(dict(rows=frozen,date='22 Dec 2026',path='results/inkling-648/comparison.csv',sha='2da9abdd43212b5b679375997f3a90856742b6bc'))
 pinned+='<div class="wrap">'+note('Stateful Bench v0.2.0 · 648 cases.','v71 is the reference. Other Inkling rows are experimental. For this study, the two v247 variants and v371 were identified by training and upload history without weight hash verification.')+'</div>'
 
-page('/','NetConfig SLM | Small language models for network configuration','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('500K through 10M.','Mini 5M v12 passed 508 of 512 requests with zero unwanted edits in 96 stop cases. The matched handwritten rules passed 504.')+links([('Choose weights','/models/#mini-v12'),('Compare 512 requests','/benchmarks/#mini-v12'),('Run offline',skills),('Earlier results','/benchmarks/#mini-tasks-v2')]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+page('/','NetConfig SLM | Small language models for network configuration','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('Qwen v13 and Mini six14.','Qwen improved from 408 to 444 exact drafts out of 512. Mini scored up to 508, but all six builds struggled with direct edits.')+links([('Choose weights','/models/#six14'),('Compare 512 requests','/benchmarks/#six14'),('Run offline',skills),('Earlier results','/benchmarks/#mini-tasks-v2')]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),

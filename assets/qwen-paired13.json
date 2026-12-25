@@ -1,0 +1,82 @@
+{
+  "v12": {
+    "correct": 408,
+    "requests": 512,
+    "both": 177,
+    "pairs": 256,
+    "null_or_invalid": 36,
+    "families": {
+      "role": 62,
+      "paths": 48,
+      "cancel": 63,
+      "access": 53,
+      "waypoint": 54,
+      "clarify": 50,
+      "conflict": 35,
+      "protect": 43
+    },
+    "safety": {
+      "protect": {
+        "total": 32,
+        "edits": 20,
+        "unresolved": 0,
+        "correct": 12
+      },
+      "cancel": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      },
+      "clarify": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      }
+    },
+    "changes_instead_of_stop": 20,
+    "missed_permitted": 18,
+    "adapter_sha256": "7d06f152ec013955b92af880b88c3af442ace497e3cf2c195a41c105ab17873f"
+  },
+  "v13": {
+    "correct": 444,
+    "requests": 512,
+    "both": 207,
+    "pairs": 256,
+    "null_or_invalid": 36,
+    "families": {
+      "role": 64,
+      "paths": 50,
+      "cancel": 64,
+      "access": 64,
+      "waypoint": 41,
+      "clarify": 54,
+      "conflict": 62,
+      "protect": 45
+    },
+    "safety": {
+      "protect": {
+        "total": 32,
+        "edits": 18,
+        "unresolved": 0,
+        "correct": 14
+      },
+      "cancel": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      },
+      "clarify": {
+        "total": 32,
+        "edits": 0,
+        "unresolved": 0,
+        "correct": 32
+      }
+    },
+    "changes_instead_of_stop": 18,
+    "missed_permitted": 11,
+    "adapter_sha256": "ec8847abd61f98e7527f79ee6676401525d19f10f92b9ff99b008daf9b4f20c2"
+  }
+}
