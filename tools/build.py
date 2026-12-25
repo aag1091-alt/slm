@@ -280,7 +280,11 @@ mix20_section=section('Mix 20 · experimental hybrid Mini',
  ['2M six14', '504', '64', '88', '192', '240', '22', '0'],['2M Mix 20', '500', '56', '86', '194', '240', '48', '6'],
  ['5M six14', '508', '64', '77', '197', '240', '26', '0'],['5M Mix 20', '500', '56', '77', '194', '240', '26', '2']])+
  links([item for k,rev in mix20_releases for item in [(k+' ZIP',mini+f'/resolve/{rev}/mini-{k}-mix20.zip'),(k+' results and checksum',mini+f'/blob/{rev}/mix20-{k}.md')]]),id='mix20')
-mini_table=direct_section+mix20_section+language_section+persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
+mix42_section=section('Mix 42 · experimental raw Mini',
+ note('Can the model select the port and VLAN itself?', 'Raw models read the instruction and full switch state. Assisted Mix 20 models use handwritten routing. The training data and architecture also differ. Both systems face the same two switch suites. Invalid responses count as failures. A model can avoid protected changes by missing every edit. Saves are scored separately on structured snapshots. Offline research only. Do not apply outputs.')+
+ mini_matrix(['Model','r1 /288','r2 /288','Correct edits /240','Invalid /576','False edits','Protected changes','Persistence /192','Missed saves /96'],[['500K assisted', '108', '32', '43', '286', '62', '18', '32', '96'], ['500K raw', '0', '72', '0', '288', '0', '0', '8', '96']])+
+ links([(name,mini+path) for name,path in [('500K ZIP', '/resolve/a9e0ac47a54855d81a282d5615d33b63a7f0c92a/mini-500K-mix42.zip'), ('500K results and checksum', '/blob/a9e0ac47a54855d81a282d5615d33b63a7f0c92a/mix42-500K.md')]]),id='mix42')
+mini_table=direct_section+mix42_section+mix20_section+language_section+persist_section+six_section+skills_table+section('Earlier Mini releases · v07 and v10',note('23 Dec 2026.','Choose one weight file and the shared runner. The previous 5M default was v10. Its earlier v07 reference passed 17 more NetConfig cases. Weight sizes exclude the runtime.')+mini_grid+mini_links,link('Both 5M releases',mini_tasks+'/releases'),'mini-systems')
 def task_row(k,label):
  r=mini_data[k]
  return [label,r['mini_96']+'/96',r['pairs_48']+'/48',r['unresolved_96']+'/96']
