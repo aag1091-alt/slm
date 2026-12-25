@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netconfig-practice-mcp"
+version = "1.1.0"
+requires-python = ">=3.10"
+dependencies = ["mcp==1.30.0"]
+description = "Local NetConfig troubleshooting exercises for MCP clients"
+
+[project.scripts]
+netconfig-mcp = "netconfig:main"
+
+[tool.setuptools]
+py-modules = ["netconfig"]

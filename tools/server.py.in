@@ -69,6 +69,10 @@ def local_models() -> dict:
 
 # Public fixtures are bundled so scoring never needs network access.
 QUESTIONS, QUICK, KEY = json.loads(r'''FIXTURES''')
-if __name__ == "__main__":
+def main():
+    global _usage_enabled
     _usage_enabled = _consented(sys.argv[1:])
     app.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()

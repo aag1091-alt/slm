@@ -2786,6 +2786,10 @@ QUESTIONS, QUICK, KEY = json.loads(r'''[
     }
   }
 ]''')
-if __name__ == "__main__":
+def main():
+    global _usage_enabled
     _usage_enabled = _consented(sys.argv[1:])
     app.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()
