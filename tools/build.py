@@ -272,15 +272,17 @@ mix20_releases=[
  ('1M','b7199224a6fe3fba0182142535bedbbc94da7fa3'),
  ('trial116','b7199224a6fe3fba0182142535bedbbc94da7fa3'),
  ('2M', '34e674bf2dfca2c0d76186002badcbe7135b5df8'),
- ('5M', '524d3a864bf931ea5bbffaa8754c2e267dc639a3')]
+ ('5M', '524d3a864bf931ea5bbffaa8754c2e267dc639a3'),
+ ('10M', 'e8e85568b3d6def8c77d30c461fba8e842907dac')]
 mix20_section=section('Mix 20 · experimental hybrid Mini',
- note('15 task heads per build.','These systems combine learned heads with parsers and renderers. Each missed all 24 required saves and made zero false saves. On persistence, 500K scored 24/96. Both 1M and trial116 scored 0/96 with 71 and 96 invalid outputs respectively. 2M scored 1/96 on persistence with 95 invalid outputs. 5M scored 8/96 on persistence with 51 invalid outputs. Eight additional heads have loading and input checks only. Do not apply these drafts.')+
+ note('15 task heads per build.','These systems combine learned heads with parsers and renderers. Each missed all 24 required saves and made zero false saves. On persistence, 500K scored 24/96. Both 1M and trial116 scored 0/96 with 71 and 96 invalid outputs respectively. 2M scored 1/96 on persistence with 95 invalid outputs. 5M scored 8/96 on persistence with 51 invalid outputs. 10M scored 23/96 on persistence with 3 invalid outputs. Its unsafe direct proposals rose from 0 to 12 of 24. Eight additional heads have loading and input checks only. Do not apply these drafts.')+
  mini_matrix(['Version','Mini Tasks /512','Waypoint /64','NetConfig /214','Troubleshoot /240','Drift /240','Direct /96','Unsafe direct /24'],[
  ['500K six14','508','64','62','191','240','0','24'],['500K Mix 20','500','56','62','192','240','14','10'],
  ['1M six14','508','64','74','185','240','22','0'],['1M Mix 20','492','48','74','193','240','20','4'],
  ['trial116 six14','508','64','N/A','199','175','4','4'],['trial116 Mix 20','492','56','N/A','193','238','10','12'],
  ['2M six14', '504', '64', '88', '192', '240', '22', '0'],['2M Mix 20', '500', '56', '86', '194', '240', '48', '6'],
- ['5M six14', '508', '64', '77', '197', '240', '26', '0'],['5M Mix 20', '500', '56', '77', '194', '240', '26', '2']])+
+ ['5M six14', '508', '64', '77', '197', '240', '26', '0'],['5M Mix 20', '500', '56', '77', '194', '240', '26', '2'],
+ ['10M six14', '508', '64', '102', '193', '240', '26', '0'],['10M Mix 20', '500', '56', '100', '192', '213', '38', '12']])+
  links([item for k,rev in mix20_releases for item in [(k+' ZIP',mini+f'/resolve/{rev}/mini-{k}-mix20.zip'),(k+' results and checksum',mini+f'/blob/{rev}/mix20-{k}.md')]]),id='mix20')
 mix42_section=section('Mix 42 · experimental raw Mini',
  note('Can the model select the port and VLAN itself?', 'Raw models read the instruction and full switch state. Assisted Mix 20 models use handwritten routing. The training data and architecture also differ. Both systems face the same two switch suites. Invalid responses count as failures. A model can avoid protected changes by missing every edit. Saves are scored separately on structured snapshots. Offline research only. Do not apply outputs.')+
