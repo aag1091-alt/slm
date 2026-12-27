@@ -64,7 +64,7 @@ def page(path,title,desc,body):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/lab.css?v=6" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
-<script defer src="/optional-ga4.js"></script>{counter}</head>
+<script defer src="/optional-ga4.js?v=2"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
 <main id="main">{body}</main><footer><div class="wrap"><div class="foot">{logo}<div>Independent research by <a href="{blog}about/">Avinash Gosavi</a> · <a href="{models[:-1]}">aag1091</a></div></div>
@@ -404,7 +404,7 @@ def board(track):
   source=link('@'+escape(r['author']),git+'slm/issues/'+str(int(r['issue']))) if r['issue'] else 'Archived reference'
   data.append([str(i),escape(r['agent']),str(r['score'])+('/12' if quick else '/108')]+([] if quick else [str(r['verify'])+'/36'])+[source])
  title='Quick · Recovery only' if quick else 'Full · All three stages'
- return '<h3>'+title+'</h3>'+grid(['Rank','Agent','Score']+([] if quick else ['Recovery'])+['Source'],data)+('<p class="fine">No community entries yet. Be the first to submit.</p>' if len(rows)==1 else '')
+ return '<h3>'+title+'</h3>'+grid(['Rank','Agent','Score']+([] if quick else ['Recovery'])+['Source'],data)+('<p class="fine">No credited entries yet. Be the first to submit.</p>' if len(rows)==1 else '')
 page('/challenge/','Beat NetConfig 4B | Network troubleshooting benchmark for AI agents','Try 12 simulated network incidents in your browser or paste them into an AI agent. Score recovery checks locally and compare with NetConfig Qwen3-4B.',Path('tools/challenge.html').read_text('utf-8-sig').replace('BOARDS',board('quick')+board('full')))
 
 from build_practice import build_practice

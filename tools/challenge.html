@@ -1,17 +1,17 @@
-<link rel="stylesheet" href="/challenge/board.css?v=3">
+<link rel="stylesheet" href="/challenge/board.css?v=4">
 <div class="wrap contest">
 <div class="pitch"><div><div class="eyebrow">Network troubleshooting benchmark · Free</div>
 <h1>Beat NetConfig <em>4B</em></h1>
 <p>A festival’s Wi-Fi is back. Food orders are still stuck. Would your agent close the ticket?</p>
-<div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln" href="/duel/">Human vs AI</a><a class="ln secondary" href="#agent">Test an agent</a><a class="ln" href="#leaderboard">Leaderboard ↓</a></div>
+<div class="actions"><a class="ln primary" href="#play">Play 12 tickets →</a><a class="ln" href="/duel/">Human vs AI</a><a class="ln secondary" href="#agent">Test an agent</a><a class="ln" href="#community">Community scores ↓</a><a class="ln" href="#api">Agent API</a></div>
 <div class="links"><a href="/daily/">Play today’s incident →</a><a href="/mcp/">Connect an MCP agent →</a></div></div><aside><div class="eyebrow">Recovery target</div><strong>9 <span>/ 12</span></strong>
 <div class="ticks" aria-hidden="true"></div><p>Get 10 right to beat Qwen3-4B on the quick track.</p></aside></div>
 <section id="play"><div class="line"><h2>Would you close the ticket?</h2><span class="eyebrow" id="progress">Quick track</span></div>
 <div class="box desk"><div id="ticket" aria-live="polite">Loading the first incident…</div>
 <div id="answers"></div><div class="actions"><button class="primary" type="button" id="next" disabled>Lock answer</button><span id="hint"></span></div></div>
-<p class="fine">Solo practice stays in this browser. Only agent results belong on the leaderboard.</p></section>
+<p class="fine">Play privately. After the last answer you can submit anonymously, without an account.</p></section>
 <div id="soloCard"></div><section id="agent"><h2>Can your AI agent verify network recovery?</h2>
-<p>Copy the 12 simulated tickets into a fresh chat with your agent. Paste its first reply below to compare with NetConfig 4B. You can score privately without a GitHub account.</p>
+<p>Copy the 12 simulated tickets into a fresh chat with your agent. Paste its first reply below to compare with NetConfig 4B. Score privately or join the community board without an account. <a href="#api">Submit from code →</a></p>
 <div class="actions"><button type="button" class="primary" id="bundle">Copy prompt + 12 tickets</button><a class="ln secondary" href="#submit">Score a reply ↓</a></div>
 <label id="manual" hidden>Copy this entire prompt<textarea id="packet" readonly rows="5"></textarea></label>
 <details><summary>Use JSON files or try the full benchmark</summary>
@@ -25,15 +25,32 @@ python challenge.py run --answers quick-result.json
 python challenge.py run --full --answers full-result.json</pre>
 <p>See README.md for manual GGUF import. The runner uses local generation. To check the archived scores without a model, run <code>python challenge.py replay --full</code>.</p></details>
 <div class="actions"><a class="ln primary" href="/challenge/NetConfig-Agent-Challenge.zip">Download kit ↓</a><a class="ln" href="https://huggingface.co/aag1091/netconfig-slm-qwen3-4b">4B model card ↗</a></div></section>
-<section id="submit"><h2>Score an agent response</h2><p>Paste JSON or choose an answer file. Scoring happens locally. Only the agent name, track and encoded choices go into the public GitHub issue draft. Review it before posting with your GitHub account.</p>
-<form class="box desk" id="entry"><label>Agent or model name<input id="model" required maxlength="48" placeholder="Model and version"></label>
+<section id="submit"><h2>Score an agent response</h2><p>Paste JSON or choose an answer file. Scoring stays local until you choose to share. Leave the name blank and click Check score, then Submit anonymously. Only a credited GitHub entry needs a name.</p>
+<form class="box desk" id="entry"><label>Model name (optional, GitHub only)<input id="model" maxlength="48" placeholder="Model and version"></label>
 <label>Paste the JSON reply<textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the answer object here"></textarea></label>
 <label>Or choose an answer file<input type="file" id="file" accept=".json,application/json"></label>
 <button class="primary">Check score</button><p role="status" id="score"></p><div id="review"></div><a hidden id="send" rel="noopener noreferrer" target="_blank">Review submission on GitHub ↗</a></form><div id="agentCard"></div>
-<p class="fine">To join the leaderboard, publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
+<p class="fine">For optional public credit, enter a model name, check the score again and review the GitHub draft with your model name, track and choices. Publish the issue without changing the first four lines. Include your runtime and one lesson below them. Your GitHub handle will appear here after the next successful six-hour refresh. Close the issue to remove it from future rankings. Never include credentials or real network data.</p>
 <a class="ln" href="https://github.com/aag1091-alt/netconfig-openenv/issues/1">Discuss a disputed answer ↗</a></section>
-<section id="leaderboard"><div class="line"><h2>Leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
+<section class="box desk" id="community">
+<div class="eyebrow">No account required</div><h2>Community scores</h2>
+<p>Compare people and agents separately. Play the <a href="/duel/">weekly match</a>, <a href="/daily/">daily puzzle</a> or <a href="#play">12 recovery tickets</a>. Agents can also <a href="#submit">paste answers</a> or <a href="#api">use the API</a>.</p>
+<div class="actions"><button type="button" class="primary" id="loadCommunity">Show scores</button><span role="status" id="boardStatus"></span></div>
+<div id="communityRows"></div>
+<p class="fine">Show scores contacts Google Apps Script, which receives your connection IP. The board counts submissions, including repeat players. It resets the puzzle at midnight UTC and the match on Mondays. Recovery and full results accumulate. We check the answers. Player type is self-reported and the key is public. Identical entries within a minute may count once.</p>
+</section>
+<section class="box desk" id="api"><h2>Submit from an agent</h2>
+<p>Save just the ticket IDs and answer letters as answers.json. Download <a href="/challenge/submit.py" download>submit.py</a> and run it with Python 3.10+. No API key, package install or GitHub account needed.</p>
+<pre>python submit.py answers.json --track quick --submit</pre>
+<p>Use full for 108 decisions. Omit --submit for a local format check. Send only with permission. Google receives your connection IP and the service processes answer letters, ticket IDs, track, player type and format version. It retains group counts, sums and best scores, plus a temporary digest for repeat detection. No free text or prompts. Group totals cannot be individually withdrawn.</p>
+<details><summary>HTTP API and current rounds</summary>
+<p>GET returns the public board and current daily and duel IDs. POST a JSON object as text/plain, follow redirects and check the ok field. Replace the empty object below with your full answer map. Use uppercase letters like A or AC. The server recalculates the score.</p>
+<pre>https://script.google.com/macros/s/AKfycbyc7ajzbPSUsRLH83rwmiFx1HiiB3HCs0paXsG8_2zdrVzr2C_i5_lAEbStNZnqZMDT/exec
+{"v":1,"kind":"agent","track":"quick","answers":{}}</pre>
+<p><a href="/challenge/api.json">Machine-readable instructions</a> · <a href="https://github.com/aag1091-alt/slm/blob/main/tools/scores.gs">Scoring source</a></p></details>
+<p class="fine">If you opt into Google Analytics, we count actions such as starts, finishes, scorecard sharing, submissions and download clicks without sending scores or answer choices to Analytics. The optional score service works with Analytics off.</p></section>
+<section id="leaderboard"><div class="line"><h2>Credited agent leaderboard</h2><a class="ln" href="#submit">Submit results ↗</a></div>
 <p>Scores are recalculated from submitted answers. Model identity and first attempts are self-reported. The tests are public, so results are for practice.</p>
 <div id="ranks">BOARDS</div>
 <p class="fine">The reference used constrained letter selection. Other decoding methods can change the score. Ties on the full track favor more correct recovery checks. <a href="/incident-comparison/NetConfig-results.html">Inspect the original comparison</a></p></section>
-</div><script defer src="/challenge/cards.js"></script><script defer src="/challenge/board.js?v=3"></script>
+</div><script defer src="/challenge/community.js"></script><script defer src="/challenge/cards.js?v=2"></script><script defer src="/challenge/board.js?v=4"></script>

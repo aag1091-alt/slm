@@ -38,7 +38,13 @@
     script.src='https://www.googletagmanager.com/gtag/js?id='+id;
     document.head.appendChild(script);
   }
-  const events={dailyStart:'nc_daily_start',dailyFinish:'nc_daily_finish',packet:'nc_challenge_copy',start:'nc_challenge_start',finish:'nc_challenge_finish',scored:'nc_agent_scored',engaged:'nc_engaged', click:'nc_file_click', received:'nc_file_received', outbound:'nc_outbound'};
+  const events={duelStart:'nc_duel_start',duelFinish:'nc_duel_finish',cardCopy:'nc_card_copy',cardSave:'nc_card_save',cardShare:'nc_card_share',installCopy:'nc_mcp_install_copy',serverClick:'nc_mcp_download_click',kitClick:'nc_kit_download_click',submitted:'nc_score_submit',dailyStart:'nc_daily_start',dailyFinish:'nc_daily_finish',packet:'nc_challenge_copy',start:'nc_challenge_start',finish:'nc_challenge_finish',scored:'nc_agent_scored',engaged:'nc_engaged', click:'nc_file_click', received:'nc_file_received', outbound:'nc_outbound'};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest?.('a[href]');
+    if(!a||a.origin!==log)return;
+    const action=a.pathname==='/mcp/netconfig.py'?'serverClick':a.pathname==='/challenge/NetConfig-Agent-Challenge.zip'?'kitClick':null;
+    if(action)document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{key:action==='serverClick'?'mcp':'challenge',action}}));
+  });
   document.addEventListener('netconfig-count', e=>{
     if (!allowed || !loaded) return;
     const {key,action}=e.detail;

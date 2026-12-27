@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - run: node tools/test_scores.cjs
       - run: python3 -B tools/test_refresh.py
       - run: python3 -B tools/test_leaderboard.py
       - name: Read public challenge submissions

@@ -20,6 +20,6 @@
 })();
 
 document.getElementById('copyInstall').onclick=async function(){
- try{await navigator.clipboard.writeText(document.getElementById('install').textContent);this.textContent='Copied'}
+ try{await navigator.clipboard.writeText(document.getElementById('install').textContent);this.textContent='Copied';document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{action:'installCopy',key:'mcp'}}))}
  catch{this.textContent='Select and copy the command above'}
 };

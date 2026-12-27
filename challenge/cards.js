@@ -1,5 +1,7 @@
 // Everything on the card is safe to show before another player tries the ticket.
 window.scorecard = (root, label, results, baseline, path, subtitle) => {
+  const key=path.startsWith('/duel/')?'duel':path.startsWith('/daily/')?'daily':path.endsWith('#agent')?'agent':'solo';
+  const count=action=>document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{key,action}}));
   const hits = results.filter(Boolean).length, total = results.length;
   const score = hits + '/' + total, url = 'https://slm.aag1091.com' + path;
   const grid = results.map((ok,i)=>(i && i%12===0?'\n':'')+(ok?'🟩':'⬜')).join('');
@@ -36,13 +38,13 @@ window.scorecard = (root, label, results, baseline, path, subtitle) => {
     const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=name;b.onclick=fn;actions.append(b);
   }
   button('Copy result',async()=>{
-    try{await navigator.clipboard.writeText(text);status.textContent='Copied score and challenge link.'}
+    try{await navigator.clipboard.writeText(text);count("cardCopy");status.textContent='Copied score and challenge link.'}
     catch{const t=document.createElement('textarea');t.readOnly=true;t.value=text;status.replaceChildren(t);t.select()}
   });
   const a=document.createElement('a');a.download='netconfig-'+total+'-score.png';a.href=canvas.toDataURL('image/png');
-  a.className='ln primary';a.textContent='Save PNG ↓';actions.append(a);
+  a.className='ln primary';a.textContent='Save PNG ↓';a.onclick=()=>count("cardSave");actions.append(a);
   if(navigator.share)button('Share',async()=>{
-    try{await navigator.share({title:'NetConfig',text})}catch(e){if(e.name!=='AbortError')status.textContent='Use Copy result or Save PNG instead.'}
+    try{await navigator.share({title:'NetConfig',text});count('cardShare')}catch(e){if(e.name!=='AbortError')status.textContent='Use Copy result or Save PNG instead.'}
   });
   box.append(canvas,actions,status);root.replaceChildren(box);
 };

@@ -16,13 +16,14 @@ el('bundle').onclick=async()=>{
   el('manual').hidden=false;el('packet').value=packet;el('packet').select();
  }
 };
-let i=0,score=0,picks=[],misses=[];
+let solo={},i=0,score=0,picks=[],misses=[];
 function line(tag,t){let p=document.createElement(tag);p.textContent=t;el('ticket').append(p)}
 function render(){
  el('ticket').replaceChildren();el('answers').replaceChildren();picks=[];
  if(i===ids.length){
   el('progress').textContent='Complete';
   window.scorecard(el('soloCard'),'Solo practice',ids.map(id=>!misses.includes(id)),9,'/challenge/#play','Recovery checks');
+  window.offerScore(el('soloCard'),'quick','human',solo,score);
   line('h3',score+'/12 · '+(score>9?'You beat NetConfig 4B':score===9?'You tied NetConfig 4B':'NetConfig 4B scored 9'));
   for(const k of misses)line('p',quick[k].site+' · '+key[k].why);
   el('next').textContent='Play again';el('hint').textContent='';return
@@ -43,8 +44,8 @@ function render(){
  }
 }
 el('next').onclick=()=>{
- if(i===ids.length){i=0;score=0;misses=[];el('soloCard').replaceChildren()}
- else{if(i===0)trackEvent('start');if(i===ids.length-1)trackEvent('finish');if(picks.sort().join('')===key[ids[i]].correct)score++;else misses.push(ids[i]);i++}
+ if(i===ids.length){solo={};i=0;score=0;misses=[];el('soloCard').replaceChildren()}
+ else{if(i===0)trackEvent('start');if(i===ids.length-1)trackEvent('finish');solo[ids[i]]=picks.sort().join('');if(solo[ids[i]]===key[ids[i]].correct)score++;else misses.push(ids[i]);i++}
  render();el('play').scrollIntoView()
 };
 render();
@@ -56,10 +57,10 @@ el('entry').oninput=e=>{
  if(e.target.id==='reply')el('file').value='';
  el('review').replaceChildren();el('send').hidden=true;el('score').textContent=''};
 el('entry').onsubmit=async e=>{
- e.preventDefault();const current=++revision;el('review').replaceChildren();el('send').hidden=true;
+ e.preventDefault();el('agentCard').replaceChildren();const current=++revision;el('review').replaceChildren();el('send').hidden=true;
  try{
   let model=el('model').value.trim(),file=el('file').files[0];
-  if(!/^[A-Za-z0-9][A-Za-z0-9 ._+\/-]{0,47}$/.test(model))throw Error('Use letters, digits, spaces or . _ + / - in the name.');
+  if(model&&!/^[A-Za-z0-9][A-Za-z0-9 ._+\/-]{0,47}$/.test(model))throw Error('Use letters, digits, spaces or . _ + / - in the name.');
   let text=el('reply').value.trim();
   if(!file&&!text)throw Error('Paste a JSON reply or choose a file.');
   if(file?file.size>100000:text.length>100000)throw Error('Use just the answer object, under 100 KB.');
@@ -80,6 +81,8 @@ el('entry').onsubmit=async e=>{
   if(bad===keys.length)return;
   trackEvent('scored');
   window.scorecard(el('agentCard'),'Agent practice',keys.map((k,j)=>key[k].correct===answers[j]),keys.filter(k=>key[k].net===key[k].correct).length,'/challenge/#agent',track==='quick'?'Recovery checks':'Full incident benchmark');
+  if(!bad)window.offerScore(el('agentCard'),track,'agent',Object.fromEntries(keys.map((k,j)=>[k,answers[j]])),hits);
+  else el('score').textContent+=' Correct invalid answers to submit anonymously.';
   if(track==='quick'&&hits<12){
    const review=document.createElement('details');
    const title=document.createElement('summary');
@@ -92,6 +95,7 @@ el('entry').onsubmit=async e=>{
    });
    el('review').append(review);
   }
+  if(!model)return;
   let body=['NetConfig challenge v1',track,model,answers.join('.'),'','Runtime and decoding method: ','One lesson from a missed ticket: '].join('\n');
   el('send').href='https://github.com/aag1091-alt/slm/issues/new?'+new URLSearchParams({title:'[Challenge] '+model+' · '+track,body});
   el('send').hidden=false

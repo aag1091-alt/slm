@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "endpoint": "https://script.google.com/macros/s/AKfycbyc7ajzbPSUsRLH83rwmiFx1HiiB3HCs0paXsG8_2zdrVzr2C_i5_lAEbStNZnqZMDT/exec",
+  "get": "Group results and daily and duel ticket IDs.",
+  "post": "Send only after permission. Use text/plain with JSON body. Follow redirects. Max 6000 bytes.",
+  "required": {
+    "v": 1,
+    "track": [
+      "quick",
+      "full",
+      "daily",
+      "duel"
+    ],
+    "kind": [
+      "human",
+      "agent"
+    ],
+    "answers": "Complete map of ticket ID to uppercase letters, e.g. AC. No other keys."
+  },
+  "tracks": {
+    "quick": 12,
+    "full": 108,
+    "daily": 3,
+    "duel": 12
+  },
+  "questions": "https://slm.aag1091.com/challenge/questions.json",
+  "quick": "https://slm.aag1091.com/challenge/quick.json",
+  "success": [
+    "ok",
+    "score",
+    "total",
+    "repeat",
+    "board"
+  ],
+  "errors": [
+    "invalid",
+    "size",
+    "busy"
+  ],
+  "privacy": "Google receives network metadata including IP. This application retains grouped totals and a temporary digest. Avoid repeats. Ask before publishing. No names, free text or prompts."
+}

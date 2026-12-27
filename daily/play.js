@@ -20,8 +20,8 @@ const ids=Array.from({length:duel?4:1},(_,j)=>{
  return ['diagnose','respond','verify'].map(s=>site+'-'+[0,7,42][Math.floor(slot/12)]+'-'+s)
 }).flat();
 const aiHit=id=>key[id].net===key[id].correct;
-const results=[],button=el('next');
-const event=action=>document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{action,key:'daily'}}));
+const choices={},results=[],button=el('next');
+const event=action=>document.dispatchEvent(new CustomEvent('netconfig-count',{detail:{action,key:duel?'duel':'daily'}}));
 function add(parent,tag,text){
  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
 }
@@ -52,7 +52,8 @@ function present(i){
  }
  button.onclick=()=>{
   if(duel)el('round').textContent='Site '+(1+Math.floor(i/3))+' / 4';
-  if(!duel&&!i)event('dailyStart');
+  if(!i)event(duel?'duelStart':'dailyStart');
+  choices[k]=[...picks].sort().join('');
   const ref=key[k], ok=[...picks].sort().join('')===ref.correct;
   results.push(ok);
   for(const b of answers.children){b.disabled=true;b.className=ref.correct.includes(b.textContent[0])?'right':picks.has(b.textContent[0])?'wrong':''}
@@ -69,7 +70,7 @@ function present(i){
    button.textContent=i%3===2?'Next site →':i%3===0?'Next · Respond →':'Next · Verify →';
    button.onclick=()=>{present(i+1);if(duel)el('round').textContent='Site '+(1+Math.floor((i+1)/3))+' / 4';el('steps').scrollIntoView();answers.firstChild.focus({preventScroll:true})}
   }else{
-   button.hidden=true;if(!duel)event('dailyFinish');
+   button.hidden=true;event(duel?'duelFinish':'dailyFinish');
    const total=results.filter(Boolean).length, base=ids.filter(id=>key[id].net===key[id].correct).length;
    if(duel){
     add(fb,'h2',(total===base?'Draw':total>base?'You win':'4B wins')+' · You '+total+' / 12 · AI '+base+' / 12');
@@ -78,10 +79,14 @@ function present(i){
      add(fb,'p',name+' · You '+count(results)+'/4 · AI '+count(ids.map(aiHit))+'/4')
     });
     window.scorecard(el('result'),'Human vs AI',results,base,route+'?day='+day,'Week of '+day);
+    if(day===iso(Date.now()-((new Date().getUTCDay()+6)%7)*86400000))window.offerScore(el('result'),'duel','human',choices,total);
+    else add(el('result'),'p','Archived match · Only the current week accepts scores.');
     fb.scrollIntoView({block:'start'});return
    }
    add(fb,'h2',total+'/3 · '+(total===base?'Tied with':total>base?'Ahead of':'Behind')+' NetConfig 4B ('+base+'/3)');
    window.scorecard(el('result'),'Daily incident',results,base,'/daily/?day='+day,item.site+' · '+day);
+   if(day===iso(Date.now()))window.offerScore(el('result'),'daily','human',choices,total);
+   else add(el('result'),'p','Archived puzzle · Only today’s puzzle accepts scores.');
   }
   fb.scrollIntoView({block:'nearest'})
  }

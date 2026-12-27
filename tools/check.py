@@ -27,8 +27,8 @@ for loc in xml.parse('sitemap.xml').findall('.//{*}loc'):
  pages[path]=Page(file(path))
 assert len(pages)==11 and '/duel/' in pages
 for path,page in pages.items():
- if path in ('/challenge/','/','/models/','/resources/','/benchmarks/','/research/'):
-  assert '/optional-ga4.js' in page.scripts and '/readership.js?v=2' in page.scripts
+ if path in ('/daily/','/duel/','/mcp/','/challenge/','/','/models/','/resources/','/benchmarks/','/research/'):
+  assert '/optional-ga4.js?v=2' in page.scripts and '/readership.js?v=2' in page.scripts
  for url in page.links:
   u=urlparse(urljoin(host+path,url))
   if u.hostname!='slm.aag1091.com':continue
