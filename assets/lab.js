@@ -20,7 +20,23 @@
       btn.setAttribute('aria-controls',panel.id);
     });
   }
+  const roles=[...document.querySelectorAll('.branches a')];
+  function showRole(active){
+    roles.forEach(a=>{
+      const selected=a===active;
+      document.querySelector(a.hash).hidden=!selected;
+      if(selected)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  if(roles.length){
+    showRole(roles.find(a=>a.hash===location.hash)||roles[0]);
+    roles.forEach(a=>a.onclick=e=>{e.preventDefault();showRole(a);});
+  }
   function update(){
+    if(location.pathname==='/' && ['stateful','yang','netconfeval','openenv','step1'].includes(location.hash.slice(1))){
+      location.replace('/benchmarks/'+location.hash);return;
+    }
     const id=location.hash.slice(1);
     const legacy={'mini-progress':'mini-progress','balance-06':'mini-progress','mini-title':'mini-progress','marker-05':'marker-05','incident-comparison':'incident-comparison','incident-title':'incident-comparison'};
     if(location.pathname==='/' && Object.hasOwn(legacy,id)){

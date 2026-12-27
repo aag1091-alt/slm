@@ -1,0 +1,44 @@
+:root{--bg:#fafaf7;--text:#142e2a;--ink:#126051;--muted:#485c58;--rule:#d5dcd6;--soft:#e0eee8;--serif:Georgia,"Times New Roman",serif}
+header,footer,.intro{background:var(--bg)}.intro:before{display:none}
+header nav{color:var(--muted)}.repo,#toggle{background:transparent;border-color:var(--rule);border-radius:5px}
+.journal{--space:clamp(42px,5.6vw,88px);font-size:17px;line-height:1.65}
+.journal h1,.journal h2,.journal blockquote,.finding strong{font-family:var(--serif);font-weight:400;letter-spacing:-.046em}
+.journal h1{font-size:clamp(52px,5.8vw,82px);line-height:1.02;margin:26px 0 23px;color:var(--text)}
+.journal em{color:var(--ink);font-style:italic}.journal h2{font-size:clamp(36px,3.3vw,49px);line-height:1.1;margin:15px 0 22px}
+.journal p{max-width:63ch;margin:0 0 20px}.journal a{font-weight:620;color:var(--ink);text-decoration:underline;text-decoration-color:#a1b8af;text-underline-offset:.26em}
+.journal a:hover{text-decoration-color:currentColor;color:#0a382f}
+.rubric,.plate figcaption,.diff,.ports,.plate td{font:500 12px/1.55 var(--mono)}
+.rubric,.plate figcaption{text-transform:uppercase;letter-spacing:.105em;color:var(--ink)}
+.opening,.findings,.shelf,.chapter{display:grid;grid-template-columns:1fr 1.65fr;gap:7%;padding:var(--space) 0;border-bottom:1px solid var(--rule)}
+.opening{grid-template-columns:1.21fr 1fr;align-items:center;gap:6%}
+.opening p,.lead p{font-size:clamp(18px,1.45vw,21px);line-height:1.56;max-width:52ch}
+.go,.endlinks{display:flex;gap:14px 25px;align-items:center;flex-wrap:wrap;font-size:16px}
+.go{margin:31px 0 12px}.journal a.primary{background:#125446;border-color:#125446;color:#fff;border-radius:5px;padding:14px 20px;display:inline-flex;gap:18px;align-items:center;text-decoration:none;font-size:16px;box-shadow:none}.journal a.primary:hover{background:#0a372f}
+.journal small{font-size:14px;color:var(--muted)}
+.plate{background:#102f2c;color:#f4f5ea;padding:clamp(22px,2.7vw,41px);margin:0;border-radius:8px}
+.plate figcaption{display:flex;justify-content:space-between;color:#bee6b6;font-size:11px}
+.plate blockquote{font-size:clamp(25px,2.13vw,33px);line-height:1.23;margin:26px 0;letter-spacing:-.025em}
+.ports{display:flex;gap:1.6%;margin-bottom:23px}.ports i{flex:1;text-align:center;font-style:normal;color:#bdd1c9}
+.ports i:before{content:'';display:block;aspect-ratio:1.27;background:linear-gradient(#79978d 0 0) 50% 82%/59% 10% no-repeat,#061c19;clip-path:polygon(0 18%,29% 18%,29% 0,71% 0,71% 18%,100% 18%,100% 100%,0 100%);margin-bottom:6px}
+.ports i:nth-child(3):before{background:linear-gradient(#265438 0 0) 50% 82%/59% 10% no-repeat,#c5ef93}.ports i:nth-child(3),.plate b{color:#c5ef93}
+.plate tbody tr:first-child{color:inherit}.plate table{background:none;min-width:0;color:inherit}.plate th,.plate td{border:none;border-bottom:1px solid #385551;padding:9px 0;background:none;color:inherit;text-align:right;font-size:15px;white-space:normal;font-weight:450}
+.plate th:first-child{text-align:left}.plate thead th{font-size:13px;color:#bed1ca;letter-spacing:0;text-transform:none}
+.caption{font-size:14px;color:#c5d6cf;line-height:1.5;margin-top:18px}
+.journal .finding,.journal .releaseitem{display:grid;grid-template-columns:32% 1fr;color:var(--muted);font-size:16px;font-weight:400;gap:10px;text-decoration:none}
+.finding+.finding,.releaseitem+.releaseitem{border-top:1px solid var(--rule);margin-top:22px;padding-top:22px}
+.finding strong{font-size:44px;line-height:1.15;color:var(--ink)}.finding small{font:20px var(--serif)}.finding b{display:block;color:var(--text);font-size:18px}.finding:hover b,.releaseitem:hover strong{text-decoration:underline}
+.journal .releaseitem{grid-template-columns:1fr auto auto;align-items:center;gap:20px}.releaseitem strong{color:var(--text)}.releaseitem:nth-child(3){margin-bottom:24px}
+.endlinks{padding-top:29px}.lead,.org{padding:var(--space) 0;border-bottom:1px solid var(--rule)}
+.lead p,.org>p{max-width:71ch}.chapter>div+div,.org>p{font-size:18px}.chapter h3{font-size:22px;letter-spacing:-.025em;margin:32px 0 12px}
+.diff{background:#eef2ed;padding:22px 28px;margin:24px 0;border-left:3px solid var(--ink);font-size:15px}
+.diff>*{display:block;text-decoration:none}.diff div{margin-bottom:12px;font-size:13px}.diff del{color:#954228}.diff ins{color:#065341;font-weight:700}
+.tree{margin:38px 0 20px;text-align:center}.owner{margin:auto;border:1px solid #98ada5;border-radius:5px;padding:10px;width:220px;font-weight:700;position:relative}
+.owner small{display:block}.owner:after{content:'';position:absolute;top:100%;left:50%;height:24px;border-left:1px solid #789087}.leadrole{margin-top:24px;background:#123e36;color:white}.leadrole small{color:#d6eadb}
+.branches{display:grid;grid-template-columns:repeat(7,1fr);position:relative;padding-top:22px;margin-top:24px}
+.branches:before{content:'';position:absolute;top:0;left:7.14%;right:7.14%;border-top:1px solid #789087}
+.branches a{position:relative;margin:0 4px;border:1px solid #98ada5;border-radius:4px;text-decoration:none;padding:12px 0;font-size:15px}
+.branches a:before{content:'';position:absolute;bottom:100%;left:50%;border-left:1px solid #789087;height:22px}
+.branches a[aria-current],.branches a:hover{background:#d5ebdf;border-color:var(--ink)}
+.rolecopy{background:#edf1eb;padding:24px;margin-bottom:28px}.rolecopy p{margin:0;max-width:80ch}
+@media(max-width:980px){.branches a{font-size:13px}.journal .releaseitem{grid-template-columns:1fr auto;gap:5px}.releaseitem small{grid-column:1/-1}.go{gap:16px}.journal a.primary{padding:13px}.opening h1{font-size:5.9vw}}
+@media(max-width:780px){.opening,.shelf,.findings,.chapter{grid-template-columns:100%;gap:24px}.journal h1{font-size:clamp(39px,10.3vw,62px)}.opening{padding-top:36px}.branches{grid-template-columns:1fr 1fr;gap:8px}.branches a{margin:0;font-size:15px}.branches a:before{display:none}.branches:before{left:0;right:0}.lead .endlinks{padding-top:6px}.rubric{font-size:11px}.journal .finding{grid-template-columns:1fr;gap:4px}.chapter h2{margin-bottom:0}.plate{padding:20px}.plate figcaption{font-size:10px;letter-spacing:.03em}.plate figcaption span{text-align:right}.plate figcaption{white-space:nowrap}.plate th,.plate td{font-size:13px}.opening small{font-size:13px}.diff{padding:16px}.go{margin-top:22px}.journal .go a{font-size:15px}.journal .go .primary{padding:12px 15px}}

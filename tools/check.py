@@ -25,7 +25,7 @@ for loc in xml.parse('sitemap.xml').findall('.//{*}loc'):
  assert loc.text.startswith(host+'/')
  path=urlparse(loc.text).path
  pages[path]=Page(file(path))
-assert len(pages)==11 and '/duel/' in pages
+assert len(pages)==12 and '/how-it-works/' in pages and '/duel/' in pages
 for path,page in pages.items():
  if path in ('/daily/','/duel/','/mcp/','/challenge/','/','/models/','/resources/','/benchmarks/','/research/'):
   assert '/optional-ga4.js?v=2' in page.scripts and '/readership.js?v=2' in page.scripts
@@ -35,7 +35,12 @@ for path,page in pages.items():
   assert file(u.path).is_file(),(path,url)
   if u.fragment and u.path in pages and not (u.path=='/' and u.fragment in ['mini-progress','incident-comparison']):
    assert u.fragment in pages[u.path].ids,(path,url)
-for name in ['index.html','benchmarks/index.html']:
+front=Path('index.html').read_text('utf8')
+for token in ['508<small> / 512','203<small> / 214','25<small> / 36','/how-it-works/','/vlan.html','id="vlan-lab"']:
+ assert token in front,token
+assert front.count('class="releaseitem"')==3
+assert Path('how-it-works/index.html').read_text('utf8').count('data-role=')==7
+for name in ['benchmarks/index.html']:
  s=Path(name).read_text('utf8')
  for score in ['283/300 94.3%','62/148 41.9%','93/104 89.4%','206/217 94.9%','168/217 77.4%','25/36 69.4%','28/36 77.8%']:
   assert score in s,score

@@ -1,0 +1,30 @@
+<div class="wrap journal">
+<div class="opening">
+<div>
+<div class="rubric">Network systems research &nbsp; / &nbsp; Avinash Gosavi</div>
+<h1>One request.<br>One precise <em>change.</em></h1>
+<p>Can a small language model change one setting on a network switch and leave everything else alone? NetConfig studies how to do that offline, and when to stop and ask.</p>
+<div class="go"><a class="primary" href="/vlan.html">Try the VLAN simulator <span aria-hidden="true">→</span></a><a href="/how-it-works/">How it works</a></div>
+<small>Browser simulation · No account, model or hardware required</small>
+</div>
+<figure class="plate">
+<figcaption>Fig. 01 <span>Simulated draft</span></figcaption>
+<blockquote>“Move port 3 to VLAN 30. Keep the phones on VLAN 80.”</blockquote>
+<div class="ports" aria-label="Port 3 selected on an eight-port switch" role="img"><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i></div>
+<table><thead><tr><th>Port 3</th><th>Current</th><th>Proposed</th></tr></thead>
+<tbody><tr><th>Data VLAN</th><td>20</td><td><b>30</b></td></tr><tr><th>Voice VLAN</th><td>80</td><td>80</td></tr></tbody></table>
+<div class="caption">Only the data VLAN changes. The other seven ports stay as they are.</div>
+</figure>
+</div>
+<div id="benchmarks" class="findings">
+<div id="comparison"><div class="rubric">Selected findings</div><h2>What the tests show</h2>
+<p>Each test asks a different question. These are development results on public tasks.</p>
+<a href="/benchmarks/">Explore all benchmarks →</a></div>
+<div>
+<a class="finding" href="/benchmarks/#mini-v12"><strong>508<small> / 512</small></strong><span><b>Drafting a change</b>Mini v12 5M used a parser and compiler. It missed four valid edits involving port confirmation.</span></a>
+<a class="finding" href="/benchmarks/#step1"><strong>203<small> / 214</small></strong><span><b>Reading a network schema</b>Inkling 2 Mini v71 answered questions about how network settings are defined.</span></a>
+<a class="finding" href="/incident-comparison/NetConfig-results.html"><strong>25<small> / 36</small></strong><span><b>Checking recovery</b>NetConfig 4B verified recovery less often than Qwen2.5-1.5B, which got 28 right.</span></a>
+</div></div>
+<div class="shelf" id="latest"><div><div class="rubric">Stable releases · {{date}}</div><h2>Models</h2></div><div>{{releases}}<a href="/models/">Model library and experimental releases →</a></div></div>
+<div class="endlinks"><a href="/how-it-works/#team">Research team</a><a href="/research/">Research log</a><a href="/benchmarks/#mini-tasks-v2">Mini Tasks v2</a><a href="/benchmarks/#published">Latest results</a><a href="/challenge/#agent">Test an agent</a><a href="/resources/">Data and code</a></div>
+</div>

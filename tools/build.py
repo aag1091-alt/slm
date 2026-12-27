@@ -40,7 +40,7 @@ def link(name,url,css='',ic=None):
  return f'<a class="ln {css}" href="{escape(url)}">{name} {icon(ic)}</a>'
 def links(items): return '<div class="links">'+''.join(link(*i) for i in items)+'</div>'
 logo='<a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a>'
-nav={'/':'Overview','/benchmarks/':'Benchmarks','/challenge/':'Challenge','/models/':'Models','/research/':'Research log','/resources/':'Resources'}
+nav={'/':'Home','/how-it-works/':'How it works','/benchmarks/':'Benchmarks','/challenge/':'Challenge','/models/':'Models','/research/':'Research log'}
 def page(path,title,desc,body):
  menu=''.join('<a '+('aria-current="page" ' if url==path else '')+f'href="{url}">{name}</a>' for url,name in nav.items())
  meta=escape(desc,quote=True)
@@ -63,13 +63,15 @@ def page(path,title,desc,body):
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/assets/lab.css?v=6" rel="stylesheet"><script defer src="/assets/lab.js?v=1"></script>
+<link href="/assets/lab.css?v=6" rel="stylesheet"><link href="/assets/journal.css?v=1" rel="stylesheet"><script defer src="/assets/lab.js?v=2"></script>
 <script defer src="/optional-ga4.js?v=2"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
 <main id="main">{body}</main><footer><div class="wrap"><div class="foot">{logo}<div>Independent research by <a href="{blog}about/">Avinash Gosavi</a> · <a href="{models[:-1]}">aag1091</a></div></div>
-<div class="links"><a href="/duel/">Human vs AI</a><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
- (Path(path.strip('/'))/'index.html').write_text(doc,encoding='utf8')
+<div class="links"><a href="/resources/">Resources</a><a href="/duel/">Human vs AI</a><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="{blog}analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>"""
+ dest=Path(path.strip('/'))
+ dest.mkdir(exist_ok=True)
+ (dest/'index.html').write_text(doc,encoding='utf8')
 def intro(tag,title,text):
  return f'<div class="intro"><div class="wrap"><div class="eyebrow">{tag}</div><h1>{title}</h1><p>{text}</p></div></div>'
 def section(title,body,more='',id=''):
@@ -148,23 +150,6 @@ def published(run):
  return section(escape(run['path'].split('/')[1])+' · '+run['date'],table,
                 link('Scores CSV',bench+'/blob/'+run['sha']+'/'+run['path']))
 latest=activity['reports'][0]
-feed=section('Latest publications',grid(['Stable model','Version','Released','30-day downloads'],
- [[link(m['name'],models+m['repo']),m['version'],m['released'],format(m['downloads'],',')] for m in current])+
- links([('All verified results','/benchmarks/#step1'),('Latest CSV · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
-hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
-<h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v372 passed 200 and missed all 1,680 conflict flags.</p>
-<div class="actions">{link('Try VLAN simulator','/vlan.html','primary','arrow')}{link('Compare models','/benchmarks/#step1','secondary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
-<img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
-stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
- ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
- ('cases','Stateful Bench','648','Public cases across 4 tracks','/benchmarks/#stateful'),
- ('data','YANG archive','239,139','Examples in the earlier corpus','/resources/#data'),
- ('chart','v372 coverage','100%','154,052 eligible declarations',coverage)])+'</div>'
-highlights=cards([
- ('chip','Default adapter','Start with Inkling v71','The default adapter passed 283 of 300 schema checks. It still struggles to resolve competing rules.',[('Get the adapter',ink),('Recent stats','/resources/#activity')]),
- ('code','Mini v12','When did the model help?','The 5M system stopped eight unwanted edits that passed the handwritten rules. It also held back four valid edits.',[('See the error analysis','/research/#mini-v12')]),
- ('globe','Interactive lab','Would you close the ticket?','Check the evidence in a night market, a busy arena and ten other simulated networks. Compare your decisions with four models.',[('Try the incident desk',demo)])])
-cta=f'<section class="wrap call"><div><h2>Bring your own model</h2><p>Run the same cases offline and share a failure others can reproduce.</p></div>{link("Get the benchmark",bench,"primary")}</section>'
 # Reviewed aggregate results remain separate from the rotating Hub snapshot.
 with open('assets/yang-results.csv',newline='',encoding='utf8') as f:
  records=list(csv.reader(f))[1:]
@@ -189,7 +174,6 @@ def matrix(rows,head=head):
  labels=iter(head[1:]*len(rows))
  return re.sub('<td>',lambda _:f'<td data-label="{next(labels)}">',table)
 scale_summary='With the shared v372 training data, the v07 decoders passed 56, 70, 87, 91 and 102 of 214 NetConfig questions as size grew from 500K to 10M. Each scored zero on both Step 1 means. The later 5M v10 decoder passed 75/214 and recovered 7.77% of expected translation entries on average.'
-overview=section('Stable vs. latest Inkling',grid(['Test','v71 · Stable','v372 · Results only'],[[head[i],lines[0][i],lines[-2][i]] for i in (1,3,4,5)])+note('Why keep v71?', 'v71 passed three more Bench214 questions and made 1,631 more correct conflict decisions. The v372 coverage figure counts eligible schema declarations, excluding 33,627 obsolete items. It does not measure model accuracy.')+links([('Mini · 500K to 10M','/benchmarks/#mini-tasks'),('Standalone decoders','/benchmarks/#scratch'),('All model families','/models/#families')]),link('All benchmarks','/benchmarks/#step1'),'comparison')
 comparison=section('YANG and NetConfEval Step 1',note('Compare Bench214 first.','It excludes three original questions that overlapped with v71 training. The 217-case test is historical. Translation and conflict means award partial credit. Flag accuracy counts correct conflict decisions.')+matrix(lines[:10])+note('Reading the results.','v247-control leads Bench214 with 205 passes. v71 leads on conflict mean and flags. Qwen run 2 was a full fine-tune on older data, separate from the CLI release. Unavailable means no verified score for that test.')+links([('Inkling model card',ink),('Benchmark methods',tinker+'RESULTS.md'),('NetConfEval scoring',tinker+'NETCONFEVAL_RESULTS.md')]),link('Aggregate CSV','/assets/yang-results.csv'),'step1')
 comparison+=section('Experimental runs · v372',note('Standalone decoders.',scale_summary)+matrix(lines[10:])+note('Status at verification.','Inkling v372 missed every conflict flag. Three malformed translation responses counted as failures after the scorer crashed. Export requires another session and temporary storage outside the verified free run. Qwen v372 is paused. A measured 0% is a completed score. Compare complete Mini systems in the next table.' )+links([('Paired scores and scoring limits','https://github.com/aag1091-alt/netconfig-slm/tree/aba5927cb06ce58cc1f18bc027103361c9bb3bdb/yang-learn/inkling-v372')]),id='scratch')
 mini_hub=mini
@@ -360,7 +344,22 @@ vlan_dialog = """<dialog id="vlan-lab" aria-label="VLAN simulator" style="paddin
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
 })();
 </script></dialog>"""
-page('/','NetConfig SLM | Small language models for network configuration','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+vlan_dialog+overview+section('Mini models · experimental',note('Qwen v13 and Mini six14.','Qwen improved from 408 to 444 exact drafts out of 512. Mini scored up to 508, but all six builds struggled with direct edits.')+links([('Choose weights','/models/#six14'),('Compare 512 requests','/benchmarks/#six14'),('Run offline',skills),('Earlier results','/benchmarks/#mini-tasks-v2')]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+roles=[
+ ('Research','Defines a claim and chooses a baseline that could disprove it. A simple rule can beat a larger model.'),
+ ('Data','Creates fictional device states and paired requests. Tracks which examples went into training so evaluation cases can stay separate.'),
+ ('Training','Trains small models and records the checkpoint and input format needed to repeat a run.'),
+ ('Runtime','Connects the model to the parser and draft compiler. Checks how the proposed change affects the rest of the configuration.'),
+ ('Benchmarks','Tests a fixed version against expected outcomes and returns failures for investigation. This is an internal evaluation role.'),
+ ('Releases','Checks the package, documentation and results before making a version available.'),
+ ('Trials','Follows the published instructions from a clean setup and reports the first step a visitor cannot reproduce. Scripted checks do not measure human adoption.')]
+buttons=''.join(f'<a href="#role-{i}" data-role="{i}">{name}</a>' for i,(name,_) in enumerate(roles))
+details=''.join(f'<div id="role-{i}"><b>{name}</b><p>{text}</p></div>' for i,(name,text) in enumerate(roles))
+releases=''.join(f'<a class="releaseitem" href="{models}{escape(m["repo"])}"><strong>{escape(m["name"])}</strong><span>{escape(m["version"])}</span><small>{m["downloads"]:,} downloads in 30 days</small></a>' for m in current)
+front=Path('tools/home.html').read_text('utf8').replace('{{date}}',stamp).replace('{{releases}}',releases)
+story=Path('tools/overview.html').read_text('utf8').replace('{{roles}}',buttons).replace('{{roletext}}',details)
+page('/','NetConfig SLM | Offline network configuration research','Explore small language models for network configuration with Avinash Gosavi. Try a fictional VLAN change and inspect the evidence behind each result.',front+vlan_dialog)
+page('/how-it-works/','How NetConfig works | From a request to a configuration draft','Follow a switch request through parsing, model decisions and verification. See how Avinash Gosavi organizes research with AI agents and where the models fail.',story)
+cta=f'<section class="wrap call"><div><h2>Bring your own model</h2><p>Run the same cases offline and share a failure others can reproduce.</p></div>{link("Get the benchmark",bench,"primary")}</section>'
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),
@@ -437,4 +436,4 @@ page('/challenge/','Beat NetConfig 4B | Network troubleshooting benchmark for AI
 
 from build_practice import build_practice
 build_practice(page)
-Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,'/duel/','/daily/','/mcp/',dash,'/marker-05/'])+'</urlset>\n')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{home+url}</loc></url>\n' for url in [*nav,'/resources/','/duel/','/daily/','/mcp/',dash,'/marker-05/'])+'</urlset>\n')
