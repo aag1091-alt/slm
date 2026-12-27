@@ -153,7 +153,7 @@ feed=section('Latest publications',grid(['Stable model','Version','Released','30
  links([('All verified results','/benchmarks/#step1'),('Latest CSV · '+latest['path'].split('/')[1]+' · '+latest['date'],'/benchmarks/#published'),('Download stats','/resources/#activity')]),link('Model library','/models/'),'latest')
 hero=f"""<div class="hero"><div class="wrap split"><div class="copy"><div class="eyebrow"><i></i> Open research <span>/</span> {stamp}</div>
 <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v372 passed 200 and missed all 1,680 conflict flags.</p>
-<div class="actions">{link('Compare models','/benchmarks/#step1','primary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
+<div class="actions">{link('Try VLAN simulator','/vlan.html','primary','arrow')}{link('Compare models','/benchmarks/#step1','secondary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
 <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""
 stats='<div class="wrap stats">'+''.join(f'<a href="{url}"><span>{icon(ic)}{name}</span><b>{value}</b><small>{detail}</small></a>' for ic,name,value,detail,url in [
  ('chip','Reference model','Inkling 2 Mini','v71 · Default adapter',ink),
@@ -336,7 +336,31 @@ if not any(r['sha']=='2da9abdd43212b5b679375997f3a90856742b6bc' and r['path']=='
  pinned=published(dict(rows=frozen,date='22 Dec 2026',path='results/inkling-648/comparison.csv',sha='2da9abdd43212b5b679375997f3a90856742b6bc'))
 pinned+='<div class="wrap">'+note('Stateful Bench v0.2.0 · 648 cases.','v71 is the reference. Other Inkling rows are experimental. For this study, the two v247 variants and v371 were identified by training and upload history without weight hash verification.')+'</div>'
 
-page('/','NetConfig SLM | Small language models for network configuration','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+overview+section('Mini models · experimental',note('Qwen v13 and Mini six14.','Qwen improved from 408 to 444 exact drafts out of 512. Mini scored up to 508, but all six builds struggled with direct edits.')+links([('Choose weights','/models/#six14'),('Compare 512 requests','/benchmarks/#six14'),('Run offline',skills),('Earlier results','/benchmarks/#mini-tasks-v2')]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
+vlan_dialog = """<dialog id="vlan-lab" aria-label="VLAN simulator" style="padding:0;border:0;border-radius:12px;width:min(1160px,100vw);max-width:100vw;height:94dvh;max-height:96dvh;margin:auto;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:6px;background:#fff;color:#182539;font-size:14px;height:54px;box-sizing:border-box"><strong>Simulated switch</strong><a href="/vlan.html" target="_blank" rel="noopener" style="color:#12588d">Full page</a><button type="button" autofocus style="padding:8px;cursor:pointer">Close</button></div>
+<iframe title="Practice VLAN changes on a fictional switch" style="width:100%;height:calc(100% - 54px);border:0;display:block"></iframe>
+<script>
+(() => {
+  const dialog = document.getElementById('vlan-lab');
+  const launch = document.querySelector('a.primary[href="/vlan.html"]');
+  if (!launch || !dialog.showModal) return;
+  const frame = dialog.querySelector('iframe');
+  frame.addEventListener('load', () => {
+    frame.contentDocument?.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dialog.close();
+    });
+  });
+  launch.setAttribute('aria-haspopup','dialog');
+  launch.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    if (!frame.hasAttribute('src')) frame.src = launch.href;
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+})();
+</script></dialog>"""
+page('/','NetConfig SLM | Small language models for network configuration','NetConfig by Avinash Gosavi (aag1091). Compare Inkling 2 Mini and other models on Cisco IOS XE, YANG and network incident benchmarks.',hero+stats+vlan_dialog+overview+section('Mini models · experimental',note('Qwen v13 and Mini six14.','Qwen improved from 408 to 444 exact drafts out of 512. Mini scored up to 508, but all six builds struggled with direct edits.')+links([('Choose weights','/models/#six14'),('Compare 512 requests','/benchmarks/#six14'),('Run offline',skills),('Earlier results','/benchmarks/#mini-tasks-v2')]))+feed+section('Benchmark results',explorer(),link('All benchmarks','/benchmarks/'),'benchmarks')+section('Research highlights',highlights,link('Research log','/research/'))+cta)
 method=cards([
  ('data','Schema','Can the model read a setting?','YANG describes the settings a device accepts. Bench214 is a frozen revision of the original 217-question test. Inkling v71 scores 203/214 on the revision.',[('Frozen benchmark',ink)]),
  ('code','Network state','Can it preserve other ports?','Stateful Bench tests schema interpretation, ordered conflicts, reconciliation and combined edits. Each track has its own denominator. The public answers make this a development benchmark.',[('Read the specification',bench+'/blob/main/SPEC.md'),('Audit',bench+'/blob/main/AUDIT.md')]),
