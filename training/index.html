@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://slm.aag1091.com/training/", "name": "How NetConfig trains small models | Synthetic data and skills", "description": "Trace the NetConfig Mini v12 workflow from generated switch requests through filtering, six learned skills and evaluation against rules.", "author": {"@type": "Person", "name": "Avinash Gosavi", "alternateName": "aag1091", "url": "https://huggingface.co/aag1091"}}</script>
+<title>How NetConfig trains small models | Synthetic data and skills · Avinash Gosavi</title><meta name="description" content="Trace the NetConfig Mini v12 workflow from generated switch requests through filtering, six learned skills and evaluation against rules."><link rel="canonical" href="https://slm.aag1091.com/training/">
+<meta property="og:title" content="How NetConfig trains small models | Synthetic data and skills"><meta property="og:description" content="Trace the NetConfig Mini v12 workflow from generated switch requests through filtering, six learned skills and evaluation against rules."><meta property="og:url" content="https://slm.aag1091.com/training/">
+<link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/lab.css?v=7" rel="stylesheet"><link href="/assets/journal.css?v=3" rel="stylesheet"><script defer src="/assets/lab.js?v=3"></script>
+<script defer src="/optional-ga4.js?v=2"></script><script defer src="/readership.js?v=2" data-page="research-log"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a><nav id="menu" aria-label="Main"><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/benchmarks/">Benchmarks</a><a href="/models/">Models</a><a aria-current="page" href="/training/">Training</a><a href="/challenge/">Challenge</a><a href="/research/">Research log</a></nav><a class="repo" href="https://github.com/aag1091-alt/netconfig-slm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-4c0-1 0-2-1-2 4-.5 7-2 7-7 0-1-1-3-2-4 0-1 0-2-.2-3-2 0-3 1-4 2a12 12 0 0 0-6 0C8 3 7 2 5 2c-.3 1-.3 2 0 3-1 1-2 3-2 4 0 5 3 6.5 7 7-1 .5-1 1-1 2"/></svg> GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
+<main id="main"><article class="wrap journal story training">
+<div class="lead"><div class="rubric">Research methods &nbsp; / &nbsp; Mini v12</div>
+<h1>How we <em>train</em> NetConfig</h1>
+<p>A switch can accept a perfectly valid command that moves the wrong phone. To train for that distinction, we generate fictional configurations, vary the instructions and record what the system should change or leave alone.</p>
+<div class="endlinks"><a href="#generate">Data generation</a><a href="#filter">Filtering</a><a href="#skills">Six skills</a><a href="#score">Evaluation</a><a href="#automation">Automation</a></div></div>
+<div class="chapter" id="generate"><div><div class="rubric">01 / Generate</div><h2>Change one detail</h2><p>Try three versions of the same request. This illustration uses fixed answers written for this page. It runs no model and contains no training or test records.</p></div>
+<div><h3>Start with a known state</h3><p>Port 3 has data VLAN 20 and voice VLAN 80. Port 4 has the same settings. Only port 3 is in scope.</p>
+<div class="example"><div class="rubric">Fictional request</div><blockquote>“Move the computer on port 3 to VLAN 30.”</blockquote>
+<div class="pick" role="group" aria-label="Choose the ending of the request"><a href="#permit" data-pick="permit">As written</a><a href="#stop" data-pick="stop">Add a cancellation</a><a href="#unsure" data-pick="unsure">Add uncertainty</a></div>
+<div id="permit"><b>Expected decision · Draft one edit</b><p>Change data VLAN 20 to 30 on port 3. Voice stays at 80. Leave port 4 alone.</p></div>
+<div id="stop"><q>Actually, cancel that change.</q><b>Expected decision · Stop</b><p>Propose no edits. An earlier valid request does not override a later cancellation.</p></div>
+<div id="unsure"><q>Wait, I’m not sure whether it’s port 3 or 4.</q><b>Expected decision · Ask which port</b><p>Keep both ports unchanged. A guess could move the wrong computer.</p></div></div>
+<h3>Generate both sides of a decision</h3><p>A generator combines a starting inventory, an instruction and an expected decision. It can vary a port, the order of words or the scope of a cancellation. By keeping the rest fixed we can check whether the system noticed the important difference.</p>
+<h3>Where do the facts come from?</h3><p>In the separate YANG schema study, <code>pyang</code> extracts facts such as allowed ranges from the device specification. A second implementation, <code>yangson</code>, checks the generated instances. The generator drops disagreements. That check covers the schema, not whether a change matches a person’s intent.</p>
+<a href="https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn#method--labelverdict-independence">Read the schema generation method →</a></div></div>
+<div class="chapter" id="filter"><div><div class="rubric">02 / Filter</div><h2>What reaches the model?</h2><p>Mini v12 training data · Switch and policy decisions</p></div>
+<div><div class="stages">
+<div><strong>81,000</strong><span>Generated candidates</span></div>
+<div><strong>6,755</strong><span>After merging identical model inputs and excluding cases already resolved by grammar or guards</span></div>
+<div><strong>4,766</strong><span>Distinct training inputs after review<br>4,122 switch · 644 policy</span></div>
+</div><p>Different sentences can look identical after the parser turns them into symbols. We count those symbols as one input. The review also removed 238 unrelated voice qualifiers, 108 ambiguous waypoint orders and 1,643 repeated structures.</p>
+<p>The earlier training set contained 9,192 rows but only 519 distinct encodings. Counting rows alone overstated the variety the model saw.</p>
+<a href="https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/pruning.json">Inspect the training counts →</a></div></div>
+<div class="chapter" id="skills"><div><div class="rubric">03 / Train</div><h2>One base, six skills</h2><p>Mini 5M v12 · 5,001,216 frozen base parameters · 48,128 additional parameters per adapter</p></div>
+<div><p>We keep the base decoder fixed and train a shared decision layer for 500 optimizer steps. Each skill then gets one pass over examples of its task and a sample of contrasting cases. Each small set of learned weights, called an adapter, can load separately.</p>
+<dl class="skillslist">
+<dt>Protection</dt><dd>Which target must stay untouched?</dd>
+<dt>Cancellation</dt><dd>Was the change withdrawn?</dd>
+<dt>Clarification</dt><dd>Does the operator need to confirm a detail?</dd>
+<dt>Permission</dt><dd>Does the policy permit or deny the traffic?</dd>
+<dt>Waypoint</dt><dd>Which intermediate point must the traffic pass through?</dd>
+<dt>Paths</dt><dd>Should traffic be balanced across paths?</dd>
+</dl>
+<p>The parser identifies values and roles before the model decides. Handwritten guards can stop a request. A compiler assembles the final draft. A skill cannot recover a distinction that the parser erased.</p>
+<a href="https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/preprocess.py">Parser</a> · <a href="https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/fit.py">Training code</a> · <a href="https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/specialize.py">Skill adapters</a>
+<h3>What about the installable agent skill?</h3><p>The OpenEnv skill gives an AI agent instructions for practicing simulated incidents. It does not train Mini or load any of the six adapters above.</p><a href="https://skills.sh/aag1091-alt/netconfig-openenv/netconfig-openenv">Explore the OpenEnv agent skill →</a></div></div>
+<div class="chapter" id="score"><div><div class="rubric">04 / Evaluate</div><h2>Did learning help?</h2></div>
+<div><p>We selected the checkpoint using average accuracy across categories on 774 development inputs. On the public Mini Tasks v2 comparison, we check the whole draft and also ask whether both sides of a pair were right.</p>
+<div class="stages"><div><strong>476 / 512</strong><span>Earlier rules and inputs</span></div><div><strong>504 / 512</strong><span>Rules after fixing the parser and input representation</span></div><div><strong>508 / 512</strong><span>Mini 5M v12 using the repaired inputs</span></div></div>
+<p>Fixing the inputs gained 28 correct answers for the rules. The trained system gained another four over those rules. Separating the learned decisions into six skills kept all 512 answers unchanged.</p>
+<p><b>Why this is still a development score.</b> Public errors shaped the redesign. Of 229 distinct symbol sequences the model saw during this comparison, 74 also occurred in training. A different sentence can still exercise a familiar pattern.</p>
+<a href="/benchmarks/#mini-v12">Compare 5M versions</a> · <a href="https://github.com/aag1091-alt/netconfig-slm/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12">Reproduce the v12 study</a></div></div>
+<div class="chapter" id="automation"><div><div class="rubric">05 / Review</div><h2>What runs automatically?</h2></div><div>
+<p>When we start a run, scripts can generate examples, remove duplicates, fit weights and score drafts. The v12 training loop alternated between two recovery checkpoints. We review the failures and decide which version to release.</p>
+<p>The website has its own refresh job. It checks published releases, results and download counts every six hours. Refreshing this site never trains a model or changes a switch.</p>
+<div class="endlinks"><a href="/how-it-works/#team">See the research roles</a><a href="/research/">Research log</a><a href="https://github.com/aag1091-alt/netconfig-slm/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12">Find the v12 files</a></div></div></div>
+</article>
+</main><footer><div class="wrap"><div class="foot"><a class="logo" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">NetConfig<span>SLM</span></a><div>Independent research by <a href="https://www.avinashgosavi.com/about/">Avinash Gosavi</a> · <a href="https://huggingface.co/aag1091">aag1091</a></div></div>
+<div class="links"><a href="/resources/">Resources</a><a href="/duel/">Human vs AI</a><a href="/daily/">Daily puzzle</a><a href="/mcp/">MCP server</a><a href="/llms.txt">Agent guide</a></div><div class="foot"><span>Offline research · Review all model outputs before use.</span><a href="https://www.avinashgosavi.com/analytics-privacy/">Analytics and privacy</a></div></div></footer></body></html>
