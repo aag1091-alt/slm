@@ -1,0 +1,275 @@
+{
+  "inkling": {
+    "groups": {
+      "inkling": {
+        "v143": {
+          "date": "2026-12-08T21:54:32.000Z",
+          "file": "checkpoints/v143/adapter_model.safetensors",
+          "score": 204,
+          "source": "README.md"
+        },
+        "v247-blend": {
+          "date": "2026-12-17T21:19:54.000Z",
+          "file": "checkpoints/v247-blend/adapter_model.safetensors",
+          "score": 202,
+          "source": "README.md"
+        },
+        "v247-control": {
+          "date": "2026-12-17T12:55:11.000Z",
+          "file": "checkpoints/v247-control/adapter_model.safetensors",
+          "score": 205,
+          "source": "README.md"
+        },
+        "v270": {
+          "date": "2026-12-14T16:26:11.000Z",
+          "file": "checkpoints/v270/adapter_model.safetensors",
+          "score": 203,
+          "source": "README.md"
+        },
+        "v371": {
+          "date": "2026-12-18T13:07:50.000Z",
+          "file": "checkpoints/v371/adapter_model.safetensors",
+          "score": 202,
+          "source": "README.md"
+        },
+        "v71": {
+          "date": "2026-12-05T20:06:33.000Z",
+          "file": "adapter_model.safetensors",
+          "score": 203,
+          "source": "README.md"
+        },
+        "v98": {
+          "date": "2026-12-08T21:54:16.000Z",
+          "file": "checkpoints/v98/adapter_model.safetensors",
+          "score": 203,
+          "source": "README.md"
+        }
+      }
+    },
+    "sha": "81c93cc84a3ace286668f8de9289dd759bc3add4"
+  },
+  "mini": {
+    "groups": {
+      "10M": {
+        "mix20": {
+          "date": "2026-12-26T03:15:35.000Z",
+          "file": "mini-10M-mix20.zip",
+          "score": 500,
+          "source": "mix20-10M.md"
+        },
+        "mix82": {
+          "date": "2026-12-27T04:32:47.000Z",
+          "edits": 9,
+          "file": "mini-10M-mix82.zip",
+          "report": "mix82-10M.md"
+        },
+        "six14": {
+          "date": "2026-12-25T07:31:20.000Z",
+          "file": "mini-10M-six14.zip",
+          "score": 508,
+          "source": "six14-results.csv"
+        },
+        "v07": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-10M-v07.safetensors"
+        },
+        "v12": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-10M-v12.zip",
+          "score": 508,
+          "source": "mini-skills-v12.csv"
+        }
+      },
+      "1M": {
+        "direct-nl-v1": {
+          "date": "2026-12-25T08:19:47.000Z",
+          "file": "mini-1M-direct-nl-v1.zip"
+        },
+        "mix20": {
+          "date": "2026-12-25T12:08:02.000Z",
+          "file": "mini-1M-mix20.zip",
+          "score": 492,
+          "source": "mix20-1M.md"
+        },
+        "mix42": {
+          "date": "2026-12-26T00:31:03.000Z",
+          "edits": 0,
+          "file": "mini-1M-mix42.zip",
+          "report": "mix42-1M.md"
+        },
+        "mix82": {
+          "date": "2026-12-27T04:02:22.000Z",
+          "edits": 3,
+          "file": "mini-1M-mix82.zip",
+          "report": "mix82-1M.md"
+        },
+        "persist-v1": {
+          "date": "2026-12-25T08:01:02.000Z",
+          "file": "mini-1M-persist-v1.zip"
+        },
+        "six14": {
+          "date": "2026-12-25T07:31:20.000Z",
+          "file": "mini-1M-six14.zip",
+          "score": 508,
+          "source": "six14-results.csv"
+        },
+        "v07": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-1M-v07.safetensors"
+        },
+        "v12": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-1M-v12.zip",
+          "score": 508,
+          "source": "mini-skills-v12.csv"
+        }
+      },
+      "2M": {
+        "mix20": {
+          "date": "2026-12-25T13:23:37.000Z",
+          "file": "mini-2M-mix20.zip",
+          "score": 500,
+          "source": "mix20-2M.md"
+        },
+        "mix42": {
+          "date": "2026-12-26T05:14:54.000Z",
+          "edits": 2,
+          "file": "mini-2M-mix42.zip",
+          "report": "mix42-2M.md"
+        },
+        "mix82": {
+          "date": "2026-12-27T04:02:22.000Z",
+          "edits": 7,
+          "file": "mini-2M-mix82.zip",
+          "report": "mix82-2M.md"
+        },
+        "six14": {
+          "date": "2026-12-25T07:31:20.000Z",
+          "file": "mini-2M-six14.zip",
+          "score": 504,
+          "source": "six14-results.csv"
+        },
+        "v07": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-2M-v07.safetensors"
+        },
+        "v12": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-2M-v12.zip",
+          "score": 504,
+          "source": "mini-skills-v12.csv"
+        }
+      },
+      "500K": {
+        "direct-nl-v1": {
+          "date": "2026-12-25T08:19:47.000Z",
+          "file": "mini-500K-direct-nl-v1.zip"
+        },
+        "mix20": {
+          "date": "2026-12-25T10:24:13.000Z",
+          "file": "mini-500K-mix20.zip",
+          "score": 500,
+          "source": "mix20-500K.md"
+        },
+        "mix42": {
+          "date": "2026-12-25T22:29:13.000Z",
+          "edits": 0,
+          "file": "mini-500K-mix42.zip",
+          "report": "mix42-500K.md"
+        },
+        "mix82": {
+          "date": "2026-12-27T03:32:28.000Z",
+          "edits": 7,
+          "file": "mini-500K-mix82.zip",
+          "report": "mix82-500K.md"
+        },
+        "persist-v1": {
+          "date": "2026-12-25T08:01:02.000Z",
+          "file": "mini-500K-persist-v1.zip"
+        },
+        "six14": {
+          "date": "2026-12-25T07:31:20.000Z",
+          "file": "mini-500K-six14.zip",
+          "score": 508,
+          "source": "six14-results.csv"
+        },
+        "v07": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-500K-v07.safetensors"
+        },
+        "v12": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-500K-v12.zip",
+          "score": 508,
+          "source": "mini-skills-v12.csv"
+        }
+      },
+      "5M": {
+        "mix20": {
+          "date": "2026-12-25T19:46:41.000Z",
+          "file": "mini-5M-mix20.zip",
+          "score": 500,
+          "source": "mix20-5M.md"
+        },
+        "mix42": {
+          "date": "2026-12-26T16:19:43.000Z",
+          "edits": 0,
+          "file": "mini-5M-mix42.zip",
+          "report": "mix42-5M.md"
+        },
+        "mix82": {
+          "date": "2026-12-27T04:16:49.000Z",
+          "edits": 0,
+          "file": "mini-5M-mix82.zip",
+          "report": "mix82-5M.md"
+        },
+        "six14": {
+          "date": "2026-12-25T07:31:20.000Z",
+          "file": "mini-5M-six14.zip",
+          "score": 508,
+          "source": "six14-results.csv"
+        },
+        "v07": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-5M-v07.safetensors"
+        },
+        "v10": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-5M-v10.safetensors"
+        },
+        "v12": {
+          "date": "2026-12-23T21:40:24.000Z",
+          "file": "mini-5M-v12.zip",
+          "score": 508,
+          "source": "mini-skills-v12.csv"
+        }
+      }
+    },
+    "sha": "aed612cc89f785ad4e11a5ea4aadf548f12fc95e"
+  },
+  "qwen": {
+    "groups": {
+      "qwen": {
+        "v12": {
+          "both": 177,
+          "changes_instead_of_stop": 20,
+          "date": "2026-12-23T21:50:03.000Z",
+          "file": "qwen-skills-v12.zip",
+          "score": 408,
+          "source": "paired13.json",
+          "waypoint": 54
+        },
+        "v13": {
+          "both": 207,
+          "changes_instead_of_stop": 18,
+          "date": "2026-12-25T07:29:56.000Z",
+          "file": "qwen-skills-v13.zip",
+          "score": 444,
+          "source": "paired13.json",
+          "waypoint": 41
+        }
+      }
+    },
+    "sha": "a8232a16cb3736337f3d49907325f9bbb23566d2"
+  }
+}

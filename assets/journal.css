@@ -102,3 +102,24 @@ main .contest .desk{border-radius:7px}.call .ln.primary{background:#e4f4d2;color
 .familygrid thead th:not(:first-child){overflow-wrap:normal}
 .familygrid td{white-space:nowrap}
 @media(max-width:400px){.familygrid th:first-child{width:31%}.familygrid thead th{font-size:11px}.familygrid td{font-size:11px;padding:12px 1px}.familygrid tr th:first-child{font-size:12px}}
+.versionbox{padding:clamp(20px,2.5vw,36px);background:#102f2c;color:#fff;border-radius:8px;min-width:0}
+.versionbox .rubric{color:#c5ef93}
+.versionbox>div:not(.rubric){display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #49645b}
+.versionbox>div>span:first-child{min-width:88px;color:#cfe0d9}
+.versionbox a{color:white;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.versionbox strong{margin-left:auto;font:500 16px var(--mono)}
+.versionbox small{display:block;color:#cfe0d9;margin-top:17px}
+.versionbox h3{font:400 clamp(38px,4vw,58px) var(--serif);margin:14px 0}
+.versionbox p{color:#d8eee7}
+.family>.versionbox{margin:22px 0;max-width:640px}
+.sizes{margin:14px auto 25px}
+.sizes table{background:none;width:100%;table-layout:fixed}
+.sizes table :is(td,th){border-bottom:1px solid var(--rule);white-space:normal;overflow-wrap:anywhere;text-transform:none;letter-spacing:0;padding:14px 10px;color:var(--text);font:500 18px/1.4 DM,Arial,sans-serif;text-align:left}
+.sizes table thead th{background:#e5ede7;font-size:16px;font-weight:650}
+.sizes th:first-child{width:18%}.sizes table tbody th{font-weight:700}
+.sizes a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#95b6a8}
+.sizes small{display:block;font-size:15px;margin-top:4px;color:var(--muted)}
+.sizes p{font-size:16px;line-height:1.6;max-width:84ch;margin-top:20px}
+#mini-v12.family>h2{margin:32px 0 12px;font:400 clamp(32px,3.2vw,46px)/1.1 var(--serif)}
+.readout .links a{margin:0}
+@media(max-width:590px){.sizes table :is(td,th),.sizes table thead th{font-size:14px;padding:12px 3px}.sizes small{font-size:13px}.sizes th:first-child{width:18%}.sizes table thead th:nth-child(2){width:36%}.versionbox strong{margin-left:0}.versionbox>div:not(.rubric){gap:8px 12px}.versionbox>div>span:first-child{min-width:0}.versionbox>div>strong{width:100%}}

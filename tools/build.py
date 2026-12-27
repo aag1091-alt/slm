@@ -64,7 +64,7 @@ def page(path,title,desc,body):
 <title>{title} · Avinash Gosavi</title><meta name="description" content="{meta}"><link rel="canonical" href="{home+path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{meta}"><meta property="og:url" content="{home+path}">
 <link rel="alternate" type="application/json" title="NetConfig local model catalog" href="/mcp/models.json"><link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/assets/lab.css?v=7" rel="stylesheet"><link href="/assets/journal.css?v=3" rel="stylesheet"><script defer src="/assets/lab.js?v=3"></script>
+<link href="/assets/lab.css?v=7" rel="stylesheet"><link href="/assets/journal.css?v=4" rel="stylesheet"><script defer src="/assets/lab.js?v=3"></script>
 <script defer src="/optional-ga4.js?v=2"></script>{counter}</head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">{logo}<nav id="menu" aria-label="Main">{menu}</nav><a class="repo" href="{project}">{icon('git')} GitHub {icon('out')}</a><button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
@@ -103,11 +103,6 @@ mini_tasks=project+'/tree/main/mini-tasks/v1'
 mini_v2=project+'/tree/6098f4b048f24c3d605e82fef2d0616d11283ced/mini-tasks/v2'
 mini_rev=mini_hub+'/resolve/527d83c1497ff7d3b3a850b72f15998b44358fa2/'
 skills=project+'/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12'
-with open('assets/mini-skills-v12.csv',encoding='utf8',newline='') as f:
- skill_scores={r['system']:r for r in csv.DictReader(f)}
-paired13=json.loads(Path('assets/qwen-paired13.json').read_text(encoding='utf8'))
-with open('assets/mini-tasks-v2.csv',encoding='utf8',newline='') as f:
- v2_data={r['system']:r for r in csv.DictReader(f)}
 vlan_dialog = """<dialog id="vlan-lab" aria-label="VLAN simulator" style="padding:0;border:0;border-radius:12px;width:min(1160px,100vw);max-width:100vw;height:94dvh;max-height:96dvh;margin:auto;overflow:hidden">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:6px;background:#fff;color:#182539;font-size:14px;height:54px;box-sizing:border-box"><strong>Simulated switch</strong><a href="/vlan.html" target="_blank" rel="noopener" style="color:#12588d">Full page</a><button type="button" autofocus style="padding:8px;cursor:pointer">Close</button></div>
 <iframe title="Practice VLAN changes on a fictional switch" style="width:100%;height:calc(100% - 54px);border:0;display:block"></iframe>
@@ -142,31 +137,15 @@ roles=[
  ('Trials','Follows the published instructions from a clean setup and reports the first step a visitor cannot reproduce. Scripted checks do not measure human adoption.')]
 buttons=''.join(f'<a href="#role-{i}" data-role="{i}">{name}</a>' for i,(name,_) in enumerate(roles))
 details=''.join(f'<div id="role-{i}"><b>{name}</b><p>{text}</p></div>' for i,(name,text) in enumerate(roles))
-releases=''.join(f'<a class="releaseitem" href="{models}{escape(m["repo"])}"><strong>{escape(m["name"])}</strong><span>{escape(m["version"])}</span><small>{m["downloads"]:,} downloads in 30 days</small></a>' for m in current)
+releases=guide.home(current)
 front=Path('tools/home.html').read_text('utf8').replace('{{date}}',stamp).replace('{{releases}}',releases)
 story=Path('tools/overview.html').read_text('utf8').replace('{{roles}}',buttons).replace('{{roletext}}',details)
 page('/','NetConfig SLM | Offline network configuration research','Explore small language models for network configuration with Avinash Gosavi. Try a fictional VLAN change and inspect the evidence behind each result.',front+vlan_dialog)
 page('/how-it-works/','How NetConfig works | From a request to a configuration draft','Follow a switch request through parsing, model decisions and verification. See how Avinash Gosavi organizes research with AI agents and where the models fail.',story)
 training=Path('tools/training.html').read_text('utf8').replace('{{src}}',skills.replace('/tree/','/blob/')).replace('{{study}}',skills)
 page('/training/','How NetConfig trains small models | Synthetic data and skills','Trace the NetConfig Mini v12 workflow from generated switch requests through filtering, six learned skills and evaluation against rules.',training)
-page('/benchmarks/','NetConfig benchmarks | Inkling, Mini and Qwen','Compare up to three versions per family on matching tasks and see where the models fail.',guide.benchmarks(records,skill_scores,v2_data,paired13,inc))
-releases=[
- ('inkling','01 / YANG schema','Inkling 2 Mini','v71','Default adapter','Check whether a setting is valid, explain a schema path or propose a typed edit. This rank-32 LoRA adapter uses the Cisco IOS XE 26.2.1 native schema for Catalyst 9300.','94.3%','283 / 300 schema cases','Start with v71 and its required base model. It performs better on single settings than on conflicting requirements.',ink,[('Base model',hf+'thinkingmachines/Inkling-2-Mini'),('Stateful test',report+'REPORT.md')]),
- ('mini','02 / VLAN plans','NetConfig Mini 1M','Trial 116','Timing reference','Preview a plan for four simulated ports. The 1,036,336-parameter model can propose VLAN assignments or ask for clarification.','192 / 192','Jetson replay matches','Use Trial 116 to measure replay speed. Negation and protected ports remain risks. The separate 5M v12 study tests complete drafts.',mini,[('Jetson report',project+'/pull/2#issuecomment-7955615329'),('Mini study','/research/#mini-progress')]),
- ('qwen','03 / CLI drafts','NetConfig Qwen3-4B','v0','Published model','Draft IOS XE commands from an English request. The held-out set covers switching, management interfaces and routing.','92.5%','233 / 252 reviewed requests','Check long lists for missing commands. Batfish accepted 249 drafts, but a configuration can parse and still miss the intent.',qwen,[('Dataset',datasets+'netconfig-slm-dataset'),('Incident drills',dash)])]
-templates={(x[-2],x[3]):x for x in releases}
-releases=[]
-for i,m in enumerate(current,1):
- url=models+m['repo']
- original=templates.get((url,m['version']))
- if original:
-  key,num,*rest=original
-  releases.append((key,f'{i:02}'+num[2:]+' · '+m['released'],*rest))
- else:
-  releases.append(('model-'+m['repo'],f'{i:02} / '+m['released'],m['name'],m['version'],'Stable release',
-   'See the model card for setup, intended uses and limitations.',format(m['downloads'],','),'Downloads in 30 days',
-   'Check the checkpoint name before comparing results.',url,[('Benchmark results','/benchmarks/')]))
-page('/models/','NetConfig models | Cisco IOS XE, YANG and VLAN planning','Choose a model for schema checks, VLAN planning or command drafts. See results, requirements and limitations.',guide.models(stamp,releases,links,skills))
+page('/benchmarks/','NetConfig benchmarks | Inkling, Mini and Qwen','Compare up to three versions per family on matching tasks and see where the models fail.',guide.benchmarks(records,inc))
+page('/models/','NetConfig models | Cisco IOS XE, YANG and VLAN planning','Choose a model for schema checks, VLAN planning or command drafts. See results, requirements and limitations.',guide.models(stamp,links,skills))
 updates=[
  ('24 Dec 2026','inkling-v372','Did broader coverage help Inkling?', 'v372 passed 200/214 NetConfig questions versus 203 for v71. The Step 1 translation mean fell from 98.21% to 44.92% and the conflict mean from 94.57% to 0.05%. Of 1,680 conflict flags, 1,677 were missing and three were wrong. A stricter JSON replay confirmed the regression. Keep v71 as the reference. The sampler needs another session and temporary storage for export, so this release covers results only.',[('Paired analysis','https://github.com/aag1091-alt/netconfig-slm/tree/aba5927cb06ce58cc1f18bc027103361c9bb3bdb/yang-learn/inkling-v372'),('All scores','/assets/yang-results.csv')]),
  ('23 Dec 2026','mini-v12','Where did the 5M gain come from?','Better preprocessing raised the handwritten fallback from 476 to 504 correct drafts. With six loadable skills, Mini 5M rose from 456 to 508. It prevented eight unwanted edits compared with the updated fallback and missed four permitted changes. Mini 500K tied the 5M result on these tasks. Qwen3-4B scored 408 and SmolLM2 scored 351 using raw text. Public examples informed development. A fresh test is needed to measure generalization.',[('Compare v12','/benchmarks/#mini-v12'),('Reproduce',skills)]),

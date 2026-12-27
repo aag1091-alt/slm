@@ -14,7 +14,7 @@ RAW = 'https://raw.githubusercontent.com/aag1091-alt/netconfig-stateful-bench/'
 HUB = 'https://huggingface.co/api/'
 SAFE = r'[A-Za-z0-9][A-Za-z0-9_.-]*'
 
-def get(url, raw=False):
+def get(url, raw=False, page=False):
     headers = {'User-Agent':'netconfig-site'}
     if url.startswith((API, ISSUES)) and os.getenv('GH_TOKEN'):
         headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
@@ -25,6 +25,7 @@ def get(url, raw=False):
     for delay in (15,60,180,None):
         try:
             with urllib.request.urlopen(req,timeout=30) as r:
+                link_header = r.headers.get('Link','')
                 data = r.read().decode('utf-8-sig')
             break
         except (urllib.error.URLError,TimeoutError) as exc:
@@ -32,6 +33,9 @@ def get(url, raw=False):
                 raise
             print(f'Temporary error {exc}. Retrying in {delay}s',flush=True)
             time.sleep(delay)
+    if page:
+        following = re.search(r'<([^>]+)>;\s*rel="next"',link_header)
+        return json.loads(data), following[1] if following else None
     return data if raw else json.loads(data)
 
 def count(item):

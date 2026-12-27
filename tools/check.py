@@ -46,14 +46,22 @@ models=Path('models/index.html').read_text('utf8')
 training=Path('training/index.html').read_text('utf8')
 for html in (bench,models):
  assert html.count('data-pick=')==3
- for noise in ('Mix 82','Mix 42','v372','SmolLM2','/archive/'):
+ for noise in ('/archive/',):
   assert noise not in html,noise
-assert models.count('class="box release"')==3
-assert [part.count('class="scoreline"') for part in bench.split('class="family"')[1:]]==[3,3,2]
-for score in ['203/214','205/214','204/214','98.21%','94.57%','1631/1680','1608/1680','1102/1680',
-              '508/512','456/512','252/256','0/96','408/512','444/512','18/96','20/96',
-              '25/36 69.4%','28/36 77.8%']:
- assert score in bench,score
+from versions import SIZES,aggregate
+import json
+versions=json.loads(Path('tools/versions.json').read_text('utf8'))
+for html in (models,bench):
+ assert html.count('data-size=')==5
+ for family,info in versions.items():
+  for key,group in info['groups'].items():
+   latest,winners,value=aggregate(group)
+   for v in [latest]+winners:
+    assert info['sha']+'/'+group[v]['file'] in html
+   assert str(value)+('/214' if family=='inkling' else '/512') in html
+ for size in SIZES:assert 'data-size="'+size+'"' in html
+assert all(1<=part.count('class="scoreline"')<=3 for part in bench.split('class="family"')[1::2])
+for score in ['25/36 69.4%','28/36 77.8%']:assert score in bench,score
 for token in ('81,000','6,755','4,766','48,128','508 / 512','504 / 512','specialize.py','pruning.json'):
  assert token in training,token
 assert training.count('data-pick=')==3 and training.count('<dt>')==6
