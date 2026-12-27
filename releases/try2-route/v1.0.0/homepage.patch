@@ -1,0 +1,7 @@
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -155,3 +155,3 @@
+ <h1>NetConfig <em>SLM</em></h1><p>Small language models for network configuration. Inkling v71 passed 203 of 214 schema questions. The newer v372 passed 200 and missed all 1,680 conflict flags.</p>
+-<div class="actions">{link('Try VLAN simulator','/vlan.html','primary','arrow')}{link('Compare models','/benchmarks/#step1','secondary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
++<div class="actions">{link('Try preset VLAN simulator','/vlan.html','primary','arrow')}{link('Compare models','/benchmarks/#step1','secondary','chart')}{link('Test your agent on 12 incidents','/challenge/#agent','secondary')}</div><p><a href="https://huggingface.co/aag1091/edge-switch-model/blob/08f902761daa5fef0c208da3d102be6f6dd4f0a8/TRY-2.md">Type a fictional switch request offline</a> · Try2 uses rules and CPython 3.12.10. Download Switch Scope 1.2 and Try2.py. Proposals only. No model, device or configuration upload.</p><div class="links">{link('Human vs AI →','/duel/')}{link('Daily puzzle →','/daily/')}{link('Local models & MCP →','/mcp/')}</div></div>
+ <img class="machine" src="/assets/switch.svg" alt="Illustration of an Inkling processor above two layers of network switch ports" width="620" height="405"></div></div>"""

@@ -1,0 +1,2 @@
+homepage.patch -text -diff
+README.md text eol=lf
