@@ -267,9 +267,13 @@
           "score": 444,
           "source": "paired13.json",
           "waypoint": 41
+        },
+        "v14": {
+          "date": "2026-12-28T21:14:10.000Z",
+          "file": "qwen-skills-v14.zip"
         }
       }
     },
-    "sha": "a8232a16cb3736337f3d49907325f9bbb23566d2"
+    "sha": "ce9f40ca6ee145a232f95cc1c5083b8dd0f5b912"
   }
 }
