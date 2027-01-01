@@ -1,12 +1,12 @@
 {
-  "date": "31 Dec 2026",
+  "date": "01 Jan 2027",
   "items": [
     {
       "name": "Inkling 2 Mini",
       "repo": "netconfig-yang-inkling-2-mini",
       "version": "v71",
       "released": "2026-12-05",
-      "downloads": 225
+      "downloads": 227
     },
     {
       "name": "Mini 1M",
@@ -25,12 +25,12 @@
     {
       "repo": "netconfig-slm-dataset",
       "name": "CLI dataset",
-      "downloads": 188
+      "downloads": 203
     },
     {
       "repo": "netconfig-stateful-bench",
       "name": "Stateful Bench dataset",
-      "downloads": 343
+      "downloads": 354
     }
   ],
   "reports": [
