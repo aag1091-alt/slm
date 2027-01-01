@@ -20,17 +20,17 @@
       "repo": "netconfig-slm-qwen3-4b",
       "version": "v0",
       "released": "2026-11-25",
-      "downloads": 2302
+      "downloads": 2293
     },
     {
       "repo": "netconfig-slm-dataset",
       "name": "CLI dataset",
-      "downloads": 203
+      "downloads": 205
     },
     {
       "repo": "netconfig-stateful-bench",
       "name": "Stateful Bench dataset",
-      "downloads": 354
+      "downloads": 371
     }
   ],
   "reports": [
